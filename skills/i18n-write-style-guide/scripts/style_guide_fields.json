@@ -1,0 +1,248 @@
+{
+  "_comment": "The fields of a Localazy style guide that its AI reads, with the allowed values (Localazy's own list, 2026-11-29). render_style_guide.py accepts only these values. Change it only when that list changes.",
+  "style_guide_fields": [
+    {
+      "name": "generalInstructions",
+      "kind": "text",
+      "per_language_only": false,
+      "values": []
+    },
+    {
+      "name": "languageInstructions",
+      "kind": "text",
+      "per_language_only": true,
+      "values": []
+    },
+    {
+      "name": "projectDescription",
+      "kind": "text",
+      "per_language_only": false,
+      "values": []
+    },
+    {
+      "name": "audienceDescription",
+      "kind": "text",
+      "per_language_only": false,
+      "values": []
+    },
+    {
+      "name": "projectUrls",
+      "kind": "urls",
+      "per_language_only": false,
+      "values": []
+    },
+    {
+      "name": "tone",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "professional",
+        "authoritative",
+        "emphatic",
+        "direct",
+        "calm",
+        "neutral",
+        "helpful",
+        "friendly",
+        "competitive",
+        "instructional",
+        "emotional",
+        "conversational",
+        "humorous",
+        "inspiring",
+        "urgent",
+        "reassuring"
+      ]
+    },
+    {
+      "name": "formality",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "veryFormal",
+        "formal",
+        "neutral",
+        "casual",
+        "veryCasual"
+      ]
+    },
+    {
+      "name": "verbForm",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "imperative",
+        "infinitive",
+        "nominal"
+      ]
+    },
+    {
+      "name": "gender",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "male",
+        "female",
+        "neutral",
+        "contextDependent"
+      ]
+    },
+    {
+      "name": "brandVoice",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "notSpecified",
+        "corporate",
+        "startup",
+        "playful",
+        "serious",
+        "innovative",
+        "traditional",
+        "luxury",
+        "accessible"
+      ]
+    },
+    {
+      "name": "sentiment",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "positive",
+        "negative",
+        "neutral",
+        "contextDependent"
+      ]
+    },
+    {
+      "name": "industry",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "notSpecified",
+        "business",
+        "legal",
+        "medical",
+        "healthcare",
+        "education",
+        "finance",
+        "banking",
+        "manufacturing",
+        "eCommerce",
+        "gaming",
+        "technology",
+        "eLearning",
+        "travelTourism",
+        "softwareDevelopment",
+        "marketingAdvertising",
+        "fashion",
+        "entertainment",
+        "automotive",
+        "realEstate",
+        "foodBeverage",
+        "telecommunications",
+        "logistics",
+        "agriculture",
+        "engineering",
+        "environment",
+        "government",
+        "hospitality",
+        "nonprofit",
+        "professionalServices",
+        "retail",
+        "science",
+        "transportation"
+      ]
+    },
+    {
+      "name": "projectType",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "notSpecified",
+        "mobile",
+        "web",
+        "saas",
+        "blog",
+        "seo",
+        "company",
+        "eCommerce",
+        "game",
+        "marketing",
+        "documentation",
+        "userInterface",
+        "helpCenter",
+        "socialMedia",
+        "emailCampaigns",
+        "course",
+        "productFeed"
+      ]
+    },
+    {
+      "name": "domain",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "academic",
+        "business",
+        "general",
+        "legal",
+        "creative",
+        "technical",
+        "scientific"
+      ]
+    },
+    {
+      "name": "audienceExpertise",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "general",
+        "knowledgeable",
+        "expert",
+        "beginner"
+      ]
+    },
+    {
+      "name": "audienceEducation",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "notSpecified",
+        "highSchool",
+        "undergraduate",
+        "graduate",
+        "professional"
+      ]
+    },
+    {
+      "name": "transcreation",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "disabled",
+        "ifNecessary",
+        "enabled"
+      ]
+    },
+    {
+      "name": "urlHandling",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "keep",
+        "localize"
+      ]
+    },
+    {
+      "name": "accuracy",
+      "kind": "choice",
+      "per_language_only": false,
+      "values": [
+        "accurate",
+        "fluent",
+        "balanced"
+      ]
+    }
+  ]
+}

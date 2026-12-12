@@ -1,0 +1,16 @@
+{
+  "name": "awesome-localization-skills",
+  "owner": {
+    "name": "Localazy"
+  },
+  "metadata": {
+    "description": "Localization skills for AI coding agents, by Localazy."
+  },
+  "plugins": [
+    {
+      "name": "i18n-skills",
+      "source": "./",
+      "description": "Six vendor-neutral i18n skills for AI coding agents: find strings that break translation, move hard-coded text into catalogs, lint translated catalogs, write plurals and ICU messages, extract a glossary and draft a translation style guide. They work offline with any translation tool; the helper scripts are standard-library Python."
+    }
+  ]
+}

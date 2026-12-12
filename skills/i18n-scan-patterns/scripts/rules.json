@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "R-CONCAT",
+      "severity": "warning",
+      "title": "Sentence assembled by concatenation or interpolation before/around translation",
+      "fix_hint": "Translate one whole sentence with named placeholders (e.g. t('inbox.unread', {count})); never join translated fragments or build the sentence before calling the translation function.",
+      "doc": "references/rules.md#r-concat"
+    },
+    {
+      "id": "R-FRAGMENT",
+      "severity": "warning",
+      "title": "Catalog value is a sentence fragment (a string that cannot stand alone)",
+      "fix_hint": "Make the value a complete sentence or label on its own, with placeholders for the variable parts; remove leading/trailing spaces and add a translator note if the context is not obvious.",
+      "doc": "references/rules.md#r-fragment"
+    },
+    {
+      "id": "R-PLURAL-CONDITIONAL",
+      "severity": "warning",
+      "title": "Plural chosen with an English-only count test or (s) suffix",
+      "fix_hint": "Use the library's plural mechanism (ICU {count, plural, one {...} other {...}}, i18next _one/_other, Android plurals) and provide every CLDR category the target languages need.",
+      "doc": "references/rules.md#r-plural-conditional"
+    },
+    {
+      "id": "R-PLURAL-MISSING",
+      "severity": "warning",
+      "title": "Count placeholder in a message with no plural forms",
+      "fix_hint": "Turn the message into a plural message (ICU plural / suffix keys / plurals resource) so languages with more than two forms can inflect the noun.",
+      "doc": "references/rules.md#r-plural-missing"
+    },
+    {
+      "id": "R-HARDCODED",
+      "severity": "warning",
+      "title": "User-facing text not routed through translation (templates, attributes, script literals)",
+      "fix_hint": "Move the text into the source catalog under a semantic key and render it through the project's translation function (also for aria-label, title, placeholder, alt).",
+      "doc": "references/rules.md#r-hardcoded"
+    },
+    {
+      "id": "R-FORMAT-CODE",
+      "severity": "warning",
+      "title": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money",
+      "fix_hint": "Format with the platform's locale-aware API (Intl.NumberFormat / Intl.DateTimeFormat, babel/locale.format, NumberFormat/DateFormat with the user's Locale) and pass the user's locale; give a shared helper the app's current locale once, not a pinned de-CH/en-US.",
+      "doc": "references/rules.md#r-format-code"
+    },
+    {
+      "id": "R-FORMAT-CATALOG",
+      "severity": "info",
+      "title": "Catalog value with formatting baked into the text (currency amount, abbreviated number, leaked ${...}, no translatable words)",
+      "fix_hint": "Pass the amount or number as a placeholder and format it with Intl.NumberFormat (style 'currency', notation 'compact') in code; remove JavaScript template syntax from catalog values.",
+      "doc": "references/rules.md#r-format-catalog"
+    },
+    {
+      "id": "R-ORDER",
+      "severity": "warning",
+      "title": "Several unnamed positional placeholders",
+      "fix_hint": "Use named placeholders ({user}, {count}) or numbered ones (%1$s, %2$d) so translators can reorder words.",
+      "doc": "references/rules.md#r-order"
+    },
+    {
+      "id": "R-FIXEDWIDTH",
+      "severity": "info",
+      "title": "Fixed width on a text-bearing element (heuristic)",
+      "fix_hint": "Use min-width / padding and allow wrapping; translated text is often 30-40% longer. If a hard limit is unavoidable, tell translators via a note with a character limit.",
+      "doc": "references/rules.md#r-fixedwidth"
+    },
+    {
+      "id": "R-CASE",
+      "severity": "warning",
+      "title": "Case changed on translated text (.toLowerCase()/.toUpperCase() on a t() result)",
+      "fix_hint": "Do not change the case of text a translator wrote: use CSS text-transform (it follows the page language), toLocaleLowerCase(locale) where code must, or add a separate lower-case key.",
+      "doc": "references/rules.md#r-case"
+    },
+    {
+      "id": "R-HTML",
+      "severity": "warning",
+      "title": "HTML rendered from a variable (v-html, innerHTML, dangerouslySetInnerHTML, {@html})",
+      "fix_hint": "Render markup around translated text with i18n-t / Trans slots; if raw HTML is unavoidable, sanitize it and keep placeholder values out of the markup.",
+      "doc": "references/rules.md#r-html"
+    },
+    {
+      "id": "R-DYNAMIC-KEY",
+      "severity": "info",
+      "title": "Translation key built at runtime (cannot be checked statically)",
+      "fix_hint": "Keep a written list of the keys the call can produce next to it (a comment or a typed union) and exclude them from unused-key clean-ups; prefer a lookup table of literal t() calls.",
+      "doc": "references/rules.md#r-dynamic-key"
+    },
+    {
+      "id": "R-POSITIONAL",
+      "severity": "warning",
+      "title": "Positional placeholder ({0}, t(key, [a, b])) instead of a named one",
+      "fix_hint": "Use named placeholders ({count}, {guestName}) and pass an object, so translators see what each one stands for and cannot rename it by accident.",
+      "doc": "references/rules.md#r-positional"
+    },
+    {
+      "id": "R-DATA-TABLE",
+      "severity": "warning",
+      "title": "Data table with hundreds of English labels in code",
+      "fix_hint": "Move the table into a catalog (one key per entry, or a generated catalog file) and look the text up by key; report it once, not per entry.",
+      "doc": "references/rules.md#r-data-table"
+    },
+    {
+      "id": "R-DEFAULT-STRING",
+      "severity": "warning",
+      "title": "Default or placeholder text returned from non-UI code (services, stores, composables)",
+      "fix_hint": "Return a key or a code (null, 'deleted') from the service and translate it where it is rendered, or call the translation function there; English defaults such as '[Account removed]', 'Unknown' or 'N/A' otherwise reach the UI untranslated.",
+      "doc": "references/rules.md#r-default-string"
+    },
+    {
+      "id": "R-MAILTO",
+      "severity": "warning",
+      "title": "mailto link with English subject/body or English link text",
+      "fix_hint": "Put the subject, the body and the link text in the catalog (encode them with encodeURIComponent at run time) and keep only the address in code.",
+      "doc": "references/rules.md#r-mailto"
+    }
+  ]
+}

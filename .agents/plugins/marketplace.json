@@ -1,0 +1,17 @@
+{
+  "name": "awesome-localization-skills",
+  "plugins": [
+    {
+      "name": "i18n-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
