@@ -1,0 +1,133 @@
+{
+  "suggestions": [
+    {
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 10,
+      "kind": "text",
+      "text": "Sign in to your account",
+      "key": "login_form.title.sign_in",
+      "reused": false,
+      "value": "Sign in to your account",
+      "placeholders": []
+    },
+    {
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 11,
+      "kind": "text",
+      "text": "Hello, {firstName}! Welcome back.",
+      "key": "login_form.text.hello",
+      "reused": false,
+      "value": "Hello, {firstName}! Welcome back.",
+      "placeholders": [
+        "firstName"
+      ]
+    },
+    {
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 12,
+      "kind": "attribute",
+      "text": "Email address",
+      "key": "login_form.placeholder.email_address",
+      "reused": false,
+      "value": "Email address",
+      "placeholders": []
+    },
+    {
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 12,
+      "kind": "attribute",
+      "text": "Email",
+      "key": "login_form.aria_label.email",
+      "reused": false,
+      "value": "Email",
+      "placeholders": []
+    },
+    {
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 14,
+      "kind": "text",
+      "text": "Sign in",
+      "key": "login_form.button.sign_in",
+      "reused": false,
+      "value": "Sign in",
+      "placeholders": []
+    },
+    {
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 16,
+      "kind": "text",
+      "text": "Forgot password?",
+      "key": "login_form.link.forgot_password",
+      "reused": false,
+      "value": "Forgot password?",
+      "placeholders": []
+    },
+    {
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 17,
+      "kind": "text",
+      "text": "New",
+      "key": "login_form.text.new",
+      "reused": false,
+      "value": "New",
+      "placeholders": []
+    },
+    {
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 20,
+      "kind": "text",
+      "text": "Cancel",
+      "key": "common.cancel",
+      "reused": true,
+      "value": "Cancel",
+      "placeholders": []
+    },
+    {
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 26,
+      "kind": "js-prop",
+      "text": "Changes saved successfully",
+      "key": "login_form.message.changes_saved_successfully",
+      "reused": false,
+      "value": "Changes saved successfully",
+      "placeholders": []
+    },
+    {
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 27,
+      "kind": "js-call",
+      "text": "Password updated",
+      "key": "login_form.message.password_updated",
+      "reused": false,
+      "value": "Password updated",
+      "placeholders": []
+    }
+  ],
+  "catalog_additions": {
+    "login_form": {
+      "title": {
+        "sign_in": "Sign in to your account"
+      },
+      "text": {
+        "hello": "Hello, {firstName}! Welcome back.",
+        "new": "New"
+      },
+      "placeholder": {
+        "email_address": "Email address"
+      },
+      "aria_label": {
+        "email": "Email"
+      },
+      "button": {
+        "sign_in": "Sign in"
+      },
+      "link": {
+        "forgot_password": "Forgot password?"
+      },
+      "message": {
+        "changes_saved_successfully": "Changes saved successfully",
+        "password_updated": "Password updated"
+      }
+    }
+  }
+}

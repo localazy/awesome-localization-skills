@@ -1,0 +1,71 @@
+# UI / boilerplate stoplist: everyday vocabulary that is OUT of a glossary by default (the uncommon-meaning rule: everyday words
+# such as 'please' stay out of a glossary unless they have an uncommon meaning in the given context).
+# One word per line, lowercase base forms; plurals and -ed/-ing/-ly are folded before lookup. Sections are comments.
+# A word listed here can only enter a pool through an explicit --include WORD (the agent has seen special-sense evidence).
+
+# politeness, address, filler
+please thanks thank sorry oops hello hi hey welcome goodbye ok okay yes no sure maybe really actually just simply easily quickly
+want need wish like love hope try let may might must should would could can cannot dont doesnt wont isnt arent
+you your yours yourself we our ours us me my mine i it its they them their this that these those there here
+# click-path verbs and UI chrome
+click tap press select choose pick enter type fill check uncheck tick toggle scroll swipe drag drop hover
+continue back next previous prev done finish finished skip later now again retry refresh reload
+confirm cancel close dismiss ok apply reset clear submit send save saved saving edit editing delete remove add create new
+open view show hide display see look find search filter sort browse go get take make set use used using
+# status words and feedback
+error errors failed failure fail success successfully succeeded warning info information notice alert loading wait pending
+done complete completed incomplete required optional invalid valid unknown unavailable available enabled disabled active inactive
+selected current default custom empty missing existing changed updated created deleted removed added
+# structural words of messages
+title description label button placeholder tooltip hint header footer text message messages modal dialog popup page form field
+input value name type data content list item items option options setting settings status detail details number count total
+example sample test example example example text line row column cell
+# very generic nouns, adjectives and connectors seen in UI sentences
+thing things way lot kind part sure able also only still yet already always never ever every each all any some many more most
+very too enough own same other another first last one two three more less few several back off on out
+user users someone anyone everyone everything something anything nothing
+time date day days month year week hour minute second
+# generic verbs of UI sentences
+change changes want wants need needs make makes take takes give gives keep let help ask tell know think see seem become
+include includes contain contains allow allows require requires support supports provide provides
+# proper nouns that are not brands to protect: languages, big countries
+english french german spanish italian portuguese dutch polish czech slovak russian ukrainian chinese japanese korean arabic hindi turkish swedish danish norwegian finnish greek hebrew
+america europe asia africa germany france spain italy china japan india brazil canada australia
+
+# acronyms and abbreviations that are not product terms
+id ui ux qa todo tbd ceo cto cfo vip faq bc ad mb kb gb tb px pm am eta etc
+
+# generic web / app vocabulary: everyday words of any application UI, out unless the app gives them a special sense
+username password login logout signin signup register verify verification profile account dashboard config configuration switch mode theme
+color colour font width height layout menu navigation sidebar home about contact help feedback notification email phone address
+print copy paste cut undo redo 
+
+# everyday software vocabulary: ordinary words of any app UI, out unless this app gives them a special sense
+app application cache backup device storage connection connect connected network server client online offline sync synced syncing
+logged unsaved saved unlock lock zoom exit photo image picture video audio event step code chat currency region http https
+today yesterday tomorrow past future ongoing shown hidden wrong state status
+
+# web and marketing-site vocabulary
+blog website site webpage logo brand branding demo doc docs documentation privacy policy terms cookie newsletter contact support faq
+pricing price article news press career customer partner testimonial feature benefit solution product resource guide tutorial example
+leaderboard score rank ranking share sharing shared public private link
+# generic software nouns and states
+admin administrator template location favorite metadata database thumbnail folder directory trash recycle log logging map version
+install uninstall setup preferences notification alert comment activity history report summary overview stats statistic analytics
+category group table icon media document supported unsupported expired running stopped ready recent latest unable
+# everyday verbs that every UI uses
+translate open close move rename restart start stop pause resume undo
+# place names that are not brands (capitalised content)
+czechia england britain scotland ireland wales poland slovakia austria switzerland belgium netherlands portugal mexico argentina chile peru
+colombia egypt morocco turkey russia ukraine korea vietnam thailand indonesia australia zealand brno prague london paris berlin madrid rome tokyo
+kyoto york california texas
+
+# generic action verbs and modifiers of any settings or file UI
+enable disable manage restore archive auto update upgrade apply rename reset retry load loading refresh sync copy 
+
+# more everyday words seen as edges of phrases and as lone words on marketing sites and settings pages
+homepage additional quick conversion handle dev dictionary arrow card trial study top best most up down left right plus
+minimum maximum min max large small big little wide
+
+# generic nouns the uncommon-meaning rule rules out even in a localization tool (a translator needs no entry); --include brings one back
+file files access request language

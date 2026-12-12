@@ -1,0 +1,5 @@
+{
+  "@@locale": "de",
+  "apos": "L'{name} ist da",
+  "inbox": "{count, plural, one{# Nachricht} other{# Nachrichten}}"
+}

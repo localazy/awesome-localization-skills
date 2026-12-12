@@ -1,0 +1,11 @@
+details:
+  educational:
+    other: Dies ist ein Lehrpfad.
+  warn: Die Route ist moeglicherweise unvollstaendig. Hoeheninformationen
+    koennten ungenau sein.
+  note: 'Zitat ueber
+    zwei Zeilen {n}'
+  list_one: "{{count}} Ding"
+flow: { a: Fluss A, b: Fluss B }
+regex: "^(?<Q>\\d{1,5}\\s\\d{1,5})"
+...

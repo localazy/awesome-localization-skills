@@ -1,0 +1,18 @@
+{
+  "ok": "OK",
+  "and_more": "and {count} more",
+  "title": "The end",
+  "of": "Terms of Service",
+  "register": "Sign in or register",
+  "dots": "Save as...",
+  "name": "Name:",
+  "count_label": "{count} of {total}",
+  "short": "{n}m",
+  "done": "%d%% complete",
+  "files_one": "{{count}} file",
+  "files_other": "{{count}} files",
+  "sign_in": "Sign in",
+  "skin": "1 1/2 lb salmon fillet, skin on",
+  "turn_on": "Turn on",
+  "opt_in": "Opt in"
+}

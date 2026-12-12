@@ -1,0 +1,423 @@
+{
+  "source_language": "en",
+  "languages": [
+    "cs",
+    "de",
+    "es",
+    "fr"
+  ],
+  "catalogs": {
+    "layout": "file-per-language",
+    "files": {
+      "cs": [
+        "cs.json"
+      ],
+      "de": [
+        "de.json"
+      ],
+      "en": [
+        "en.json"
+      ],
+      "es": [
+        "es.json"
+      ],
+      "fr": [
+        "fr.json"
+      ]
+    },
+    "strings": {
+      "cs": 35,
+      "de": 35,
+      "en": 35,
+      "es": 35,
+      "fr": 35
+    },
+    "skipped": []
+  },
+  "address": {
+    "cs": {
+      "status": "too few to tell",
+      "informal": 0,
+      "formal": 3,
+      "examples": [
+        "messages.empty",
+        "profile.help",
+        "profile.call"
+      ],
+      "informal_examples": [],
+      "formal_examples": [
+        "messages.empty",
+        "profile.help",
+        "profile.call"
+      ],
+      "words": {
+        "informal": [
+          "ty",
+          "tě",
+          "ti",
+          "tvůj",
+          "tvoje",
+          "tvoji",
+          "tvá",
+          "tvé",
+          "tvého",
+          "tvému",
+          "tvém",
+          "tvým",
+          "tvých",
+          "tvými",
+          "tvou"
+        ],
+        "formal": [
+          "vy",
+          "vás",
+          "vám",
+          "váš",
+          "vaše",
+          "vašeho",
+          "vašemu",
+          "vašem",
+          "vaším",
+          "vašich",
+          "vašimi",
+          "vaši",
+          "vaší"
+        ]
+      }
+    },
+    "de": {
+      "status": "measured",
+      "informal": 20,
+      "formal": 2,
+      "examples": [
+        "messages.saved",
+        "messages.ready",
+        "messages.api",
+        "messages.github",
+        "messages.limit"
+      ],
+      "informal_examples": [
+        "messages.saved",
+        "messages.ready",
+        "messages.api",
+        "messages.github",
+        "messages.limit"
+      ],
+      "formal_examples": [
+        "profile.call"
+      ],
+      "words": {
+        "informal": [
+          "du",
+          "dich",
+          "dir",
+          "dein",
+          "deine",
+          "deinen",
+          "deinem",
+          "deiner",
+          "deines"
+        ],
+        "formal": [
+          "Sie",
+          "Ihnen",
+          "Ihr",
+          "Ihre",
+          "Ihren",
+          "Ihrem",
+          "Ihrer",
+          "Ihres"
+        ]
+      }
+    },
+    "es": {
+      "status": "not measured",
+      "why": "no word list for this language (de, fr, cs and nl only)",
+      "examples": []
+    },
+    "fr": {
+      "status": "measured",
+      "informal": 0,
+      "formal": 23,
+      "examples": [
+        "messages.saved",
+        "messages.ready",
+        "messages.api",
+        "messages.github",
+        "messages.limit"
+      ],
+      "informal_examples": [],
+      "formal_examples": [
+        "messages.saved",
+        "messages.ready",
+        "messages.api",
+        "messages.github",
+        "messages.limit"
+      ],
+      "words": {
+        "informal": [
+          "tu",
+          "te",
+          "ton",
+          "ta",
+          "tes"
+        ],
+        "formal": [
+          "vous",
+          "votre",
+          "vos"
+        ]
+      }
+    }
+  },
+  "capitalization": {
+    "labels": 15,
+    "title": 4,
+    "sentence": 11,
+    "mixed": 0,
+    "lowercase": 0,
+    "examples": [
+      "common.save",
+      "common.back",
+      "common.next",
+      "common.settings",
+      "common.delete"
+    ],
+    "title_examples": [
+      "common.title",
+      "common.signin",
+      "common.connect",
+      "messages.welcome"
+    ],
+    "sentence_examples": [
+      "common.save",
+      "common.back",
+      "common.next",
+      "common.settings",
+      "common.delete"
+    ]
+  },
+  "punctuation": {
+    "cs": {
+      "strings": 35,
+      "one_sentence": 17,
+      "final_period": 14,
+      "final_period_share": 0.82,
+      "exclamation_marks": 2,
+      "exclamation_per_100": 5.7,
+      "ellipsis_three_dots": 1,
+      "ellipsis_character": 1,
+      "quotes": {
+        "“": 1,
+        "„": 1
+      },
+      "examples": [
+        "messages.saved",
+        "messages.api",
+        "messages.github",
+        "messages.limit",
+        "messages.empty"
+      ]
+    },
+    "de": {
+      "strings": 35,
+      "one_sentence": 21,
+      "final_period": 15,
+      "final_period_share": 0.71,
+      "exclamation_marks": 2,
+      "exclamation_per_100": 5.7,
+      "ellipsis_three_dots": 1,
+      "ellipsis_character": 1,
+      "quotes": {
+        "“": 1,
+        "„": 1
+      },
+      "examples": [
+        "messages.saved",
+        "messages.api",
+        "messages.github",
+        "messages.limit",
+        "messages.empty"
+      ]
+    },
+    "en": {
+      "strings": 35,
+      "one_sentence": 22,
+      "final_period": 15,
+      "final_period_share": 0.68,
+      "exclamation_marks": 2,
+      "exclamation_per_100": 5.7,
+      "ellipsis_three_dots": 1,
+      "ellipsis_character": 1,
+      "quotes": {
+        "“": 1,
+        "”": 1
+      },
+      "examples": [
+        "messages.saved",
+        "messages.api",
+        "messages.github",
+        "messages.limit",
+        "messages.empty"
+      ]
+    },
+    "es": {
+      "strings": 35,
+      "one_sentence": 21,
+      "final_period": 15,
+      "final_period_share": 0.71,
+      "exclamation_marks": 3,
+      "exclamation_per_100": 8.6,
+      "ellipsis_three_dots": 1,
+      "ellipsis_character": 1,
+      "quotes": {
+        "«": 1,
+        "»": 1
+      },
+      "examples": [
+        "messages.saved",
+        "messages.api",
+        "messages.github",
+        "messages.limit",
+        "messages.empty"
+      ]
+    },
+    "fr": {
+      "strings": 35,
+      "one_sentence": 25,
+      "final_period": 15,
+      "final_period_share": 0.6,
+      "exclamation_marks": 2,
+      "exclamation_per_100": 5.7,
+      "ellipsis_three_dots": 1,
+      "ellipsis_character": 1,
+      "quotes": {
+        "«": 1,
+        "»": 1
+      },
+      "examples": [
+        "messages.saved",
+        "messages.api",
+        "messages.github",
+        "messages.limit",
+        "messages.empty"
+      ]
+    }
+  },
+  "tone": {
+    "strings": 35,
+    "contractions": 3,
+    "first_person_plural": 3,
+    "emoji": 1,
+    "exclamation_strings": 2,
+    "examples": [
+      "messages.welcome",
+      "messages.ready",
+      "messages.github",
+      "messages.limit",
+      "messages.hint"
+    ]
+  },
+  "do_not_translate": {
+    "status": "measured",
+    "candidates": [
+      {
+        "token": "Quillo",
+        "source_strings": 4,
+        "per_language": {
+          "cs": 4,
+          "de": 4,
+          "es": 4,
+          "fr": 4
+        },
+        "examples": [
+          "messages.welcome",
+          "messages.api",
+          "messages.invite",
+          "messages.export"
+        ]
+      },
+      {
+        "token": "API",
+        "source_strings": 2,
+        "per_language": {
+          "cs": 2,
+          "de": 2,
+          "es": 2,
+          "fr": 2
+        },
+        "examples": [
+          "messages.api",
+          "messages.limit"
+        ]
+      },
+      {
+        "token": "GitHub",
+        "source_strings": 2,
+        "per_language": {
+          "cs": 2,
+          "de": 2,
+          "es": 2,
+          "fr": 2
+        },
+        "examples": [
+          "common.connect",
+          "messages.github"
+        ]
+      }
+    ]
+  },
+  "docs": {
+    "files": [
+      "fixtures/docs/README.md"
+    ],
+    "capitalization": {
+      "labels": 2,
+      "title": 2,
+      "sentence": 0,
+      "mixed": 0,
+      "lowercase": 0,
+      "examples": [
+        "fixtures/docs/README.md:1",
+        "fixtures/docs/README.md:5"
+      ],
+      "title_examples": [
+        "fixtures/docs/README.md:1",
+        "fixtures/docs/README.md:5"
+      ],
+      "sentence_examples": []
+    },
+    "punctuation": {
+      "strings": 6,
+      "one_sentence": 5,
+      "final_period": 2,
+      "final_period_share": 0.4,
+      "exclamation_marks": 1,
+      "exclamation_per_100": 16.7,
+      "ellipsis_three_dots": 0,
+      "ellipsis_character": 0,
+      "quotes": {},
+      "examples": [
+        "fixtures/docs/README.md:3",
+        "fixtures/docs/README.md:7"
+      ]
+    },
+    "tone": {
+      "strings": 6,
+      "contractions": 1,
+      "first_person_plural": 2,
+      "emoji": 0,
+      "exclamation_strings": 1,
+      "examples": [
+        "fixtures/docs/README.md:7",
+        "fixtures/docs/README.md:8",
+        "fixtures/docs/README.md:14"
+      ]
+    }
+  },
+  "not_measured": [
+    "the verb form of buttons and labels (decide it with the user for each language)",
+    "gender, the product, the audience and the links (from the user or the docs)",
+    "forms of address outside de, fr, cs and nl"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "item_one": "{{count}} položka",
+  "item_few": "{{count}} položky",
+  "item_other": "{{count}} položek"
+}

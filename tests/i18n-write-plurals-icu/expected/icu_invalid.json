@@ -1,0 +1,112 @@
+{
+  "tool": "icu-lint",
+  "version": 1,
+  "messages": 11,
+  "languages": [],
+  "summary": {
+    "error": 8,
+    "warning": 1,
+    "info": 2
+  },
+  "findings": [
+    {
+      "id": "icu-missing-other",
+      "severity": "error",
+      "file": "icu/invalid.json",
+      "line": 2,
+      "key": "no_other",
+      "message": "plural on 'n' has no 'other' branch",
+      "text": "{n, plural, one {# file}}"
+    },
+    {
+      "id": "icu-parse-error",
+      "severity": "error",
+      "file": "icu/invalid.json",
+      "line": 3,
+      "key": "unbalanced",
+      "message": "unclosed '{' at column 1; cannot analyse this message further",
+      "text": "{n, plural, one {# file} other {# files}"
+    },
+    {
+      "id": "icu-invalid-selector",
+      "severity": "error",
+      "file": "icu/invalid.json",
+      "line": 4,
+      "key": "bad_selector",
+      "message": "plural on 'n' has invalid selector '1'; use a CLDR category (zero, one, two, few, many, other) or =N (did you mean =1?)",
+      "text": "{n, plural, 1 {a file} other {# files}}"
+    },
+    {
+      "id": "icu-duplicate-selector",
+      "severity": "error",
+      "file": "icu/invalid.json",
+      "line": 5,
+      "key": "dup",
+      "message": "'n' repeats selector(s) ['one']",
+      "text": "{n, plural, one {# a} one {# b} other {# c}}"
+    },
+    {
+      "id": "icu-missing-other",
+      "severity": "error",
+      "file": "icu/invalid.json",
+      "line": 6,
+      "key": "select_no_other",
+      "message": "select on 'g' has no 'other' branch",
+      "text": "{g, select, male {He} female {She}}"
+    },
+    {
+      "id": "icu-unterminated-quote",
+      "severity": "error",
+      "file": "icu/invalid.json",
+      "line": 7,
+      "key": "french_apostrophe",
+      "message": "unterminated quote starting at column 2 (an apostrophe directly before a brace starts quoted text in ICU); cannot analyse this message further",
+      "text": "L'{name} a envoyé un fichier"
+    },
+    {
+      "id": "icu-parse-error",
+      "severity": "error",
+      "file": "icu/invalid.json",
+      "line": 10,
+      "key": "unknown_type",
+      "message": "unknown argument type 'bogus' at column 5; cannot analyse this message further",
+      "text": "{n, bogus, one {x} other {y}}"
+    },
+    {
+      "id": "icu-parse-error",
+      "severity": "error",
+      "file": "icu/invalid.json",
+      "line": 11,
+      "key": "stray_close",
+      "message": "unmatched '}' at column 7; cannot analyse this message further",
+      "text": "Hello } world"
+    },
+    {
+      "id": "icu-quoted-placeholder",
+      "severity": "warning",
+      "file": "icu/invalid.json",
+      "line": 8,
+      "key": "swallowed",
+      "message": "quoted section '{name}' hides a placeholder; a lone apostrophe before a brace starts a quote (write '' for a literal apostrophe, or quote only the brace you want literal)",
+      "text": "It's '{name}' today"
+    },
+    {
+      "id": "icu-hardcoded-one",
+      "severity": "info",
+      "file": "icu/invalid.json",
+      "line": 9,
+      "key": "hardcoded_one",
+      "message": "a `one` branch hard-codes '1'; in several languages (ru, uk, sl, ...) `one` also matches 21, 31...; use # or =1",
+      "text": "{n, plural, one {1 file} other {# files}}"
+    },
+    {
+      "id": "mf2-unsupported",
+      "severity": "info",
+      "file": "icu/invalid.json",
+      "line": 12,
+      "key": "mf2",
+      "message": "looks like MessageFormat 2 syntax; this linter only handles ICU MessageFormat 1",
+      "text": ".input {$count :number} .match $count one {{one file}} * {{many files}}"
+    }
+  ]
+}

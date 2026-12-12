@@ -1,0 +1,12 @@
+# never commit keys or caches
+# a test fixture with one of these names is stored as _fx_<name> (tests/_kit/fixture_tree.py; lint rule fixtures-tracked)
+localazy.keys.json
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+*.swp
+*.log
+node_modules/

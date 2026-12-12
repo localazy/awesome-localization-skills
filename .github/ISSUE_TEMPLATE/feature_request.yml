@@ -1,0 +1,23 @@
+name: Feature request
+description: A new check, a new format, a better rule, or a new skill.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What do you try to do, and where do the skills fall short today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help
+      description: The behaviour you would like. For a new skill, its job in one sentence and what it must not do.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example
+      description: A small file, string or prompt that shows the case. Remove anything private first.

@@ -1,0 +1,182 @@
+{
+  "tool": "i18n-lint-catalogs",
+  "version": 1,
+  "source": "placeholders/en.json",
+  "source_lang": "en",
+  "targets": [
+    {
+      "file": "placeholders/de.json",
+      "lang": "de",
+      "keys": 22
+    }
+  ],
+  "summary": {
+    "error": 11,
+    "warning": 1,
+    "info": 1,
+    "by_id": {
+      "icu-missing-other": 1,
+      "icu-parse-error": 1,
+      "placeholder-extra": 1,
+      "placeholder-missing": 2,
+      "placeholder-order-risk": 1,
+      "placeholder-renamed": 1,
+      "placeholder-syntax-changed": 1,
+      "placeholder-type-order": 1,
+      "plural-category-extra": 1,
+      "tag-mismatch": 2,
+      "tag-unbalanced": 1
+    },
+    "counts": {
+      "plural_literal_one": 0,
+      "html_in_translation": 0,
+      "xliff_tag_leak_values": 0,
+      "xliff_tag_leak_markers": 0,
+      "tag_related": 3,
+      "tag_related_other": 3,
+      "placeholder_issues": 4,
+      "unused_key": 0,
+      "maybe_dynamic_key": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "placeholder-missing",
+      "severity": "error",
+      "file": "placeholders/de.json",
+      "line": 3,
+      "key": "missing_var",
+      "lang": "de",
+      "message": "placeholder missing: ['count']",
+      "source": "Welcome back, {name}. You have {count} new messages.",
+      "target": "Willkommen zurück, {name}. Sie haben neue Nachrichten."
+    },
+    {
+      "id": "placeholder-extra",
+      "severity": "error",
+      "file": "placeholders/de.json",
+      "line": 4,
+      "key": "extra_var",
+      "lang": "de",
+      "message": "placeholder not in source: ['user']",
+      "source": "Saved.",
+      "target": "Gespeichert für {user}."
+    },
+    {
+      "id": "placeholder-renamed",
+      "severity": "error",
+      "file": "placeholders/de.json",
+      "line": 5,
+      "key": "renamed",
+      "lang": "de",
+      "message": "placeholder names differ: source has ['name'], target has ['nom']",
+      "source": "Hello {name}",
+      "target": "Hallo {nom}"
+    },
+    {
+      "id": "placeholder-syntax-changed",
+      "severity": "error",
+      "file": "placeholders/de.json",
+      "line": 6,
+      "key": "syntax",
+      "lang": "de",
+      "message": "placeholder syntax changed: name became {{name}}",
+      "source": "Hello {name}",
+      "target": "Hallo {{name}}"
+    },
+    {
+      "id": "placeholder-type-order",
+      "severity": "error",
+      "file": "placeholders/de.json",
+      "line": 11,
+      "key": "printf_swapped",
+      "lang": "de",
+      "message": "unnamed printf placeholders appear in a different type order: source ['s', 'd'], target ['d', 's']",
+      "source": "%s sent %d files",
+      "target": "%d Dateien gesendet von %s"
+    },
+    {
+      "id": "placeholder-missing",
+      "severity": "error",
+      "file": "placeholders/de.json",
+      "line": 12,
+      "key": "printf_lost",
+      "lang": "de",
+      "message": "unnamed printf placeholder count differs: source 2, target 1",
+      "source": "Copied %d files to %s",
+      "target": "%d Dateien kopiert"
+    },
+    {
+      "id": "tag-mismatch",
+      "severity": "error",
+      "file": "placeholders/de.json",
+      "line": 14,
+      "key": "tag_missing",
+      "lang": "de",
+      "message": "markup tags differ: missing ['close:b', 'open:b'], extra []",
+      "source": "Click <b>here</b> now",
+      "target": "Jetzt hier klicken"
+    },
+    {
+      "id": "tag-unbalanced",
+      "severity": "error",
+      "file": "placeholders/de.json",
+      "line": 15,
+      "key": "tag_unbalanced",
+      "lang": "de",
+      "message": "markup tags are not properly nested/closed",
+      "source": "Click <b>here</b> now",
+      "target": "Klicken Sie </b>hier<b> jetzt"
+    },
+    {
+      "id": "tag-mismatch",
+      "severity": "error",
+      "file": "placeholders/de.json",
+      "line": 17,
+      "key": "numbered_tags_bad",
+      "lang": "de",
+      "message": "markup tags differ: missing ['close:0'], extra ['close:1']",
+      "source": "Read the <0>docs</0> first",
+      "target": "Lesen Sie zuerst die <0>Doku</1>"
+    },
+    {
+      "id": "icu-missing-other",
+      "severity": "error",
+      "file": "placeholders/de.json",
+      "line": 19,
+      "key": "icu_no_other",
+      "lang": "de",
+      "message": "ICU plural on 'n' has no 'other' branch",
+      "target": "{n, plural, one {# Datei} few {# Dateien}}"
+    },
+    {
+      "id": "icu-parse-error",
+      "severity": "error",
+      "file": "placeholders/de.json",
+      "line": 20,
+      "key": "icu_apostrophe",
+      "lang": "de",
+      "message": "target is not valid ICU MessageFormat: unterminated quote starting at column 2 (an apostrophe directly before a brace starts quoted text in ICU)",
+      "target": "L'{thing} de {owner}"
+    },
+    {
+      "id": "plural-category-extra",
+      "severity": "warning",
+      "file": "placeholders/de.json",
+      "line": 19,
+      "key": "icu_no_other",
+      "lang": "de",
+      "message": "'few' form in ICU plural on 'n' is never selected for 'de' (CLDR: ['one', 'other'])",
+      "target": "{n, plural, one {# Datei} few {# Dateien}}"
+    },
+    {
+      "id": "placeholder-order-risk",
+      "severity": "info",
+      "file": "placeholders/de.json",
+      "line": 10,
+      "key": "printf_unnamed",
+      "lang": "de",
+      "message": "2 unnamed positional placeholders cannot be reordered by translators; use numbered ones (%1$s, %2$s)"
+    }
+  ]
+}

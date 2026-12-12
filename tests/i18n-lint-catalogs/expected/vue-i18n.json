@@ -1,0 +1,412 @@
+{
+  "tool": "i18n-lint-catalogs",
+  "version": 1,
+  "source": "vue/locales/xxa.json",
+  "source_lang": "en",
+  "targets": [
+    {
+      "file": "vue/locales/cs.json",
+      "lang": "cs",
+      "keys": 2
+    },
+    {
+      "file": "vue/locales/es.json",
+      "lang": "es",
+      "keys": 7
+    },
+    {
+      "file": "vue/locales/fr.json",
+      "lang": "fr",
+      "keys": 17
+    }
+  ],
+  "summary": {
+    "error": 5,
+    "warning": 3,
+    "info": 17,
+    "by_id": {
+      "key-missing": 2,
+      "maybe-dynamic-key": 6,
+      "placeholder-renamed": 2,
+      "plural-hand-split-family": 1,
+      "plural-literal-one": 3,
+      "tag-mismatch": 1,
+      "unused-key": 10
+    },
+    "counts": {
+      "plural_literal_one": 3,
+      "html_in_translation": 0,
+      "xliff_tag_leak_values": 1,
+      "xliff_tag_leak_markers": 1,
+      "tag_related": 1,
+      "tag_related_other": 0,
+      "placeholder_issues": 2,
+      "unused_key": 10,
+      "maybe_dynamic_key": 6,
+      "dynamic_key_calls": 1,
+      "dynamic_key_calls_variable": 0
+    }
+  },
+  "name_these": [
+    {
+      "id": "plural-literal-one",
+      "count": 3,
+      "meaning": "The singular form of a plural writes the number 1 instead of the count placeholder, so translators copy it. In a language whose singular also covers other numbers (ru 21, 31; fr 0 and 1.5) the UI shows a wrong number, and tools already turned some of these into <x id> markers.",
+      "fix": "write the placeholder in every form ('{count} file | {count} files'; see i18n-write-plurals-icu), then re-translate the singular in the languages that copied the 1.",
+      "first": [
+        {
+          "key": "alerts.approved",
+          "file": "vue/locales/xxa.json",
+          "line": 3
+        },
+        {
+          "key": "alerts.select_all",
+          "file": "vue/locales/xxa.json",
+          "line": 4
+        },
+        {
+          "key": "alerts.projects",
+          "file": "vue/locales/xxa.json",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "xliff-tag-leak",
+      "count": 1,
+      "markers": 1,
+      "meaning": "A translation tool leaked inline-tag markers (<x id=\"11\"/>) into translated values, so the app prints a tag or text where the number or placeholder was.",
+      "fix": "replace each marker with what it stood for (the count, a placeholder, or the source's own tags) in that language, then fix the singular source form that produced it (see plural-literal-one).",
+      "first": [
+        {
+          "key": "alerts.select_all",
+          "lang": "es",
+          "file": "vue/locales/es.json"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "key-missing",
+      "severity": "error",
+      "file": "vue/locales/cs.json",
+      "line": null,
+      "key": null,
+      "lang": "cs",
+      "message": "15 of 17 source keys are missing in this file (11.8% covered); first: alerts.approved, alerts.select_all, alerts.projects, alerts.confirm_delete, alerts.banner, billing.limit_part_one, billing.limit_part_two, billing.label_one",
+      "count": 15,
+      "sample": [
+        "alerts.approved",
+        "alerts.select_all",
+        "alerts.projects",
+        "alerts.confirm_delete",
+        "alerts.banner",
+        "billing.limit_part_one",
+        "billing.limit_part_two",
+        "billing.label_one",
+        "billing.label_many",
+        "phrase.plural.zero",
+        "phrase.plural.one",
+        "phrase.plural.two",
+        "phrase.plural.few",
+        "phrase.plural.many",
+        "phrase.plural.other"
+      ]
+    },
+    {
+      "id": "key-missing",
+      "severity": "error",
+      "file": "vue/locales/es.json",
+      "line": null,
+      "key": null,
+      "lang": "es",
+      "message": "10 of 17 source keys are missing in this file (41.2% covered); first: billing.limit_part_one, billing.limit_part_two, billing.label_one, billing.label_many, phrase.plural.zero, phrase.plural.one, phrase.plural.two, phrase.plural.few",
+      "count": 10,
+      "sample": [
+        "billing.limit_part_one",
+        "billing.limit_part_two",
+        "billing.label_one",
+        "billing.label_many",
+        "phrase.plural.zero",
+        "phrase.plural.one",
+        "phrase.plural.two",
+        "phrase.plural.few",
+        "phrase.plural.many",
+        "phrase.plural.other"
+      ]
+    },
+    {
+      "id": "tag-mismatch",
+      "severity": "error",
+      "file": "vue/locales/es.json",
+      "line": 4,
+      "key": "alerts.select_all",
+      "lang": "es",
+      "message": "translation tool leaked inline-tag markers into the value: <x id=\"1\"/> is a CAT/XLIFF placeholder tag, not part of the source (the source has 0 tag(s) of that kind); the app prints it as markup or text. Remove it and restore what it replaced (a placeholder such as the count, or the source's own tags). Other tag differences: missing [], extra ['self:x']",
+      "source": "Select all 1 store | Select all {count} stores",
+      "target": "Seleccionar <x id=\"1\"/> tienda | Seleccionar {count} tiendas",
+      "leaked_markers": [
+        "<x id=\"1\"/>"
+      ]
+    },
+    {
+      "id": "placeholder-renamed",
+      "severity": "error",
+      "file": "vue/locales/fr.json",
+      "line": 8,
+      "key": "alerts.confirm_delete",
+      "lang": "fr",
+      "message": "placeholder names differ: source has ['0'], target has ['guestName']",
+      "source": "Are you sure you want to delete the booking for {0}?",
+      "target": "Supprimer la réservation pour {guestName} ?"
+    },
+    {
+      "id": "placeholder-renamed",
+      "severity": "error",
+      "file": "vue/locales/fr.json",
+      "line": 9,
+      "key": "alerts.banner",
+      "lang": "fr",
+      "message": "placeholder names differ: source has ['email'], target has [''@'']",
+      "source": "Sent to {email}",
+      "target": "Envoyé à {'@'}"
+    },
+    {
+      "id": "plural-literal-one",
+      "severity": "warning",
+      "file": "vue/locales/xxa.json",
+      "line": 3,
+      "key": "alerts.approved",
+      "lang": "en",
+      "message": "singular form (pipe form 1) hardcodes '1' instead of the count placeholder: 'Order for 1 item was shipped.'. A language whose singular form also covers other numbers (ru: 21, 31; fr: 0 and 1.5) inherits the '1' from translators who copy it, and the UI shows a wrong number. Write the placeholder in every form: '{count} file | {count} files' (vue-i18n: {count} and {n} are both set)",
+      "target": "Order for 1 item was shipped. | Orders for {count} items were shipped."
+    },
+    {
+      "id": "plural-literal-one",
+      "severity": "warning",
+      "file": "vue/locales/xxa.json",
+      "line": 4,
+      "key": "alerts.select_all",
+      "lang": "en",
+      "message": "singular form (pipe form 1) hardcodes '1' instead of the count placeholder: 'Select all 1 store'. A language whose singular form also covers other numbers (ru: 21, 31; fr: 0 and 1.5) inherits the '1' from translators who copy it, and the UI shows a wrong number. Write the placeholder in every form: '{count} file | {count} files' (vue-i18n: {count} and {n} are both set)",
+      "target": "Select all 1 store | Select all {count} stores"
+    },
+    {
+      "id": "plural-literal-one",
+      "severity": "warning",
+      "file": "vue/locales/xxa.json",
+      "line": 5,
+      "key": "alerts.projects",
+      "lang": "en",
+      "message": "singular form (pipe form 2) hardcodes '1' instead of the count placeholder: '1 basket'. A language whose singular form also covers other numbers (ru: 21, 31; fr: 0 and 1.5) inherits the '1' from translators who copy it, and the UI shows a wrong number. Write the placeholder in every form: '{count} file | {count} files' (vue-i18n: {count} and {n} are both set)",
+      "target": "No basket yet | 1 basket | {count} baskets"
+    },
+    {
+      "id": "maybe-dynamic-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 4,
+      "key": "alerts.select_all",
+      "lang": "en",
+      "message": "no literal reference to 'alerts.select_all' under vue/src, but code builds keys at runtime with the prefix 'alerts.' (concatenation): it may be used dynamically, so it is not reported as unused"
+    },
+    {
+      "id": "maybe-dynamic-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 5,
+      "key": "alerts.projects",
+      "lang": "en",
+      "message": "no literal reference to 'alerts.projects' under vue/src, but code builds keys at runtime with the prefix 'alerts.' (concatenation): it may be used dynamically, so it is not reported as unused"
+    },
+    {
+      "id": "maybe-dynamic-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 6,
+      "key": "alerts.files",
+      "lang": "en",
+      "message": "no literal reference to 'alerts.files' under vue/src, but code builds keys at runtime with the prefix 'alerts.' (concatenation): it may be used dynamically, so it is not reported as unused"
+    },
+    {
+      "id": "maybe-dynamic-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 7,
+      "key": "alerts.rows",
+      "lang": "en",
+      "message": "no literal reference to 'alerts.rows' under vue/src, but code builds keys at runtime with the prefix 'alerts.' (concatenation): it may be used dynamically, so it is not reported as unused"
+    },
+    {
+      "id": "maybe-dynamic-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 8,
+      "key": "alerts.confirm_delete",
+      "lang": "en",
+      "message": "no literal reference to 'alerts.confirm_delete' under vue/src, but code builds keys at runtime with the prefix 'alerts.' (concatenation): it may be used dynamically, so it is not reported as unused"
+    },
+    {
+      "id": "maybe-dynamic-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 9,
+      "key": "alerts.banner",
+      "lang": "en",
+      "message": "no literal reference to 'alerts.banner' under vue/src, but code builds keys at runtime with the prefix 'alerts.' (concatenation): it may be used dynamically, so it is not reported as unused"
+    },
+    {
+      "id": "unused-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 12,
+      "key": "billing.limit_part_one",
+      "lang": "en",
+      "message": "no literal reference to 'billing.limit_part_one' under vue/src and no dynamic prefix covers it (verify namespaced use before deleting)"
+    },
+    {
+      "id": "unused-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 13,
+      "key": "billing.limit_part_two",
+      "lang": "en",
+      "message": "no literal reference to 'billing.limit_part_two' under vue/src and no dynamic prefix covers it (verify namespaced use before deleting)"
+    },
+    {
+      "id": "plural-hand-split-family",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 14,
+      "key": "billing.label_*",
+      "lang": "en",
+      "message": "hand-split plural family (label_one/label_many): confirm intended. The project does not use suffix plurals (vue-i18n pipes or no plural_postfix feature), so these are separate keys the code picks between, not plural categories: every language gets exactly these 2 strings. If one is meant to be a real plural, write it as a pipe/ICU plural in ONE key"
+    },
+    {
+      "id": "unused-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 14,
+      "key": "billing.label_one",
+      "lang": "en",
+      "message": "no literal reference to 'billing.label_one' under vue/src and no dynamic prefix covers it (verify namespaced use before deleting)"
+    },
+    {
+      "id": "unused-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 15,
+      "key": "billing.label_many",
+      "lang": "en",
+      "message": "no literal reference to 'billing.label_many' under vue/src and no dynamic prefix covers it (verify namespaced use before deleting)"
+    },
+    {
+      "id": "unused-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 18,
+      "key": "phrase.plural.few",
+      "lang": "en",
+      "message": "no literal reference to 'phrase.plural.few' under vue/src and no dynamic prefix covers it (verify namespaced use before deleting)"
+    },
+    {
+      "id": "unused-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 18,
+      "key": "phrase.plural.many",
+      "lang": "en",
+      "message": "no literal reference to 'phrase.plural.many' under vue/src and no dynamic prefix covers it (verify namespaced use before deleting)"
+    },
+    {
+      "id": "unused-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 18,
+      "key": "phrase.plural.one",
+      "lang": "en",
+      "message": "no literal reference to 'phrase.plural.one' under vue/src and no dynamic prefix covers it (verify namespaced use before deleting)"
+    },
+    {
+      "id": "unused-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 18,
+      "key": "phrase.plural.other",
+      "lang": "en",
+      "message": "no literal reference to 'phrase.plural.other' under vue/src and no dynamic prefix covers it (verify namespaced use before deleting)"
+    },
+    {
+      "id": "unused-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 18,
+      "key": "phrase.plural.two",
+      "lang": "en",
+      "message": "no literal reference to 'phrase.plural.two' under vue/src and no dynamic prefix covers it (verify namespaced use before deleting)"
+    },
+    {
+      "id": "unused-key",
+      "severity": "info",
+      "file": "vue/locales/xxa.json",
+      "line": 18,
+      "key": "phrase.plural.zero",
+      "lang": "en",
+      "message": "no literal reference to 'phrase.plural.zero' under vue/src and no dynamic prefix covers it (verify namespaced use before deleting)"
+    }
+  ],
+  "profile": "localazy",
+  "context": {
+    "localazy_json": "vue/localazy.json",
+    "profile_from": "localazy.json",
+    "library": "vue-i18n",
+    "library_reason": "package.json depends on vue-i18n",
+    "upload_features": [
+      "filter_untranslated",
+      "plural_pipeline"
+    ],
+    "plural_suffix_keys": "strict"
+  },
+  "missing_keys": [
+    {
+      "file": "vue/locales/cs.json",
+      "lang": "cs",
+      "source_keys": 17,
+      "missing": 15,
+      "extra": 0,
+      "empty": 0,
+      "covered_pct": 11.8
+    },
+    {
+      "file": "vue/locales/es.json",
+      "lang": "es",
+      "source_keys": 17,
+      "missing": 10,
+      "extra": 0,
+      "empty": 0,
+      "covered_pct": 41.2
+    },
+    {
+      "file": "vue/locales/fr.json",
+      "lang": "fr",
+      "source_keys": 17,
+      "missing": 0,
+      "extra": 0,
+      "empty": 0,
+      "covered_pct": 100.0
+    }
+  ],
+  "tag_leaks": [
+    {
+      "file": "vue/locales/es.json",
+      "key": "alerts.select_all",
+      "lang": "es",
+      "marker": "<x id=\"1\"/>",
+      "markers": 1
+    }
+  ],
+  "notes": [
+    "unused keys: 10 unreferenced, 6 more under runtime-built prefixes (`maybe-dynamic-key`)"
+  ]
+}

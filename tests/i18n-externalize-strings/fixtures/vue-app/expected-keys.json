@@ -1,0 +1,88 @@
+{
+  "suggestions": [
+    {
+      "file": "vue-app/before/LoginForm.vue",
+      "line": 3,
+      "kind": "text",
+      "text": "Sign in to your account",
+      "key": "login_form.title.sign_in",
+      "reused": false,
+      "value": "Sign in to your account",
+      "placeholders": []
+    },
+    {
+      "file": "vue-app/before/LoginForm.vue",
+      "line": 4,
+      "kind": "text",
+      "text": "Hello, {firstName}! Welcome back.",
+      "key": "login_form.text.hello",
+      "reused": false,
+      "value": "Hello, {firstName}! Welcome back.",
+      "placeholders": [
+        "firstName"
+      ]
+    },
+    {
+      "file": "vue-app/before/LoginForm.vue",
+      "line": 5,
+      "kind": "attribute",
+      "text": "Email address",
+      "key": "login_form.placeholder.email_address",
+      "reused": false,
+      "value": "Email address",
+      "placeholders": []
+    },
+    {
+      "file": "vue-app/before/LoginForm.vue",
+      "line": 7,
+      "kind": "text",
+      "text": "Sign in",
+      "key": "login_form.button.sign_in",
+      "reused": false,
+      "value": "Sign in",
+      "placeholders": []
+    },
+    {
+      "file": "vue-app/before/LoginForm.vue",
+      "line": 11,
+      "kind": "attribute",
+      "text": "Company logo",
+      "key": "login_form.alt.company_logo",
+      "reused": false,
+      "value": "Company logo",
+      "placeholders": []
+    },
+    {
+      "file": "vue-app/before/LoginForm.vue",
+      "line": 20,
+      "kind": "js-call",
+      "text": "Welcome back to the app",
+      "key": "login_form.message.welcome_back",
+      "reused": false,
+      "value": "Welcome back to the app",
+      "placeholders": []
+    }
+  ],
+  "catalog_additions": {
+    "login_form": {
+      "title": {
+        "sign_in": "Sign in to your account"
+      },
+      "text": {
+        "hello": "Hello, {firstName}! Welcome back."
+      },
+      "placeholder": {
+        "email_address": "Email address"
+      },
+      "button": {
+        "sign_in": "Sign in"
+      },
+      "alt": {
+        "company_logo": "Company logo"
+      },
+      "message": {
+        "welcome_back": "Welcome back to the app"
+      }
+    }
+  }
+}

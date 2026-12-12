@@ -1,0 +1,10 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Open the invoice list"
+msgstr ""
+
+msgid "Download invoice"
+msgid_plural "Download %d invoices"
+msgstr[0] ""
+msgstr[1] ""

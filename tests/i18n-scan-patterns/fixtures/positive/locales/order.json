@@ -1,0 +1,6 @@
+{
+  "sent": "%s sent %s",
+  "named": "{user} sent {sender}",
+  "numbered": "%1$s sent %2$s",
+  "pct": "100%% done"
+}

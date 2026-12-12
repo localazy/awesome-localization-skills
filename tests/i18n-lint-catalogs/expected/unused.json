@@ -1,0 +1,89 @@
+{
+  "tool": "i18n-lint-catalogs",
+  "version": 1,
+  "source": "unused/en.json",
+  "source_lang": "en",
+  "targets": [],
+  "summary": {
+    "error": 0,
+    "warning": 0,
+    "info": 6,
+    "by_id": {
+      "maybe-dynamic-key": 4,
+      "unused-key": 2
+    },
+    "counts": {
+      "plural_literal_one": 0,
+      "html_in_translation": 0,
+      "xliff_tag_leak_values": 0,
+      "xliff_tag_leak_markers": 0,
+      "tag_related": 0,
+      "tag_related_other": 0,
+      "placeholder_issues": 0,
+      "unused_key": 2,
+      "maybe_dynamic_key": 4,
+      "dynamic_key_calls": 2,
+      "dynamic_key_calls_variable": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "unused-key",
+      "severity": "info",
+      "file": "unused/en.json",
+      "line": 2,
+      "key": "home.legacy",
+      "lang": "en",
+      "message": "no literal reference to 'home.legacy' under unused/src and no dynamic prefix covers it (verify namespaced use before deleting)"
+    },
+    {
+      "id": "maybe-dynamic-key",
+      "severity": "info",
+      "file": "unused/en.json",
+      "line": 3,
+      "key": "errors.a",
+      "lang": "en",
+      "message": "no literal reference to 'errors.a' under unused/src, but code builds keys at runtime with the prefix 'errors.' (concatenation): it may be used dynamically, so it is not reported as unused"
+    },
+    {
+      "id": "maybe-dynamic-key",
+      "severity": "info",
+      "file": "unused/en.json",
+      "line": 3,
+      "key": "errors.b",
+      "lang": "en",
+      "message": "no literal reference to 'errors.b' under unused/src, but code builds keys at runtime with the prefix 'errors.' (concatenation): it may be used dynamically, so it is not reported as unused"
+    },
+    {
+      "id": "maybe-dynamic-key",
+      "severity": "info",
+      "file": "unused/en.json",
+      "line": 4,
+      "key": "common.api.x",
+      "lang": "en",
+      "message": "no literal reference to 'common.api.x' under unused/src, but code builds keys at runtime with the prefix 'common.api.' (literal key path): it may be used dynamically, so it is not reported as unused"
+    },
+    {
+      "id": "maybe-dynamic-key",
+      "severity": "info",
+      "file": "unused/en.json",
+      "line": 4,
+      "key": "common.api.y",
+      "lang": "en",
+      "message": "no literal reference to 'common.api.y' under unused/src, but code builds keys at runtime with the prefix 'common.api.' (literal key path): it may be used dynamically, so it is not reported as unused"
+    },
+    {
+      "id": "unused-key",
+      "severity": "info",
+      "file": "unused/en.json",
+      "line": 5,
+      "key": "plain_unused",
+      "lang": "en",
+      "message": "no literal reference to 'plain_unused' under unused/src and no dynamic prefix covers it (verify namespaced use before deleting)"
+    }
+  ],
+  "notes": [
+    "1 call(s) pass a variable as the whole key (t(key), :keypath=\"var\"; template literals outside a translation call are not counted): any key may be used that way, so even `unused-key` needs a human check",
+    "unused keys: 2 unreferenced, 4 more under runtime-built prefixes (`maybe-dynamic-key`)"
+  ]
+}

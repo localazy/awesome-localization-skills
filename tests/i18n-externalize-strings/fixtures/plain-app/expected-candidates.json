@@ -1,0 +1,54 @@
+{
+  "candidates": [
+    {
+      "kind": "text",
+      "hint": "title",
+      "text": "Acme",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "plain-app/before/index.html",
+      "line": 4,
+      "existing_key": null
+    },
+    {
+      "kind": "text",
+      "hint": "h1",
+      "text": "Ship faster with Acme",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "plain-app/before/index.html",
+      "line": 9,
+      "existing_key": null
+    },
+    {
+      "kind": "text",
+      "hint": "p",
+      "text": "Trusted by 10,000 teams worldwide.",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "plain-app/before/index.html",
+      "line": 10,
+      "existing_key": null
+    },
+    {
+      "kind": "attribute",
+      "hint": "title",
+      "text": "Start your free trial",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "plain-app/before/index.html",
+      "line": 11,
+      "existing_key": null
+    },
+    {
+      "kind": "text",
+      "hint": "button",
+      "text": "Get started",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "plain-app/before/index.html",
+      "line": 11,
+      "existing_key": null
+    }
+  ]
+}

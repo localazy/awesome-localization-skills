@@ -1,0 +1,10 @@
+{
+  "greeting": "Hello {name}!",
+  "items_one": "{{count}} item",
+  "items_other": "{{count}} items",
+  "plural_icu": "{count, plural, one {# item} other {# items}}",
+  "sent": "{user} sent {sender}",
+  "page": "Page {page} of {total}",
+  "pct": "Progress: {percent}%",
+  "terms": "Terms of Service"
+}

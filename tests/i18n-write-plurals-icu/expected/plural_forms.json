@@ -1,0 +1,270 @@
+{
+  "results": [
+    {
+      "language": "en",
+      "rule": "en",
+      "categories": [
+        "one",
+        "other"
+      ],
+      "required": [
+        "one",
+        "other"
+      ],
+      "optional": [],
+      "note": null,
+      "examples": {
+        "one": [
+          "1"
+        ],
+        "other": [
+          "0",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "gettext_nplurals": 2
+    },
+    {
+      "language": "cs",
+      "rule": "cs",
+      "categories": [
+        "one",
+        "few",
+        "many",
+        "other"
+      ],
+      "required": [
+        "one",
+        "few",
+        "other"
+      ],
+      "optional": [
+        "many"
+      ],
+      "note": "many = fractions only",
+      "examples": {
+        "one": [
+          "1"
+        ],
+        "few": [
+          "2",
+          "3",
+          "4"
+        ],
+        "many": [
+          "0.0",
+          "0.1",
+          "0.5",
+          "1.0"
+        ],
+        "other": [
+          "0",
+          "5",
+          "6",
+          "7"
+        ]
+      },
+      "gettext_nplurals": 3
+    },
+    {
+      "language": "ru",
+      "rule": "ru",
+      "categories": [
+        "one",
+        "few",
+        "many",
+        "other"
+      ],
+      "required": [
+        "one",
+        "few",
+        "many",
+        "other"
+      ],
+      "optional": [],
+      "note": null,
+      "examples": {
+        "one": [
+          "1",
+          "21",
+          "31",
+          "41"
+        ],
+        "few": [
+          "2",
+          "3",
+          "4",
+          "22"
+        ],
+        "many": [
+          "0",
+          "5",
+          "6",
+          "7"
+        ],
+        "other": [
+          "0.0",
+          "0.1",
+          "0.5",
+          "1.0"
+        ]
+      },
+      "gettext_nplurals": 3
+    },
+    {
+      "language": "pl",
+      "rule": "pl",
+      "categories": [
+        "one",
+        "few",
+        "many",
+        "other"
+      ],
+      "required": [
+        "one",
+        "few",
+        "many",
+        "other"
+      ],
+      "optional": [],
+      "note": null,
+      "examples": {
+        "one": [
+          "1"
+        ],
+        "few": [
+          "2",
+          "3",
+          "4",
+          "22"
+        ],
+        "many": [
+          "0",
+          "5",
+          "6",
+          "7"
+        ],
+        "other": [
+          "0.0",
+          "0.1",
+          "0.5",
+          "1.0"
+        ]
+      },
+      "gettext_nplurals": 3
+    },
+    {
+      "language": "ar",
+      "rule": "ar",
+      "categories": [
+        "zero",
+        "one",
+        "two",
+        "few",
+        "many",
+        "other"
+      ],
+      "required": [
+        "zero",
+        "one",
+        "two",
+        "few",
+        "many",
+        "other"
+      ],
+      "optional": [],
+      "note": null,
+      "examples": {
+        "zero": [
+          "0",
+          "0.0"
+        ],
+        "one": [
+          "1",
+          "1.0"
+        ],
+        "two": [
+          "2"
+        ],
+        "few": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "many": [
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "other": [
+          "100",
+          "101",
+          "102",
+          "200"
+        ]
+      },
+      "gettext_nplurals": 6
+    },
+    {
+      "language": "ja",
+      "rule": "ja",
+      "categories": [
+        "other"
+      ],
+      "required": [
+        "other"
+      ],
+      "optional": [],
+      "note": null,
+      "examples": {
+        "other": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "gettext_nplurals": 1
+    },
+    {
+      "language": "fr",
+      "rule": "fr",
+      "categories": [
+        "one",
+        "many",
+        "other"
+      ],
+      "required": [
+        "one",
+        "other"
+      ],
+      "optional": [
+        "many"
+      ],
+      "note": "many = round millions only",
+      "examples": {
+        "one": [
+          "0",
+          "1",
+          "0.0",
+          "0.1"
+        ],
+        "many": [
+          "1000000"
+        ],
+        "other": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "gettext_nplurals": 2
+    }
+  ],
+  "unknown": []
+}

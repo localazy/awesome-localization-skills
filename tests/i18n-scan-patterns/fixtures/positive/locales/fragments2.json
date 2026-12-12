@@ -1,0 +1,11 @@
+{
+  "stray_trailing": "Choose a language. ",
+  "use_this": "Use this",
+  "resolve_this": "Resolve this",
+  "formats": ".csv, .xls, .xlsx files supported",
+  "save_changes": "Save changes",
+  "cancelled": "{n} cancelled",
+  "remaining": "{count} remaining",
+  "selected_tags": "Delete {count} selected release tags",
+  "balance": "Your current balance is"
+}

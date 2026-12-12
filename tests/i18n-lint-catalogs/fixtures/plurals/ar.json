@@ -1,0 +1,8 @@
+{
+  "item_one": "{{count}} عنصر",
+  "item_other": "{{count}} عناصر",
+  "file_one": "ملف واحد",
+  "file_other": "{{count}} ملفات",
+  "icu": "{n, plural, zero {لا تعليقات} one {تعليق} two {تعليقان} few {# تعليقات} many {# تعليقًا} other {# تعليق}}",
+  "dog": {"one": "{count} كلب", "other": "{count} كلاب"}
+}

@@ -1,0 +1,43 @@
+{
+  "common": {
+    "save": "Enregistrer les modifications",
+    "cancel": "Annuler",
+    "back": "Retour",
+    "next": "Étape suivante",
+    "settings": "Ouvrir les paramètres",
+    "delete": "Supprimer le projet",
+    "title": "Paramètres du compte",
+    "signin": "Se connecter",
+    "connect": "Connecter GitHub"
+  },
+  "messages": {
+    "saved": "Vos modifications ont été enregistrées.",
+    "welcome": "Bienvenue sur Quillo !",
+    "ready": "Vous êtes prêt !",
+    "error": "Une erreur s'est produite. Réessayez.",
+    "api": "Votre clé API Quillo est manquante.",
+    "github": "Nous synchronisons votre dépôt avec GitHub toutes les heures.",
+    "limit": "Vous avez atteint la limite API pour aujourd'hui.",
+    "empty": "Votre panier est vide.",
+    "invite": "Invitez votre équipe sur Quillo.",
+    "hint": "Ne partagez pas votre mot de passe.",
+    "export": "Exportez vos données depuis Quillo au format CSV.",
+    "wait": "Veuillez patienter...",
+    "loading": "Chargement…",
+    "quote": "Cliquez sur « Enregistrer » pour conserver vos modifications.",
+    "great": "Bravo 🎉"
+  },
+  "profile": {
+    "name": "Votre nom",
+    "email": "Votre adresse e-mail",
+    "password": "Modifiez votre mot de passe",
+    "avatar": "Téléversez votre photo",
+    "delete_q": "Voulez-vous vraiment supprimer votre compte ?",
+    "logout": "Vous êtes déconnecté.",
+    "plan": "Votre abonnement se renouvelle le {date}.",
+    "thanks": "Merci pour votre commande.",
+    "help": "Nous sommes là pour vous aider.",
+    "call": "Si vous le souhaitez, nous vous appelons.",
+    "start": "Vous pouvez commencer maintenant."
+  }
+}

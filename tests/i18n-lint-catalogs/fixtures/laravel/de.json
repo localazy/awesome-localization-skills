@@ -1,0 +1,7 @@
+{
+  "welcome": "Willkommen, :name!",
+  "inbox": "Du hast :anzahl neue Nachrichten (zuletzt um 10:30).",
+  "docs": "Siehe http://localhost:8080/docs oder host:port für Details.",
+  "shout": ":NAME ist beigetreten",
+  "plain": "Hinweis: das ist nur Text :)"
+}

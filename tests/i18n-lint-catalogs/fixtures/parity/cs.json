@@ -1,0 +1,12 @@
+{
+  "app": {
+    "title": "Dashboard overview",
+    "empty": "Zatím tu nic není",
+    "ok": "OK",
+    "url": "https://example.com/docs",
+    "brand": "Northwind Cloud Platform"
+  },
+  "only_target": "Jen v cílovém souboru",
+  "blank": "",
+  "spaced": "Ahoj,"
+}

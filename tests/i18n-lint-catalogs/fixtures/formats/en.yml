@@ -1,0 +1,7 @@
+en:
+  home:
+    title: "Welcome, %{name}"
+    cta: Sign up
+  items:
+    one: "%{count} item"
+    other: "%{count} items"

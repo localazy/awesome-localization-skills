@@ -1,0 +1,126 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.15"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install git (the tests build throwaway repositories)
+        run: |
+          command -v git >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq git; }
+          git --version
+      - name: Python version
+        run: python3 --version
+      - name: The gate (tool tests, repo checks, every skill's tests, every skill alone)
+        run: python3 tools/check.py --only tool-tests,checks,skills,standalone --verbose
+
+  # The runner image no longer offers Python 3.9, so the floor runs in the python:3.9 container.
+  # The image is pinned by digest inside tools/test_py39.sh.
+  test-py39:
+    name: test (3.9)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The gate under Python 3.9 (Docker)
+        run: bash tools/test_py39.sh
+
+  # Needs npm and the network, and follows the newest Claude Code. It reports and does not block.
+  plugin-validate:
+    name: plugin validate (non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Claude Code
+        id: setup
+        shell: bash
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          version="$(claude --version)"   # its own command: a failed lookup fails this step (bash -e), not an echo
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Validate the plugin strictly
+        id: probe
+        shell: bash
+        run: |
+          rc=0
+          claude plugin validate . --strict 2>&1 | tee probe.log || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### plugin validate (non-blocking)"
+            echo "- setup: ${{ steps.setup.outcome }}"
+            echo "- probe: ${{ steps.probe.outcome }} (exit code: ${{ steps.probe.outputs.rc || 'not run' }})"
+            echo "- tool: ${{ steps.setup.outputs.version || 'unknown' }}"
+            echo
+            echo '```'
+            if [ -f probe.log ]; then tail -n 15 probe.log; else echo "the probe did not run"; fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # The real installer. The list shows every skill, and one skill installed alone passes its tests.
+  install:
+    name: install with npx skills (non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      DISABLE_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Installer version
+        id: setup
+        shell: bash
+        run: |
+          resolved="$(npm view skills version)"   # its own command: a failed lookup fails this step (bash -e), not an echo
+          test -n "$resolved"
+          echo "resolved=$resolved" >> "$GITHUB_OUTPUT"
+          echo "version=skills $resolved" >> "$GITHUB_OUTPUT"
+      - name: "Install with npx skills (the list, then one skill alone)"
+        id: probe
+        shell: bash
+        run: |
+          rc=0
+          python3 tools/check_install.py --installer "skills@${{ steps.setup.outputs.resolved }}" 2>&1 | tee probe.log || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### install with npx skills (non-blocking)"
+            echo "- setup: ${{ steps.setup.outcome }}"
+            echo "- probe: ${{ steps.probe.outcome }} (exit code: ${{ steps.probe.outputs.rc || 'not run' }})"
+            echo "- tool: ${{ steps.setup.outputs.version || 'unknown' }}"
+            echo
+            echo '```'
+            if [ -f probe.log ]; then tail -n 15 probe.log; else echo "the probe did not run"; fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

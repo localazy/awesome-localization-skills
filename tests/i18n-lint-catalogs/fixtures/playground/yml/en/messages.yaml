@@ -1,0 +1,11 @@
+details:
+  educational:
+    other: This is an educational trail.
+  warn: Route is potentially unordered or incomplete. Elevation information
+    might be inaccurate.
+  note: 'Quoted over
+    two lines {n}'
+  list_one: "{{count}} thing"
+  list_other: "{{count}} things"
+flow: { a: Flow A, b: Flow B }
+regex: "^(?<Q>\\d{1,5}\\s\\d{1,5})"

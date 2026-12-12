@@ -1,0 +1,8 @@
+# Synced copies (SHARED in tools/sync_shared.py). GitHub hides them in diffs. A tool test keeps these lines equal to
+# sync_shared.gitattributes_lines(); hand-written lines go below the block.
+# synced-copies:begin
+skills/*/references/no-python-fallback.md linguist-generated
+skills/*/scripts/cldr_plurals.py linguist-generated
+skills/*/scripts/localazy_plural_forms.json linguist-generated
+skills/*/scripts/tokens.py linguist-generated
+# synced-copies:end

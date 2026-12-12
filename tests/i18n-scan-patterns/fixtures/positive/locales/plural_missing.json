@@ -1,0 +1,8 @@
+{
+  "inbox": "{count} messages unread",
+  "cart_one": "{count} item",
+  "cart_other": "{count} items",
+  "icu": "{count, plural, one {# a} other {# b}}",
+  "pages": "{count} of {total}",
+  "vue_pipe": "no apples | {count} apple | {count} apples"
+}

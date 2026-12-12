@@ -1,0 +1,6 @@
+{
+  "home": {"title": "Home", "legacy": "Old banner"},
+  "errors": {"a": "Err A", "b": "Err B"},
+  "common": {"api": {"x": "X", "y": "Y"}, "leaf": "Leaf"},
+  "plain_unused": "Never used"
+}

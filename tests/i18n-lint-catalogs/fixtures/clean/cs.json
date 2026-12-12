@@ -1,0 +1,8 @@
+{
+  "hello": "Ahoj {name}, máte <b>{n, plural, one {# zprávu} few {# zprávy} many {# zprávy} other {# zpráv}}</b>",
+  "save": "Uložit",
+  "items_one": "{{count}} položka",
+  "items_few": "{{count}} položky",
+  "items_many": "{{count}} položky",
+  "items_other": "{{count}} položek"
+}

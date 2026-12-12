@@ -1,0 +1,7 @@
+de:
+  home:
+    title: "Willkommen"
+    cta: Registrieren
+  items:
+    one: "%{count} Artikel"
+    other: "%{count} Artikel"

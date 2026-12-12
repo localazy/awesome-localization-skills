@@ -1,0 +1,8 @@
+{
+  "item_one": "{{count}} item",
+  "item_other": "{{count}} items",
+  "file_one": "One file",
+  "file_other": "{{count}} files",
+  "icu": "{n, plural, one {# comment} other {# comments}}",
+  "dog": {"one": "{count} dog", "other": "{count} dogs"}
+}

@@ -1,0 +1,6 @@
+{
+  "alerts": {
+    "files": "{count} soubor | {count} soubory | {count} souborů",
+    "rows": "{n} řádek | {n} řádky | {n} řádků"
+  }
+}

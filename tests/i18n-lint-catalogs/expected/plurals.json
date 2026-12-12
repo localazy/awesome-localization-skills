@@ -1,0 +1,109 @@
+{
+  "tool": "i18n-lint-catalogs",
+  "version": 1,
+  "source": "plurals/en.json",
+  "source_lang": "en",
+  "targets": [
+    {
+      "file": "plurals/ar.json",
+      "lang": "ar",
+      "keys": 4
+    },
+    {
+      "file": "plurals/ja.json",
+      "lang": "ja",
+      "keys": 4
+    },
+    {
+      "file": "plurals/ru.json",
+      "lang": "ru",
+      "keys": 4
+    }
+  ],
+  "summary": {
+    "error": 5,
+    "warning": 2,
+    "info": 0,
+    "by_id": {
+      "plural-category-extra": 2,
+      "plural-category-missing": 5
+    },
+    "counts": {
+      "plural_literal_one": 0,
+      "html_in_translation": 0,
+      "xliff_tag_leak_values": 0,
+      "xliff_tag_leak_markers": 0,
+      "tag_related": 0,
+      "tag_related_other": 0,
+      "placeholder_issues": 0,
+      "unused_key": 0,
+      "maybe_dynamic_key": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "plural-category-missing",
+      "severity": "error",
+      "file": "plurals/ar.json",
+      "line": 2,
+      "key": "item",
+      "lang": "ar",
+      "message": "plural forms missing for 'ar': ['zero', 'two', 'few', 'many'] (CLDR: ['zero', 'one', 'two', 'few', 'many', 'other'])"
+    },
+    {
+      "id": "plural-category-missing",
+      "severity": "error",
+      "file": "plurals/ar.json",
+      "line": 4,
+      "key": "file",
+      "lang": "ar",
+      "message": "plural forms missing for 'ar': ['zero', 'two', 'few', 'many'] (CLDR: ['zero', 'one', 'two', 'few', 'many', 'other'])"
+    },
+    {
+      "id": "plural-category-missing",
+      "severity": "error",
+      "file": "plurals/ar.json",
+      "line": 7,
+      "key": "dog",
+      "lang": "ar",
+      "message": "plural forms missing for 'ar': ['zero', 'two', 'few', 'many'] (CLDR: ['zero', 'one', 'two', 'few', 'many', 'other'])"
+    },
+    {
+      "id": "plural-category-missing",
+      "severity": "error",
+      "file": "plurals/ru.json",
+      "line": 2,
+      "key": "item",
+      "lang": "ru",
+      "message": "plural forms missing for 'ru': ['few'] (CLDR: ['one', 'few', 'many', 'other'])"
+    },
+    {
+      "id": "plural-category-missing",
+      "severity": "error",
+      "file": "plurals/ru.json",
+      "line": 9,
+      "key": "icu",
+      "lang": "ru",
+      "message": "ICU plural on 'n' missing for 'ru': ['few', 'many'] (CLDR: ['one', 'few', 'many', 'other'])",
+      "target": "{n, plural, one {# комментарий} other {# комментариев}}"
+    },
+    {
+      "id": "plural-category-extra",
+      "severity": "warning",
+      "file": "plurals/ja.json",
+      "line": 2,
+      "key": "item",
+      "lang": "ja",
+      "message": "'one' form in plural forms is never selected for 'ja' (CLDR: ['other'])"
+    },
+    {
+      "id": "plural-category-extra",
+      "severity": "warning",
+      "file": "plurals/ja.json",
+      "line": 4,
+      "key": "file",
+      "lang": "ja",
+      "message": "'one' form in plural forms is never selected for 'ja' (CLDR: ['other'])"
+    }
+  ]
+}

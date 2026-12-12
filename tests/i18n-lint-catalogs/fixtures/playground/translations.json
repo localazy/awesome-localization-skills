@@ -1,0 +1,4 @@
+{
+  "en": {"greeting": "Hi, %{name}!", "inbox": {"one": "%{count} message", "other": "%{count} messages"}, "logout": "Log out"},
+  "de": {"greeting": "Hallo, %{name}!", "inbox": {"one": "%{count} Nachricht", "other": "%{count} Nachrichten"}}
+}

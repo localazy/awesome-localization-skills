@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "_comment": "Where the upstream-derived data of shared/ came from: the plural data that cldr_plurals.py reads. `retrieved` is the UTC date the bytes or facts were fetched; hashes cover verbatim snapshots only.",
+  "entries": {
+    "localazy-plurals": {
+      "title": "Localazy default plural forms per language",
+      "kind": "snapshot",
+      "upstream": {
+        "source": "Localazy's default plural data as of 2024-06-27 (the forms before any Custom plural)",
+        "snapshot": "2024-06"
+      },
+      "retrieved": "2026-11-29",
+      "method": "a one-off offline conversion of that data (the converter is not published); the provenance block of the file says what it holds and how to verify it: GET /projects/{projectId}/plurals of the Localazy API",
+      "hashes": {
+        "shared/localazy_plural_forms.json": {
+          "sha256": "0680aca8804118814e23566a47e077bd6aa9dba0e86057ba701facb574cca08d",
+          "bytes": 74825
+        }
+      },
+      "refresh": "manual: compare with GET /projects/{projectId}/plurals of a project without a Custom plural, edit the file, then tools/sync_shared.py --write refreshes the copies",
+      "online_check": null,
+      "notes": "Per-skill copies are kept by tools/sync_shared.py. GET /projects/{id}/plurals is authoritative per project."
+    },
+    "cldr-plural-rules": {
+      "title": "CLDR 48 plural categories (generated block in shared/cldr_plurals.py)",
+      "kind": "generated",
+      "upstream": {
+        "source": "Node.js Intl.PluralRules (CLDR 48, ICU 78)",
+        "commit": null
+      },
+      "retrieved": "2026-11-29",
+      "method": "generated from Node.js Intl.PluralRules for the category-only block; hand-written rules checked against Node with a 0..200 sweep",
+      "refresh": "manual (needs node): compare the block with Intl.PluralRules of a newer CLDR",
+      "online_check": null
+    }
+  }
+}

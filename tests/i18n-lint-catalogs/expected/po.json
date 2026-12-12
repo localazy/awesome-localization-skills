@@ -1,0 +1,71 @@
+{
+  "tool": "i18n-lint-catalogs",
+  "version": 1,
+  "source": "formats/po/messages.pot",
+  "source_lang": null,
+  "targets": [
+    {
+      "file": "formats/po/de.po",
+      "lang": "de",
+      "keys": 3
+    },
+    {
+      "file": "formats/po/ru.po",
+      "lang": "ru",
+      "keys": 3
+    }
+  ],
+  "summary": {
+    "error": 2,
+    "warning": 1,
+    "info": 0,
+    "by_id": {
+      "placeholder-renamed": 1,
+      "po-nplurals-mismatch": 1,
+      "value-empty": 1
+    },
+    "counts": {
+      "plural_literal_one": 0,
+      "html_in_translation": 0,
+      "xliff_tag_leak_values": 0,
+      "xliff_tag_leak_markers": 0,
+      "tag_related": 0,
+      "tag_related_other": 0,
+      "placeholder_issues": 1,
+      "unused_key": 0,
+      "maybe_dynamic_key": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "placeholder-renamed",
+      "severity": "error",
+      "file": "formats/po/de.po",
+      "line": 6,
+      "key": "Hello %(name)s",
+      "lang": "de",
+      "message": "placeholder names differ: source has ['%(name)s'], target has ['%(nom)s']",
+      "source": "Hello %(name)s",
+      "target": "Hallo %(nom)s"
+    },
+    {
+      "id": "po-nplurals-mismatch",
+      "severity": "error",
+      "file": "formats/po/ru.po",
+      "line": null,
+      "key": null,
+      "lang": "ru",
+      "message": "header nplurals=2 but 'ru' normally uses 3 in gettext: fix the header, then every plural entry needs that many msgstr[n]"
+    },
+    {
+      "id": "value-empty",
+      "severity": "warning",
+      "file": "formats/po/de.po",
+      "line": 9,
+      "key": "Save",
+      "lang": "de",
+      "message": "translation is empty",
+      "source": "Save"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "candidates": [
+    {
+      "kind": "text",
+      "hint": "h1",
+      "text": "Sign in to your account",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 10,
+      "existing_key": null
+    },
+    {
+      "kind": "text",
+      "hint": "p",
+      "text": "Hello, {firstName}! Welcome back.",
+      "placeholders": [
+        "firstName"
+      ],
+      "confidence": "high",
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 11,
+      "existing_key": null
+    },
+    {
+      "kind": "attribute",
+      "hint": "placeholder",
+      "text": "Email address",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 12,
+      "existing_key": null
+    },
+    {
+      "kind": "attribute",
+      "hint": "aria-label",
+      "text": "Email",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 12,
+      "existing_key": null
+    },
+    {
+      "kind": "text",
+      "hint": "button",
+      "text": "Sign in",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 14,
+      "existing_key": null
+    },
+    {
+      "kind": "text",
+      "hint": "a",
+      "text": "Forgot password?",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 16,
+      "existing_key": null
+    },
+    {
+      "kind": "text",
+      "hint": "span",
+      "text": "New",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 17,
+      "existing_key": null
+    },
+    {
+      "kind": "text",
+      "hint": "p",
+      "text": "Cancel",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 20,
+      "existing_key": "common.cancel"
+    },
+    {
+      "kind": "js-prop",
+      "hint": "message",
+      "text": "Changes saved successfully",
+      "placeholders": [],
+      "confidence": "low",
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 26,
+      "existing_key": null
+    },
+    {
+      "kind": "js-call",
+      "hint": "alert",
+      "text": "Password updated",
+      "placeholders": [],
+      "confidence": "medium",
+      "file": "react-app/before/LoginForm.jsx",
+      "line": 27,
+      "existing_key": null
+    }
+  ]
+}

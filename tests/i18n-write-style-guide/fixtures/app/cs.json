@@ -1,0 +1,43 @@
+{
+  "common": {
+    "save": "Uložit změny",
+    "cancel": "Zrušit",
+    "back": "Zpět",
+    "next": "Další krok",
+    "settings": "Otevřít nastavení",
+    "delete": "Smazat projekt",
+    "title": "Nastavení účtu",
+    "signin": "Přihlásit se",
+    "connect": "Připojit GitHub"
+  },
+  "messages": {
+    "saved": "Změny byly uloženy.",
+    "welcome": "Vítejte v Quillo!",
+    "ready": "Vše je připraveno!",
+    "error": "Něco se pokazilo. Zkuste to znovu.",
+    "api": "Chybí klíč API pro Quillo.",
+    "github": "Repozitář synchronizujeme s GitHub každou hodinu.",
+    "limit": "Dnešní limit API byl vyčerpán.",
+    "empty": "Váš košík je prázdný.",
+    "invite": "Pozvěte tým do Quillo.",
+    "hint": "Heslo nikomu nesdělujte.",
+    "export": "Exportujte data z Quillo jako CSV.",
+    "wait": "Čekejte prosím...",
+    "loading": "Načítání…",
+    "quote": "Klikněte na „Uložit“.",
+    "great": "Skvělé 🎉"
+  },
+  "profile": {
+    "name": "Jméno",
+    "email": "E-mailová adresa",
+    "password": "Změnit heslo",
+    "avatar": "Nahrát fotku",
+    "delete_q": "Opravdu chcete smazat účet?",
+    "logout": "Byli jste odhlášeni.",
+    "plan": "Předplatné se obnoví {date}.",
+    "thanks": "Děkujeme za objednávku.",
+    "help": "Rádi vám pomůžeme.",
+    "call": "Pokud chcete, zavoláme vám.",
+    "start": "Můžete začít."
+  }
+}

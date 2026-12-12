@@ -1,0 +1,66 @@
+{
+  "candidates": [
+    {
+      "kind": "text",
+      "hint": "h1",
+      "text": "Sign in to your account",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "vue-app/before/LoginForm.vue",
+      "line": 3,
+      "existing_key": null
+    },
+    {
+      "kind": "text",
+      "hint": "p",
+      "text": "Hello, {firstName}! Welcome back.",
+      "placeholders": [
+        "firstName"
+      ],
+      "confidence": "high",
+      "file": "vue-app/before/LoginForm.vue",
+      "line": 4,
+      "existing_key": null
+    },
+    {
+      "kind": "attribute",
+      "hint": "placeholder",
+      "text": "Email address",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "vue-app/before/LoginForm.vue",
+      "line": 5,
+      "existing_key": null
+    },
+    {
+      "kind": "text",
+      "hint": "button",
+      "text": "Sign in",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "vue-app/before/LoginForm.vue",
+      "line": 7,
+      "existing_key": null
+    },
+    {
+      "kind": "attribute",
+      "hint": "alt",
+      "text": "Company logo",
+      "placeholders": [],
+      "confidence": "high",
+      "file": "vue-app/before/LoginForm.vue",
+      "line": 11,
+      "existing_key": null
+    },
+    {
+      "kind": "js-call",
+      "hint": "alert",
+      "text": "Welcome back to the app",
+      "placeholders": [],
+      "confidence": "medium",
+      "file": "vue-app/before/LoginForm.vue",
+      "line": 20,
+      "existing_key": null
+    }
+  ]
+}

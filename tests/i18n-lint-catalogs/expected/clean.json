@@ -1,0 +1,31 @@
+{
+  "tool": "i18n-lint-catalogs",
+  "version": 1,
+  "source": "clean/en.json",
+  "source_lang": "en",
+  "targets": [
+    {
+      "file": "clean/cs.json",
+      "lang": "cs",
+      "keys": 3
+    }
+  ],
+  "summary": {
+    "error": 0,
+    "warning": 0,
+    "info": 0,
+    "by_id": {},
+    "counts": {
+      "plural_literal_one": 0,
+      "html_in_translation": 0,
+      "xliff_tag_leak_values": 0,
+      "xliff_tag_leak_markers": 0,
+      "tag_related": 0,
+      "tag_related_other": 0,
+      "placeholder_issues": 0,
+      "unused_key": 0,
+      "maybe_dynamic_key": 0
+    }
+  },
+  "findings": []
+}

@@ -1,0 +1,8 @@
+{
+  "home": {"title": "Home"},
+  "ns": {"a": "A", "b": "B"},
+  "status": {"open": "Open", "closed": "Closed"},
+  "kp": {"x": "X"},
+  "css": {"never_used": "Never used anywhere"},
+  "plain": {"unused": "Unused"}
+}

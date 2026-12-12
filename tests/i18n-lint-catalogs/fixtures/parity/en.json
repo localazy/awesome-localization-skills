@@ -1,0 +1,12 @@
+{
+  "app": {
+    "title": "Dashboard overview",
+    "empty": "Nothing here yet",
+    "ok": "OK",
+    "url": "https://example.com/docs",
+    "brand": "Northwind Cloud Platform"
+  },
+  "only_source": "Only in the source",
+  "blank": "Needs a translation",
+  "spaced": "Hello, "
+}

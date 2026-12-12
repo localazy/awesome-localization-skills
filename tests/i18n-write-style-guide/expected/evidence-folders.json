@@ -1,0 +1,115 @@
+{
+  "source_language": "en",
+  "languages": [
+    "de"
+  ],
+  "catalogs": {
+    "layout": "folder-per-language",
+    "files": {
+      "de": [
+        "de/common.json"
+      ],
+      "en": [
+        "en/common.json"
+      ]
+    },
+    "strings": {
+      "de": 3,
+      "en": 3
+    },
+    "skipped": []
+  },
+  "address": {
+    "de": {
+      "status": "too few to tell",
+      "informal": 0,
+      "formal": 0,
+      "examples": [],
+      "informal_examples": [],
+      "formal_examples": [],
+      "words": {
+        "informal": [
+          "du",
+          "dich",
+          "dir",
+          "dein",
+          "deine",
+          "deinen",
+          "deinem",
+          "deiner",
+          "deines"
+        ],
+        "formal": [
+          "Sie",
+          "Ihnen",
+          "Ihr",
+          "Ihre",
+          "Ihren",
+          "Ihrem",
+          "Ihrer",
+          "Ihres"
+        ]
+      }
+    }
+  },
+  "capitalization": {
+    "labels": 1,
+    "title": 1,
+    "sentence": 0,
+    "mixed": 0,
+    "lowercase": 0,
+    "examples": [
+      "common.sign_in"
+    ],
+    "title_examples": [
+      "common.sign_in"
+    ],
+    "sentence_examples": []
+  },
+  "punctuation": {
+    "de": {
+      "strings": 3,
+      "one_sentence": 0,
+      "final_period": 0,
+      "final_period_share": null,
+      "exclamation_marks": 1,
+      "exclamation_per_100": 33.3,
+      "ellipsis_three_dots": 0,
+      "ellipsis_character": 0,
+      "quotes": {},
+      "examples": []
+    },
+    "en": {
+      "strings": 3,
+      "one_sentence": 0,
+      "final_period": 0,
+      "final_period_share": null,
+      "exclamation_marks": 1,
+      "exclamation_per_100": 33.3,
+      "ellipsis_three_dots": 0,
+      "ellipsis_character": 0,
+      "quotes": {},
+      "examples": []
+    }
+  },
+  "tone": {
+    "strings": 3,
+    "contractions": 0,
+    "first_person_plural": 0,
+    "emoji": 0,
+    "exclamation_strings": 1,
+    "examples": [
+      "common.hello"
+    ]
+  },
+  "do_not_translate": {
+    "status": "measured",
+    "candidates": []
+  },
+  "docs": null,
+  "not_measured": [
+    "the verb form of buttons and labels (decide it with the user for each language)",
+    "gender, the product, the audience and the links (from the user or the docs)",
+    "forms of address outside de, fr, cs and nl"
+  ]
+}

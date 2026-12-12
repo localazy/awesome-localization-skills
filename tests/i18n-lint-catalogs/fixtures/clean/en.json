@@ -1,0 +1,6 @@
+{
+  "hello": "Hello {name}, you have <b>{n, plural, one {# message} other {# messages}}</b>",
+  "save": "Save",
+  "items_one": "{{count}} item",
+  "items_other": "{{count}} items"
+}

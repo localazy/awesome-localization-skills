@@ -1,0 +1,42 @@
+name: Bug report
+description: A skill or script does the wrong thing, or a test fails.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. For a security problem, do not open an issue: see SECURITY.md. Never paste a key, token or private file content.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - i18n-scan-patterns
+        - i18n-externalize-strings
+        - i18n-lint-catalogs
+        - i18n-write-plurals-icu
+        - i18n-extract-glossary
+        - i18n-write-style-guide
+        - tools or tests of the repository
+        - not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: The prompt you gave the agent, or the script command you ran, and its output.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The smallest file or catalog that shows it, with the command. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Setup
+      description: Agent and its version, install route (Claude Code plugin, npx skills, Gemini CLI, copy), operating system and Python version.
+    validations:
+      required: true

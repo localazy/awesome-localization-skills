@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title data-i18n="meta.title">Acme</title>
+  <style>.hero::after { content: "decor"; }</style>
+</head>
+<body>
+  <!-- Marketing hero -->
+  <h1 class="hero" data-i18n="home.hero.ship_faster_with_acme">Ship faster with Acme</h1>
+  <p data-i18n="home.text.trusted_by_teams">Trusted by 10,000 teams worldwide.</p>
+  <button id="cta" data-i18n="home.button.get_started">Get started</button>
+  <code>npm install acme</code>
+  <script>
+    document.getElementById('cta').addEventListener('click', function () {
+      notify(t("home.message.thanks_for_signing_up"));
+      location.href = "/signup";
+    });
+  </script>
+</body>
+</html>

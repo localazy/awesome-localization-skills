@@ -1,0 +1,11 @@
+{
+  "alerts": {
+    "approved": "Pedido de 1 artículo enviado. | Pedidos de {count} artículos enviados.",
+    "select_all": "Seleccionar <x id=\"1\"/> tienda | Seleccionar {count} tiendas",
+    "projects": "Ninguna cesta | 1 cesta | {count} cestas",
+    "files": "{count} archivo | {count} archivos",
+    "rows": "{n} fila | {n} filas",
+    "confirm_delete": "¿Eliminar la reserva de {0}?",
+    "banner": "Enviado a {email}"
+  }
+}

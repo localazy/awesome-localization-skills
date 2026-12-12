@@ -1,0 +1,110 @@
+{
+  "_note": "golden of scripts/extract_terms.py on tests/fixtures/pool-app (selected fields); regenerate only when a change is intended",
+  "candidates": [
+    {
+      "term": "Taskwave",
+      "category": "brand/do-not-translate",
+      "kind": "seed",
+      "translateTerm": false,
+      "caseSensitive": true,
+      "count": 2
+    },
+    {
+      "term": "CDN",
+      "category": "acronym",
+      "kind": "acronym",
+      "translateTerm": false,
+      "caseSensitive": true,
+      "count": 2
+    },
+    {
+      "term": "OTA",
+      "category": "acronym",
+      "kind": "acronym",
+      "translateTerm": false,
+      "caseSensitive": true,
+      "count": 1
+    },
+    {
+      "term": "GitHub",
+      "category": "third-party-name",
+      "kind": "camelcase",
+      "translateTerm": false,
+      "caseSensitive": true,
+      "count": 2
+    },
+    {
+      "term": "taskwave sync",
+      "category": "brand/do-not-translate",
+      "kind": "code",
+      "translateTerm": false,
+      "caseSensitive": true,
+      "count": 2
+    },
+    {
+      "term": "upload",
+      "category": "domain-term",
+      "kind": "term",
+      "translateTerm": true,
+      "caseSensitive": false,
+      "count": 5
+    },
+    {
+      "term": "seat",
+      "category": "domain-term",
+      "kind": "term",
+      "translateTerm": true,
+      "caseSensitive": false,
+      "count": 7
+    },
+    {
+      "term": "string",
+      "category": "special-sense",
+      "kind": "term",
+      "translateTerm": true,
+      "caseSensitive": false,
+      "count": 3
+    },
+    {
+      "term": "phrase",
+      "category": "special-sense",
+      "kind": "term",
+      "translateTerm": true,
+      "caseSensitive": false,
+      "count": 3
+    },
+    {
+      "term": "key",
+      "category": "special-sense",
+      "kind": "term",
+      "translateTerm": true,
+      "caseSensitive": false,
+      "count": 3
+    },
+    {
+      "term": "key",
+      "category": "consistency-group",
+      "kind": "synonym family: unit of translation",
+      "translateTerm": true,
+      "caseSensitive": false,
+      "count": 9
+    },
+    {
+      "term": "canceled",
+      "category": "consistency-group",
+      "kind": "spelling variants",
+      "translateTerm": true,
+      "caseSensitive": false,
+      "count": 4
+    },
+    {
+      "term": "style guide",
+      "category": "consistency-group",
+      "kind": "spelling variants",
+      "translateTerm": true,
+      "caseSensitive": false,
+      "count": 5
+    }
+  ],
+  "excluded_count": 68
+}

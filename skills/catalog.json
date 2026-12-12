@@ -1,0 +1,161 @@
+{
+  "_comment": "Source of truth for the skill set: naming grammar, safety class and hand-offs. tools/lint_skillset.py checks every skill against it; the README table and each SKILL.md `Mode:` and `Next:` line follow it (tools/lint_skillset.py --write-lines).",
+  "grammar": "<family>-<verb>-<object>; family i18n (works with any translation tool); verb from the closed list below; the verb names the safety class; object is 1-3 words with no 'and'",
+  "families": [
+    "i18n"
+  ],
+  "verbs": {
+    "read-only": [
+      "scan",
+      "lint"
+    ],
+    "may-write": [
+      "write",
+      "externalize",
+      "extract"
+    ]
+  },
+  "not_skill_tokens": [
+    "i18n-t",
+    "i18n-ignore",
+    "i18n-js",
+    "i18n-title",
+    "i18n-plan",
+    "i18n-scan-ignore",
+    "i18n-scan-ignore-file"
+  ],
+  "readme_order": {
+    "i18n": [
+      "i18n-scan-patterns",
+      "i18n-externalize-strings",
+      "i18n-lint-catalogs",
+      "i18n-write-plurals-icu",
+      "i18n-extract-glossary",
+      "i18n-write-style-guide"
+    ]
+  },
+  "skills": [
+    {
+      "name": "i18n-externalize-strings",
+      "family": "i18n",
+      "verb": "externalize",
+      "object": "strings",
+      "summary": "Move hard-coded strings into the project's i18n files with good keys",
+      "mode": "writes-after-confirm",
+      "needs": [
+        "files"
+      ],
+      "handoffs": [
+        {
+          "skill": "i18n-lint-catalogs",
+          "when": "the catalogs are written and you want them validated"
+        },
+        {
+          "skill": "i18n-write-plurals-icu",
+          "when": "a string carries a count and needs real plural forms"
+        }
+      ]
+    },
+    {
+      "name": "i18n-extract-glossary",
+      "family": "i18n",
+      "verb": "extract",
+      "object": "glossary",
+      "summary": "Judge an evidence-based glossary shortlist row by row (names, acronyms, jargon, special senses, wording to unify) in a worksheet, render and strictly check the report; export the approved terms",
+      "mode": "writes-after-confirm",
+      "needs": [
+        "files"
+      ],
+      "handoffs": [
+        {
+          "skill": "i18n-write-style-guide",
+          "when": "tone, formality or forms of address, not terms, are the gap"
+        }
+      ]
+    },
+    {
+      "name": "i18n-lint-catalogs",
+      "family": "i18n",
+      "verb": "lint",
+      "object": "catalogs",
+      "summary": "Check translated catalogs against the source, or every catalog set of a monorepo in one run (`--config --all`): a summary by default (`--details` for every finding) with per-language denominators; placeholders, tags and html-in-translation, plural forms (hardcoded 1), parity, unused keys; reads localazy.json and vue-i18n",
+      "mode": "read-only",
+      "needs": [
+        "files"
+      ],
+      "handoffs": [
+        {
+          "skill": "i18n-write-plurals-icu",
+          "when": "plural forms are missing or wrong and the messages need rewriting"
+        },
+        {
+          "skill": "i18n-scan-patterns",
+          "when": "the cause is in the code"
+        }
+      ]
+    },
+    {
+      "name": "i18n-scan-patterns",
+      "family": "i18n",
+      "verb": "scan",
+      "object": "patterns",
+      "summary": "Find strings that break translation in code and source catalogs, whole monorepo by default with a per-scope summary first (`--include-unmanaged` for packages outside Localazy): concatenation, fragments, plurals, hard-coded and default text, mailto, case changes, v-html, locale-pinned code and money formatting",
+      "mode": "read-only",
+      "needs": [
+        "files"
+      ],
+      "handoffs": [
+        {
+          "skill": "i18n-write-plurals-icu",
+          "when": "plural logic needs rewriting"
+        },
+        {
+          "skill": "i18n-externalize-strings",
+          "when": "hard-coded text should move into catalogs"
+        },
+        {
+          "skill": "i18n-lint-catalogs",
+          "when": "translated files should be validated"
+        }
+      ]
+    },
+    {
+      "name": "i18n-write-plurals-icu",
+      "family": "i18n",
+      "verb": "write",
+      "object": "plurals-icu",
+      "summary": "Plural categories per language, ICU MessageFormat authoring and lint",
+      "mode": "writes-after-confirm",
+      "needs": [
+        "files"
+      ],
+      "handoffs": [
+        {
+          "skill": "i18n-lint-catalogs",
+          "when": "the corrected messages should be validated across the translated files"
+        },
+        {
+          "skill": "i18n-scan-patterns",
+          "when": "plural bugs should be found across the codebase"
+        }
+      ]
+    },
+    {
+      "name": "i18n-write-style-guide",
+      "family": "i18n",
+      "verb": "write",
+      "object": "style-guide",
+      "summary": "Draft a style guide from repository evidence (tone, formality and form of address per language, verb form, capitalization, punctuation, do-not-translate list) in a judged worksheet; write a vendor-neutral Markdown file and, on request, Localazy style guide fields",
+      "mode": "writes-after-confirm",
+      "needs": [
+        "files"
+      ],
+      "handoffs": [
+        {
+          "skill": "i18n-extract-glossary",
+          "when": "the do-not-translate names and product terms should become glossary entries"
+        }
+      ]
+    }
+  ]
+}

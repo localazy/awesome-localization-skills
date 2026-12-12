@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome">Привет, %1$s!</string>
+    <string name="markup">Нажмите <b>Старт</b></string>
+    <string name="no_translation">Настройки</string>
+    <plurals name="messages">
+        <item quantity="one">%d сообщение</item>
+        <item quantity="other">%d сообщений</item>
+    </plurals>
+</resources>

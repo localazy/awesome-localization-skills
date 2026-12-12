@@ -1,0 +1,20 @@
+{
+  "note": "The ship list: what an install carries (tools/build_release.py builds it; the release flow publishes it). A pattern is a file path, or a folder followed by /** for every file under it. Not shipped: tests/, tools/, shared/, CHANGELOG.md, VERSION.",
+  "include": [
+    "skills/**",
+    ".claude-plugin/**",
+    ".codex-plugin/**",
+    ".cursor-plugin/**",
+    ".agents/plugins/marketplace.json",
+    "gemini-extension.json",
+    "GEMINI.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "rewrite_links": {
+    "files": ["README.md"],
+    "base": "https://github.com/localazy/awesome-localization-skills/blob/main/"
+  },
+  "forbidden_folders": ["tests", "research", "tools", "shared"],
+  "forbidden_files": ["test_*.py"]
+}

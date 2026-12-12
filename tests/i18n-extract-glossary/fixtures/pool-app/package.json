@@ -1,0 +1,5 @@
+{
+  "name": "taskwave-web",
+  "homepage": "https://taskwave.example.com",
+  "scripts": {"build": "vite build"}
+}

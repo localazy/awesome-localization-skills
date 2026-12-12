@@ -1,0 +1,56 @@
+{
+  "tool": "i18n-lint-catalogs",
+  "version": 1,
+  "source": "formats/en.arb",
+  "source_lang": "en",
+  "targets": [
+    {
+      "file": "formats/cs.arb",
+      "lang": "cs",
+      "keys": 2
+    }
+  ],
+  "summary": {
+    "error": 2,
+    "warning": 0,
+    "info": 0,
+    "by_id": {
+      "placeholder-renamed": 1,
+      "plural-category-missing": 1
+    },
+    "counts": {
+      "plural_literal_one": 0,
+      "html_in_translation": 0,
+      "xliff_tag_leak_values": 0,
+      "xliff_tag_leak_markers": 0,
+      "tag_related": 0,
+      "tag_related_other": 0,
+      "placeholder_issues": 1,
+      "unused_key": 0,
+      "maybe_dynamic_key": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "placeholder-renamed",
+      "severity": "error",
+      "file": "formats/cs.arb",
+      "line": 3,
+      "key": "hello",
+      "lang": "cs",
+      "message": "placeholder names differ: source has ['name'], target has ['jmeno']",
+      "source": "Hello {name}",
+      "target": "Ahoj {jmeno}"
+    },
+    {
+      "id": "plural-category-missing",
+      "severity": "error",
+      "file": "formats/cs.arb",
+      "line": 4,
+      "key": "msgs",
+      "lang": "cs",
+      "message": "ICU plural on 'count' missing for 'cs': ['few'] (CLDR: ['one', 'few', 'many', 'other'])",
+      "target": "{count, plural, one {# zpráva} other {# zpráv}}"
+    }
+  ]
+}

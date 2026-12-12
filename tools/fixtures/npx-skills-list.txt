@@ -1,0 +1,40 @@
+
+│
+●   claude-code_2-1-332_agent  Agent detected — installing non-interactively
+[?25l│
+◇  Source: /work/awesome-localization-skills
+[?25h[?25l│
+◇  Local path validated
+[?25h[?25l│
+◇  Found 6 skills
+[?25h
+│
+◇  Available Skills
+│
+│    i18n-externalize-strings
+│
+│      Moves hard-coded UI text into the project's existing i18n catalog with collision-safe keys, from a written plan, one file at a time. Use for 'extract strings', 'externalize strings', 'make this translatable', 'wrap strings in t()', 'how should I name keys', 'internationalize this component', 'my app only works in English'. Asks before writing. Not for validating the result (use i18n-lint-catalogs), plural rewrites (use i18n-write-plurals-icu) or Localazy upload config.
+│
+│    i18n-extract-glossary
+│
+│      Builds a short, evidence-based glossary shortlist (brand names, acronyms to keep, domain jargon, everyday words used in a special sense, inconsistent wording) from source strings, key paths and docs, keeps terms a translator could get wrong in context and shows the curated table; exports only terms you approve. Asks before writing. Use for 'terminology', 'build a glossary', 'do-not-translate list', 'terms translators keep getting wrong', 'brand names must not be translated', 'same word translated differently'. Not for checking translations against a glossary, editing terms already in Localazy, or tone and forms of address (use i18n-write-style-guide).
+│
+│    i18n-lint-catalogs
+│
+│      Validates translated catalogs against the source catalog with a deterministic script, flagging broken placeholders, tags, missing and unused keys and wrong plural forms. Use for 'broken placeholder', 'check my translation files', 'key parity', 'find missing translations', 'CI check for translations', 'plural forms missing', 'singular strings that hardcode 1', 'translated text lost the variables', 'unused keys', 'keys no code references'. Reads only. Not for judging translation quality, code bugs (use i18n-scan-patterns) or plural rewrites (use i18n-write-plurals-icu).
+│
+│    i18n-scan-patterns
+│
+│      Scans code and source catalogs for patterns that break translation: concatenated sentences, plural conditionals, hard-coded text, manual date formats. Works on a directory or only on the lines a git diff adds. Use for 'find concatenated strings', 'translators cannot translate this', 'bad plurals', 'check this PR for i18n issues', 'hard-coded strings', 'will this break translations', 'why is this untranslatable'. Reads only. Not for validating translated files (use i18n-lint-catalogs), plural rewrites (use i18n-write-plurals-icu) or moving strings out of code (use i18n-externalize-strings).
+│
+│    i18n-write-plurals-icu
+│
+│      Writes and fixes plural messages and ICU MessageFormat, looking up each language's CLDR plural categories with a script and linting the result. Use for 'plurals', '1 item vs 2 items', 'Russian plural', 'which plural forms does language X need', 'ICU plural', 'selectordinal', 'apostrophe in ICU', 'item(s) in my text'. Asks before writing. Not for finding plural bugs across a codebase (use i18n-scan-patterns), validating translated files (use i18n-lint-catalogs) or Localazy plural file encodings.
+│
+│    i18n-write-style-guide
+│
+│      Drafts a translation style guide from evidence in the repository: tone, formality and form of address per language, verb form for buttons, capitalization, punctuation and a do-not-translate list, each rule with the strings that support it, as a vendor-neutral file. Use for 'write a style guide for translators', 'formal or informal address in German', 'tone of voice for our translations', 'du or Sie', 'instructions for the AI translator'. Asks before writing. Not for glossary terms (use i18n-extract-glossary), per-key notes or MT and AI setup.
+
+│
+└  Use --skill <name> to install specific skills
+

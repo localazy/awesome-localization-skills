@@ -1,0 +1,7 @@
+<resources>
+    <string name="inbox">%d messages unread</string>
+    <plurals name="files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+</resources>

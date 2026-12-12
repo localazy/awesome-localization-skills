@@ -1,0 +1,91 @@
+{
+  "tool": "i18n-lint-catalogs",
+  "version": 1,
+  "source": "vue-norules/locales/en.json",
+  "source_lang": "en",
+  "targets": [
+    {
+      "file": "vue-norules/locales/cs.json",
+      "lang": "cs",
+      "keys": 3
+    },
+    {
+      "file": "vue-norules/locales/es.json",
+      "lang": "es",
+      "keys": 3
+    },
+    {
+      "file": "vue-norules/locales/ru.json",
+      "lang": "ru",
+      "keys": 3
+    }
+  ],
+  "summary": {
+    "error": 0,
+    "warning": 2,
+    "info": 1,
+    "by_id": {
+      "identical-to-source": 1,
+      "plural-pipe-count": 2
+    },
+    "counts": {
+      "plural_literal_one": 0,
+      "html_in_translation": 0,
+      "xliff_tag_leak_values": 0,
+      "xliff_tag_leak_markers": 0,
+      "tag_related": 0,
+      "tag_related_other": 0,
+      "placeholder_issues": 0,
+      "unused_key": 0,
+      "maybe_dynamic_key": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "plural-pipe-count",
+      "severity": "warning",
+      "file": "vue-norules/locales/cs.json",
+      "line": 1,
+      "key": "files",
+      "lang": "cs",
+      "message": "pipe plural has 2 form(s) here (2 in the source) but 'cs' needs 3 (one, few, many, other, CLDR): the form for some numbers will be missing or wrong; vue-i18n also needs a custom pluralRules entry for the language",
+      "source": "{count} file | {count} files",
+      "target": "{count} soubor | {count} souborů"
+    },
+    {
+      "id": "plural-pipe-count",
+      "severity": "warning",
+      "file": "vue-norules/locales/ru.json",
+      "line": 1,
+      "key": "files",
+      "lang": "ru",
+      "message": "pipe plural has 2 form(s) here (2 in the source) but 'ru' needs 4 (one, few, many, other, CLDR): the form for some numbers will be missing or wrong; vue-i18n also needs a custom pluralRules entry for the language",
+      "source": "{count} file | {count} files",
+      "target": "{count} файл | {count} файлов"
+    },
+    {
+      "id": "identical-to-source",
+      "severity": "info",
+      "file": "vue-norules/locales/ru.json",
+      "line": null,
+      "key": null,
+      "lang": "ru",
+      "message": "1 value(s) identical to the source: 1 multi-word value(s) that may be sentences nobody translated (e.g. \"d'accord {name}\"). Often legitimate, and Localazy's filterSource drops untranslated copies on upload; read the multi-word ones",
+      "count": 1,
+      "multi_word": 1,
+      "sample": [],
+      "multi_word_sample": [
+        {
+          "key": "note",
+          "value": "d'accord {name}"
+        }
+      ]
+    }
+  ],
+  "context": {
+    "profile_from": "default",
+    "library": "vue-i18n",
+    "library_reason": "package.json depends on vue-i18n",
+    "plural_suffix_keys": "strict"
+  }
+}

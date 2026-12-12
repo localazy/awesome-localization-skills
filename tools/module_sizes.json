@@ -1,0 +1,17 @@
+{
+  "note": "Ceilings of the long skill scripts (rule module-size of tools/lint_skillset.py): a file of skills/*/scripts/ or shared/ above limits.file_lines, and a function in one above limits.function_lines, must be listed here and may not grow past its entry. Lower an entry when its file is next touched (python3 tools/lint_skillset.py --report module-sizes shows the slack); never raise one to get green.",
+  "limits": {
+    "file_lines": 1000,
+    "function_lines": 150
+  },
+  "files": {
+    "skills/i18n-extract-glossary/scripts/extract_terms.py": 1841,
+    "skills/i18n-lint-catalogs/scripts/lint_catalog.py": 2504,
+    "skills/i18n-scan-patterns/scripts/scan.py": 1902
+  },
+  "functions": {
+    "skills/i18n-extract-glossary/scripts/extract_terms.py:build_pool": 298,
+    "skills/i18n-lint-catalogs/scripts/lint_catalog.py:main_all": 193,
+    "skills/i18n-scan-patterns/scripts/scan.py:main": 178
+  }
+}

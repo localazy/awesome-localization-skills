@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="single">Hello %s</string>
+    <string name="single_numbered">Hello %1$s</string>
+    <string name="two_numbered">%1$s sent %2$d files</string>
+    <string name="discount">Save %1$d%% today</string>
+    <string name="percent_static">Save 50% today</string>
+    <string name="raw" formatted="false">Done 100%</string>
+    <string name="empty_src"></string>
+    <string name="only_src">Only in source</string>
+</resources>

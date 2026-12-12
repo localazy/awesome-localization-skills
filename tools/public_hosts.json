@@ -1,0 +1,26 @@
+{
+  "note": "Every host the public tree may name (tools/textguard.py public): URL hosts, e-mail domains and bare host names, each by its full name. A host that is not listed fails, so a testing server cannot slip in; a new one is added only after a person has checked it.",
+  "hosts": [
+    "127.0.0.1",
+    "acme-labs.io",
+    "api.localazy.com",
+    "docs.example.com",
+    "exa",
+    "example.com",
+    "example.invalid",
+    "github.com",
+    "host",
+    "keepachangelog.com",
+    "localazy.com",
+    "localhost",
+    "mple.com",
+    "quillo.example",
+    "semver.org",
+    "t.invalid",
+    "taskwave.example.com",
+    "www.contributor-covenant.org",
+    "www.example.com",
+    "www.unicode.org",
+    "x"
+  ]
+}

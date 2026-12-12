@@ -1,0 +1,38 @@
+{
+  "note": "The Localazy names the public tree may use (tools/textguard.py public): reference file names, finding ids, a data key, and the invented names of the tool tests. Any other localazy-<name> token, or a github.com/localazy/<repository> that `repositories` does not list, fails: it may name a private repository, skill or bundle. Add a name only after checking that it is public or invented.",
+  "localazy_names": [
+    "localazy-add-extra",
+    "localazy-b",
+    "localazy-c",
+    "localazy-check",
+    "localazy-check-other",
+    "localazy-check-thing",
+    "localazy-extra-thing",
+    "localazy-frobnicate-thing",
+    "localazy-ghost",
+    "localazy-ghost-skill",
+    "localazy-glossary",
+    "localazy-gone-thing",
+    "localazy-icu-not-converted",
+    "localazy-icu-round-trip",
+    "localazy-nope-nope",
+    "localazy-not-there",
+    "localazy-notes",
+    "localazy-old-name",
+    "localazy-other-thing",
+    "localazy-plurals",
+    "localazy-scan-extra",
+    "localazy-scan-ghost",
+    "localazy-scan-lost",
+    "localazy-scan-old",
+    "localazy-scan-things",
+    "localazy-scan-x",
+    "localazy-setup-ghost",
+    "localazy-setup-thing",
+    "localazy-setup-thing-and-more",
+    "localazy-tools"
+  ],
+  "repositories": [
+    "awesome-localization-skills"
+  ]
+}

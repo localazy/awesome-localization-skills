@@ -1,0 +1,11 @@
+{
+  "item_one": "{{count}} предмет",
+  "item_many": "{{count}} предметов",
+  "item_other": "{{count}} предмета",
+  "file_one": "{{count}} файл",
+  "file_few": "{{count}} файла",
+  "file_many": "{{count}} файлов",
+  "file_other": "{{count}} файла",
+  "icu": "{n, plural, one {# комментарий} other {# комментариев}}",
+  "dog": {"one": "{count} собака", "few": "{count} собаки", "many": "{count} собак", "other": "{count} собаки"}
+}

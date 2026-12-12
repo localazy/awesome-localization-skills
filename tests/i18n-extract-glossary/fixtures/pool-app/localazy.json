@@ -1,0 +1,5 @@
+{
+  "writeKey": "zz-fixture-write-key-do-not-print",
+  "readKey": "zz-fixture-read-key-do-not-print",
+  "upload": {"type": "json", "files": "src/locales/en.json"}
+}

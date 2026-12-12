@@ -1,0 +1,4 @@
+<resources>
+  <string name="a">Pay the invoice now</string>
+  <string name="b">Send invoice by email</string>
+</resources>

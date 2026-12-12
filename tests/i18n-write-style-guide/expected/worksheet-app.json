@@ -1,0 +1,437 @@
+{
+  "source_language": "en",
+  "languages": [
+    "cs",
+    "de",
+    "es",
+    "fr"
+  ],
+  "rows": [
+    {
+      "id": "tone",
+      "rule": "tone",
+      "language": null,
+      "evidence": {
+        "strings": 35,
+        "contractions": 3,
+        "first_person_plural": 3,
+        "emoji": 1,
+        "exclamation_strings": 2,
+        "examples": [
+          "messages.welcome",
+          "messages.ready",
+          "messages.github",
+          "messages.limit",
+          "messages.hint"
+        ]
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "formality.cs",
+      "rule": "formality",
+      "language": "cs",
+      "evidence": {
+        "address": "too few to tell",
+        "informal": 0,
+        "formal": 3,
+        "examples": [
+          "messages.empty",
+          "profile.help",
+          "profile.call"
+        ]
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "address.cs",
+      "rule": "address",
+      "language": "cs",
+      "evidence": {
+        "status": "too few to tell",
+        "informal": 0,
+        "formal": 3,
+        "examples": [
+          "messages.empty",
+          "profile.help",
+          "profile.call"
+        ],
+        "informal_examples": [],
+        "formal_examples": [
+          "messages.empty",
+          "profile.help",
+          "profile.call"
+        ]
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "verb-form.cs",
+      "rule": "verb-form",
+      "language": "cs",
+      "evidence": {
+        "examples": [],
+        "note": "not measured: ask the user"
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "formality.de",
+      "rule": "formality",
+      "language": "de",
+      "evidence": {
+        "address": "measured",
+        "informal": 20,
+        "formal": 2,
+        "examples": [
+          "messages.saved",
+          "messages.ready",
+          "messages.api",
+          "messages.github",
+          "messages.limit"
+        ]
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "address.de",
+      "rule": "address",
+      "language": "de",
+      "evidence": {
+        "status": "measured",
+        "informal": 20,
+        "formal": 2,
+        "examples": [
+          "messages.saved",
+          "messages.ready",
+          "messages.api",
+          "messages.github",
+          "messages.limit"
+        ],
+        "informal_examples": [
+          "messages.saved",
+          "messages.ready",
+          "messages.api",
+          "messages.github",
+          "messages.limit"
+        ],
+        "formal_examples": [
+          "profile.call"
+        ]
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "verb-form.de",
+      "rule": "verb-form",
+      "language": "de",
+      "evidence": {
+        "examples": [],
+        "note": "not measured: ask the user"
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "formality.es",
+      "rule": "formality",
+      "language": "es",
+      "evidence": {
+        "address": "not measured",
+        "informal": null,
+        "formal": null,
+        "examples": []
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "address.es",
+      "rule": "address",
+      "language": "es",
+      "evidence": {
+        "status": "not measured",
+        "why": "no word list for this language (de, fr, cs and nl only)",
+        "examples": []
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "verb-form.es",
+      "rule": "verb-form",
+      "language": "es",
+      "evidence": {
+        "examples": [],
+        "note": "not measured: ask the user"
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "formality.fr",
+      "rule": "formality",
+      "language": "fr",
+      "evidence": {
+        "address": "measured",
+        "informal": 0,
+        "formal": 23,
+        "examples": [
+          "messages.saved",
+          "messages.ready",
+          "messages.api",
+          "messages.github",
+          "messages.limit"
+        ]
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "address.fr",
+      "rule": "address",
+      "language": "fr",
+      "evidence": {
+        "status": "measured",
+        "informal": 0,
+        "formal": 23,
+        "examples": [
+          "messages.saved",
+          "messages.ready",
+          "messages.api",
+          "messages.github",
+          "messages.limit"
+        ],
+        "informal_examples": [],
+        "formal_examples": [
+          "messages.saved",
+          "messages.ready",
+          "messages.api",
+          "messages.github",
+          "messages.limit"
+        ]
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "verb-form.fr",
+      "rule": "verb-form",
+      "language": "fr",
+      "evidence": {
+        "examples": [],
+        "note": "not measured: ask the user"
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "gender",
+      "rule": "gender",
+      "language": null,
+      "evidence": {
+        "examples": [],
+        "note": "not measured: ask the user"
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "capitalization",
+      "rule": "capitalization",
+      "language": null,
+      "evidence": {
+        "labels": 15,
+        "title": 4,
+        "sentence": 11,
+        "mixed": 0,
+        "lowercase": 0,
+        "examples": [
+          "common.save",
+          "common.back",
+          "common.next",
+          "common.settings",
+          "common.delete"
+        ],
+        "title_examples": [
+          "common.title",
+          "common.signin",
+          "common.connect",
+          "messages.welcome"
+        ],
+        "sentence_examples": [
+          "common.save",
+          "common.back",
+          "common.next",
+          "common.settings",
+          "common.delete"
+        ]
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "punctuation",
+      "rule": "punctuation",
+      "language": null,
+      "evidence": {
+        "strings": 35,
+        "one_sentence": 22,
+        "final_period": 15,
+        "final_period_share": 0.68,
+        "exclamation_marks": 2,
+        "exclamation_per_100": 5.7,
+        "ellipsis_three_dots": 1,
+        "ellipsis_character": 1,
+        "quotes": {
+          "“": 1,
+          "”": 1
+        },
+        "examples": [
+          "messages.saved",
+          "messages.api",
+          "messages.github",
+          "messages.limit",
+          "messages.empty"
+        ],
+        "per_language": {
+          "cs": {
+            "final_period_share": 0.82,
+            "exclamation_per_100": 5.7,
+            "quotes": {
+              "“": 1,
+              "„": 1
+            }
+          },
+          "de": {
+            "final_period_share": 0.71,
+            "exclamation_per_100": 5.7,
+            "quotes": {
+              "“": 1,
+              "„": 1
+            }
+          },
+          "es": {
+            "final_period_share": 0.71,
+            "exclamation_per_100": 8.6,
+            "quotes": {
+              "«": 1,
+              "»": 1
+            }
+          },
+          "fr": {
+            "final_period_share": 0.6,
+            "exclamation_per_100": 5.7,
+            "quotes": {
+              "«": 1,
+              "»": 1
+            }
+          }
+        }
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "do-not-translate",
+      "rule": "do-not-translate",
+      "language": null,
+      "evidence": {
+        "status": "measured",
+        "candidates": [
+          "Quillo",
+          "API",
+          "GitHub"
+        ],
+        "examples": [
+          "messages.welcome",
+          "messages.api",
+          "messages.invite",
+          "messages.export",
+          "messages.api"
+        ]
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "product",
+      "rule": "product",
+      "language": null,
+      "evidence": {
+        "examples": [],
+        "note": "from the user or the docs"
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "audience",
+      "rule": "audience",
+      "language": null,
+      "evidence": {
+        "examples": [],
+        "note": "from the user or the docs"
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    },
+    {
+      "id": "links",
+      "rule": "links",
+      "language": null,
+      "evidence": {
+        "examples": [],
+        "note": "from the user or the docs"
+      },
+      "decision": "TODO",
+      "value": null,
+      "text": null,
+      "basis": null
+    }
+  ]
+}

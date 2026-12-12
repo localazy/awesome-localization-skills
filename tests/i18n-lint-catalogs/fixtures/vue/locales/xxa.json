@@ -1,0 +1,20 @@
+{
+  "alerts": {
+    "approved": "Order for 1 item was shipped. | Orders for {count} items were shipped.",
+    "select_all": "Select all 1 store | Select all {count} stores",
+    "projects": "No basket yet | 1 basket | {count} baskets",
+    "files": "{count} file | {count} files",
+    "rows": "{n} row | {n} rows",
+    "confirm_delete": "Are you sure you want to delete the booking for {0}?",
+    "banner": "Sent to {email}"
+  },
+  "billing": {
+    "limit_part_one": "You have reached the order limit of the ",
+    "limit_part_two": "starter plan.",
+    "label_one": "Delivery address",
+    "label_many": "Delivery addresses ({count})"
+  },
+  "phrase": {
+    "plural": { "zero": "Zero", "one": "One", "two": "Two", "few": "Few", "many": "Many", "other": "Other" }
+  }
+}

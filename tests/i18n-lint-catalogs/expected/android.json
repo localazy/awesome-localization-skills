@@ -1,0 +1,79 @@
+{
+  "tool": "i18n-lint-catalogs",
+  "version": 1,
+  "source": "formats/android/values/strings.xml",
+  "source_lang": null,
+  "targets": [
+    {
+      "file": "formats/android/values-de/strings.xml",
+      "lang": "de",
+      "keys": 4
+    },
+    {
+      "file": "formats/android/values-ru/strings.xml",
+      "lang": "ru",
+      "keys": 4
+    }
+  ],
+  "summary": {
+    "error": 2,
+    "warning": 0,
+    "info": 1,
+    "by_id": {
+      "identical-to-source": 1,
+      "placeholder-missing": 1,
+      "plural-category-missing": 1
+    },
+    "counts": {
+      "plural_literal_one": 0,
+      "html_in_translation": 0,
+      "xliff_tag_leak_values": 0,
+      "xliff_tag_leak_markers": 0,
+      "tag_related": 0,
+      "tag_related_other": 0,
+      "placeholder_issues": 1,
+      "unused_key": 0,
+      "maybe_dynamic_key": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "placeholder-missing",
+      "severity": "error",
+      "file": "formats/android/values-de/strings.xml",
+      "line": 3,
+      "key": "welcome",
+      "lang": "de",
+      "message": "placeholder missing: ['%1$s']",
+      "source": "Hello, %1$s!",
+      "target": "Hallo!"
+    },
+    {
+      "id": "plural-category-missing",
+      "severity": "error",
+      "file": "formats/android/values-ru/strings.xml",
+      "line": 6,
+      "key": "messages",
+      "lang": "ru",
+      "message": "plural forms missing for 'ru': ['few', 'many'] (CLDR: ['one', 'few', 'many', 'other'])"
+    },
+    {
+      "id": "identical-to-source",
+      "severity": "info",
+      "file": "formats/android/values-de/strings.xml",
+      "line": null,
+      "key": null,
+      "lang": "de",
+      "message": "1 value(s) identical to the source: 1 single word(s), mostly brand names, loanwords and units (e.g. 'Settings'). Often legitimate, and Localazy's filterSource drops untranslated copies on upload; read the multi-word ones",
+      "count": 1,
+      "multi_word": 0,
+      "sample": [
+        {
+          "key": "no_translation",
+          "value": "Settings"
+        }
+      ],
+      "multi_word_sample": []
+    }
+  ]
+}

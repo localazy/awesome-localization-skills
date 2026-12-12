@@ -1,0 +1,881 @@
+{
+  "summary": {
+    "files_scanned": 37,
+    "findings": 122,
+    "by_rule": {
+      "R-CASE": 1,
+      "R-CONCAT": 27,
+      "R-DATA-TABLE": 2,
+      "R-DEFAULT-STRING": 4,
+      "R-DYNAMIC-KEY": 3,
+      "R-FIXEDWIDTH": 1,
+      "R-FORMAT-CATALOG": 1,
+      "R-FORMAT-CODE": 20,
+      "R-FRAGMENT": 9,
+      "R-HARDCODED": 29,
+      "R-HTML": 2,
+      "R-MAILTO": 3,
+      "R-ORDER": 2,
+      "R-PLURAL-CONDITIONAL": 10,
+      "R-PLURAL-MISSING": 4,
+      "R-POSITIONAL": 4
+    },
+    "files_skipped": []
+  },
+  "findings": [
+    {
+      "file": "positive/angular_inline.component.ts",
+      "line": 6,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/angular_inline.component.ts",
+      "line": 7,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/case_html.vue",
+      "line": 3,
+      "rule": "R-CASE",
+      "severity": "warning",
+      "message": "Case changed on translated text (.toLowerCase()/.toUpperCase() on a t() result)"
+    },
+    {
+      "file": "positive/case_html.vue",
+      "line": 5,
+      "rule": "R-HTML",
+      "severity": "info",
+      "message": "HTML rendered from a variable (v-html, innerHTML, dangerouslySetInnerHTML, {@html})"
+    },
+    {
+      "file": "positive/case_html.vue",
+      "line": 6,
+      "rule": "R-HTML",
+      "severity": "warning",
+      "message": "HTML rendered from a variable (v-html, innerHTML, dangerouslySetInnerHTML, {@html})"
+    },
+    {
+      "file": "positive/concat.js",
+      "line": 2,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/concat.js",
+      "line": 3,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/concat.js",
+      "line": 4,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/concat.js",
+      "line": 5,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/concat.js",
+      "line": 6,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/concat.js",
+      "line": 7,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/concat.js",
+      "line": 8,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/concat.vue",
+      "line": 3,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/concat.vue",
+      "line": 4,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/concat.vue",
+      "line": 5,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/concat.vue",
+      "line": 7,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/concat.vue",
+      "line": 15,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/currency.ts",
+      "line": 2,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/currency.ts",
+      "line": 5,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/data_table.ts",
+      "line": 2,
+      "rule": "R-DATA-TABLE",
+      "severity": "warning",
+      "message": "Data table with hundreds of English labels in code (64 items)"
+    },
+    {
+      "file": "positive/dynamic.ts",
+      "line": 1,
+      "rule": "R-DYNAMIC-KEY",
+      "severity": "info",
+      "message": "Translation key built at runtime (cannot be checked statically) (2 items)"
+    },
+    {
+      "file": "positive/dynamic.ts",
+      "line": 3,
+      "rule": "R-DYNAMIC-KEY",
+      "severity": "info",
+      "message": "Translation key built at runtime (cannot be checked statically)"
+    },
+    {
+      "file": "positive/dynamic.ts",
+      "line": 4,
+      "rule": "R-DYNAMIC-KEY",
+      "severity": "info",
+      "message": "Translation key built at runtime (cannot be checked statically)"
+    },
+    {
+      "file": "positive/emoji_names.ts",
+      "line": 2,
+      "rule": "R-DATA-TABLE",
+      "severity": "warning",
+      "message": "Data table with hundreds of English labels in code (64 items)"
+    },
+    {
+      "file": "positive/format.ts",
+      "line": 1,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/format.ts",
+      "line": 2,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/format.ts",
+      "line": 3,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/format.ts",
+      "line": 4,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/format.ts",
+      "line": 5,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/format.ts",
+      "line": 6,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/fragment_keys.vue",
+      "line": 5,
+      "rule": "R-FRAGMENT",
+      "severity": "info",
+      "message": "Catalog value is a sentence fragment (a string that cannot stand alone)"
+    },
+    {
+      "file": "positive/hardcoded.jsx",
+      "line": 3,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/hardcoded.jsx",
+      "line": 4,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/hardcoded.jsx",
+      "line": 5,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/hardcoded.jsx",
+      "line": 7,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/helpers/format-number.ts",
+      "line": 2,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money (a locale-pinned helper with 3 call site(s) in 1 file(s))"
+    },
+    {
+      "file": "positive/helpers/format-number.ts",
+      "line": 6,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money (a locale-pinned helper with 1 call site(s) in 1 file(s))"
+    },
+    {
+      "file": "positive/helpers/format-number.ts",
+      "line": 12,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money (a locale-pinned helper with 0 call site(s) in 0 file(s))"
+    },
+    {
+      "file": "positive/helpers/no_locale.ts",
+      "line": 1,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/helpers/no_locale.ts",
+      "line": 2,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/helpers/no_locale.ts",
+      "line": 4,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/helpers/no_locale.ts",
+      "line": 5,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/helpers/no_locale.ts",
+      "line": 6,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/helpers/plural-table.ts",
+      "line": 4,
+      "rule": "R-FORMAT-CODE",
+      "severity": "info",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/idioms2.kt",
+      "line": 3,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/idioms2.kt",
+      "line": 4,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/idioms2.kt",
+      "line": 5,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/idioms2.kt",
+      "line": 8,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/idioms2.py",
+      "line": 2,
+      "rule": "R-PLURAL-MISSING",
+      "severity": "warning",
+      "message": "Count placeholder in a message with no plural forms"
+    },
+    {
+      "file": "positive/idioms2.py",
+      "line": 3,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/idioms2.svelte",
+      "line": 4,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/idioms2.svelte",
+      "line": 5,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 5,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 6,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 6,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 7,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 8,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 9,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 9,
+      "rule": "R-PLURAL-CONDITIONAL",
+      "severity": "warning",
+      "message": "Plural chosen with an English-only count test or (s) suffix"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 10,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 10,
+      "rule": "R-PLURAL-CONDITIONAL",
+      "severity": "warning",
+      "message": "Plural chosen with an English-only count test or (s) suffix"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 11,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 12,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 13,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 14,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 14,
+      "rule": "R-PLURAL-CONDITIONAL",
+      "severity": "warning",
+      "message": "Plural chosen with an English-only count test or (s) suffix"
+    },
+    {
+      "file": "positive/jsx_idioms.tsx",
+      "line": 15,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/kotlin.kt",
+      "line": 2,
+      "rule": "R-PLURAL-CONDITIONAL",
+      "severity": "warning",
+      "message": "Plural chosen with an English-only count test or (s) suffix"
+    },
+    {
+      "file": "positive/kotlin.kt",
+      "line": 3,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/kotlin.kt",
+      "line": 4,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/kotlin.kt",
+      "line": 5,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/kotlin.kt",
+      "line": 6,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/list_interp.ts",
+      "line": 1,
+      "rule": "R-POSITIONAL",
+      "severity": "warning",
+      "message": "Positional placeholder ({0}, t(key, [a, b])) instead of a named one"
+    },
+    {
+      "file": "positive/list_interp.ts",
+      "line": 3,
+      "rule": "R-POSITIONAL",
+      "severity": "warning",
+      "message": "Positional placeholder ({0}, t(key, [a, b])) instead of a named one"
+    },
+    {
+      "file": "positive/locales/fragments.json",
+      "line": 2,
+      "rule": "R-FRAGMENT",
+      "severity": "warning",
+      "message": "Catalog value is a sentence fragment (a string that cannot stand alone)"
+    },
+    {
+      "file": "positive/locales/fragments.json",
+      "line": 2,
+      "rule": "R-FRAGMENT",
+      "severity": "info",
+      "message": "Catalog value is a sentence fragment (a string that cannot stand alone)"
+    },
+    {
+      "file": "positive/locales/fragments.json",
+      "line": 3,
+      "rule": "R-FRAGMENT",
+      "severity": "warning",
+      "message": "Catalog value is a sentence fragment (a string that cannot stand alone)"
+    },
+    {
+      "file": "positive/locales/fragments.json",
+      "line": 4,
+      "rule": "R-FRAGMENT",
+      "severity": "warning",
+      "message": "Catalog value is a sentence fragment (a string that cannot stand alone)"
+    },
+    {
+      "file": "positive/locales/fragments.json",
+      "line": 5,
+      "rule": "R-FRAGMENT",
+      "severity": "warning",
+      "message": "Catalog value is a sentence fragment (a string that cannot stand alone)"
+    },
+    {
+      "file": "positive/locales/fragments2.json",
+      "line": 2,
+      "rule": "R-FRAGMENT",
+      "severity": "info",
+      "message": "Catalog value is a sentence fragment (a string that cannot stand alone)"
+    },
+    {
+      "file": "positive/locales/fragments2.json",
+      "line": 9,
+      "rule": "R-PLURAL-MISSING",
+      "severity": "warning",
+      "message": "Count placeholder in a message with no plural forms"
+    },
+    {
+      "file": "positive/locales/fragments2.json",
+      "line": 10,
+      "rule": "R-FRAGMENT",
+      "severity": "warning",
+      "message": "Catalog value is a sentence fragment (a string that cannot stand alone)"
+    },
+    {
+      "file": "positive/locales/order.json",
+      "line": 2,
+      "rule": "R-ORDER",
+      "severity": "warning",
+      "message": "Several unnamed positional placeholders"
+    },
+    {
+      "file": "positive/locales/plural_missing.json",
+      "line": 2,
+      "rule": "R-PLURAL-MISSING",
+      "severity": "warning",
+      "message": "Count placeholder in a message with no plural forms"
+    },
+    {
+      "file": "positive/locales/positional.json",
+      "line": 2,
+      "rule": "R-POSITIONAL",
+      "severity": "warning",
+      "message": "Positional placeholder ({0}, t(key, [a, b])) instead of a named one"
+    },
+    {
+      "file": "positive/locales/positional.json",
+      "line": 3,
+      "rule": "R-POSITIONAL",
+      "severity": "warning",
+      "message": "Positional placeholder ({0}, t(key, [a, b])) instead of a named one"
+    },
+    {
+      "file": "positive/locales/stray_dollar.json",
+      "line": 2,
+      "rule": "R-FORMAT-CATALOG",
+      "severity": "info",
+      "message": "Catalog value with formatting baked into the text (currency amount, abbreviated number, leaked ${...}, no translatable words)"
+    },
+    {
+      "file": "positive/locales/stray_dollar.json",
+      "line": 3,
+      "rule": "R-FRAGMENT",
+      "severity": "info",
+      "message": "Catalog value is a sentence fragment (a string that cannot stand alone)"
+    },
+    {
+      "file": "positive/mailto.vue",
+      "line": 3,
+      "rule": "R-MAILTO",
+      "severity": "warning",
+      "message": "mailto link with English subject/body or English link text"
+    },
+    {
+      "file": "positive/mailto.vue",
+      "line": 4,
+      "rule": "R-MAILTO",
+      "severity": "info",
+      "message": "mailto link with English subject/body or English link text"
+    },
+    {
+      "file": "positive/mailto.vue",
+      "line": 5,
+      "rule": "R-MAILTO",
+      "severity": "warning",
+      "message": "mailto link with English subject/body or English link text"
+    },
+    {
+      "file": "positive/multi_t.vue",
+      "line": 4,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/multi_t.vue",
+      "line": 7,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/plural_conditional.tsx",
+      "line": 2,
+      "rule": "R-PLURAL-CONDITIONAL",
+      "severity": "warning",
+      "message": "Plural chosen with an English-only count test or (s) suffix"
+    },
+    {
+      "file": "positive/plural_conditional.tsx",
+      "line": 3,
+      "rule": "R-PLURAL-CONDITIONAL",
+      "severity": "warning",
+      "message": "Plural chosen with an English-only count test or (s) suffix"
+    },
+    {
+      "file": "positive/plural_conditional.tsx",
+      "line": 4,
+      "rule": "R-PLURAL-CONDITIONAL",
+      "severity": "warning",
+      "message": "Plural chosen with an English-only count test or (s) suffix"
+    },
+    {
+      "file": "positive/plural_conditional.tsx",
+      "line": 5,
+      "rule": "R-PLURAL-CONDITIONAL",
+      "severity": "warning",
+      "message": "Plural chosen with an English-only count test or (s) suffix"
+    },
+    {
+      "file": "positive/python_gettext.py",
+      "line": 5,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/python_gettext.py",
+      "line": 6,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/python_gettext.py",
+      "line": 8,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/python_gettext.py",
+      "line": 9,
+      "rule": "R-PLURAL-CONDITIONAL",
+      "severity": "warning",
+      "message": "Plural chosen with an English-only count test or (s) suffix"
+    },
+    {
+      "file": "positive/python_gettext.py",
+      "line": 10,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/python_gettext.py",
+      "line": 11,
+      "rule": "R-ORDER",
+      "severity": "warning",
+      "message": "Several unnamed positional placeholders"
+    },
+    {
+      "file": "positive/res/values/strings.xml",
+      "line": 2,
+      "rule": "R-PLURAL-MISSING",
+      "severity": "warning",
+      "message": "Count placeholder in a message with no plural forms"
+    },
+    {
+      "file": "positive/script_literals.vue",
+      "line": 7,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/script_literals.vue",
+      "line": 9,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/script_literals.vue",
+      "line": 12,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/script_literals.vue",
+      "line": 13,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/service_defaults.ts",
+      "line": 3,
+      "rule": "R-DEFAULT-STRING",
+      "severity": "warning",
+      "message": "Default or placeholder text returned from non-UI code (services, stores, composables)"
+    },
+    {
+      "file": "positive/service_defaults.ts",
+      "line": 5,
+      "rule": "R-DEFAULT-STRING",
+      "severity": "warning",
+      "message": "Default or placeholder text returned from non-UI code (services, stores, composables)"
+    },
+    {
+      "file": "positive/service_defaults.ts",
+      "line": 8,
+      "rule": "R-DEFAULT-STRING",
+      "severity": "warning",
+      "message": "Default or placeholder text returned from non-UI code (services, stores, composables)"
+    },
+    {
+      "file": "positive/service_defaults.ts",
+      "line": 12,
+      "rule": "R-DEFAULT-STRING",
+      "severity": "warning",
+      "message": "Default or placeholder text returned from non-UI code (services, stores, composables)"
+    },
+    {
+      "file": "positive/styles.css",
+      "line": 2,
+      "rule": "R-FIXEDWIDTH",
+      "severity": "info",
+      "message": "Fixed width on a text-bearing element (heuristic)"
+    },
+    {
+      "file": "positive/vue_idioms.vue",
+      "line": 2,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/vue_idioms.vue",
+      "line": 3,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/vue_idioms.vue",
+      "line": 4,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/vue_idioms.vue",
+      "line": 5,
+      "rule": "R-FORMAT-CODE",
+      "severity": "warning",
+      "message": "Locale-pinned or hand-rolled formatting in code: helper functions pinned to one locale, hard-coded locale lists, locale-less Intl, toFixed money"
+    },
+    {
+      "file": "positive/vue_idioms.vue",
+      "line": 6,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/vue_idioms.vue",
+      "line": 6,
+      "rule": "R-PLURAL-CONDITIONAL",
+      "severity": "warning",
+      "message": "Plural chosen with an English-only count test or (s) suffix"
+    },
+    {
+      "file": "positive/vue_idioms.vue",
+      "line": 10,
+      "rule": "R-CONCAT",
+      "severity": "warning",
+      "message": "Sentence assembled by concatenation or interpolation before/around translation"
+    },
+    {
+      "file": "positive/vue_multiline_attr.vue",
+      "line": 4,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    },
+    {
+      "file": "positive/vue_multiline_attr.vue",
+      "line": 8,
+      "rule": "R-HARDCODED",
+      "severity": "warning",
+      "message": "User-facing text not routed through translation (templates, attributes, script literals)"
+    }
+  ]
+}

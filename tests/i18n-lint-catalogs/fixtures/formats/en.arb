@@ -1,0 +1,6 @@
+{
+  "@@locale": "en",
+  "hello": "Hello {name}",
+  "@hello": {"placeholders": {"name": {}}},
+  "msgs": "{count, plural, one {# message} other {# messages}}"
+}

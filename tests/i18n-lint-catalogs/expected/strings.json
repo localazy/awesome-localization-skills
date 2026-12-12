@@ -1,0 +1,45 @@
+{
+  "tool": "i18n-lint-catalogs",
+  "version": 1,
+  "source": "formats/en.strings",
+  "source_lang": "en",
+  "targets": [
+    {
+      "file": "formats/de.strings",
+      "lang": "de",
+      "keys": 2
+    }
+  ],
+  "summary": {
+    "error": 1,
+    "warning": 0,
+    "info": 0,
+    "by_id": {
+      "placeholder-missing": 1
+    },
+    "counts": {
+      "plural_literal_one": 0,
+      "html_in_translation": 0,
+      "xliff_tag_leak_values": 0,
+      "xliff_tag_leak_markers": 0,
+      "tag_related": 0,
+      "tag_related_other": 0,
+      "placeholder_issues": 1,
+      "unused_key": 0,
+      "maybe_dynamic_key": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "placeholder-missing",
+      "severity": "error",
+      "file": "formats/de.strings",
+      "line": 2,
+      "key": "count",
+      "lang": "de",
+      "message": "unnamed printf placeholder count differs: source 1, target 0",
+      "source": "%d items",
+      "target": "Artikel"
+    }
+  ]
+}

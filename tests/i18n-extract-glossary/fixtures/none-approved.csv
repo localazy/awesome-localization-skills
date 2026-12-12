@@ -1,0 +1,2 @@
+term,count,kind,translateTerm,caseSensitive,existing,approved,description,reason,examples
+dashboard,3,term,true,false,false,,,,

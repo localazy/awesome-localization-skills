@@ -1,0 +1,5 @@
+{
+  "@@locale": "cs",
+  "hello": "Ahoj {jmeno}",
+  "msgs": "{count, plural, one {# zpráva} other {# zpráv}}"
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome">Hallo!</string>
+    <string name="markup">Drücke <b>Start</b>, um zu beginnen</string>
+    <string name="no_translation">Settings</string>
+    <plurals name="messages">
+        <item quantity="one">%d Nachricht</item>
+        <item quantity="other">%d Nachrichten</item>
+    </plurals>
+</resources>

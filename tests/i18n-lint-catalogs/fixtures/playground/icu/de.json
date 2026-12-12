@@ -1,0 +1,4 @@
+{
+  "cards": "{value, plural, =1 {# Karte} other {# Karten}}",
+  "wins": "{n, plural, =1 {gewinnt} other {gewinnen}}"
+}

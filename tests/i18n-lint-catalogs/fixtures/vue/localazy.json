@@ -1,0 +1,5 @@
+{
+  "upload": { "type": "json", "features": ["filter_untranslated", "plural_pipeline"],
+              "files": [{ "pattern": "locales/xxa.json", "lang": "inherited" }] },
+  "download": { "files": "locales/${lang}.json" }
+}

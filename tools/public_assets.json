@@ -1,0 +1,9 @@
+{
+  "note": "Every file of the public tree that is not UTF-8 text, pinned by path, Git mode and SHA-256 (tools/textguard.py public). A new or changed one fails until a person has looked at it and updated its pin here.",
+  "files": {
+    ".claude-plugin/icon.png": {
+      "mode": "100644",
+      "sha256": "f863b284e061c029b2f7694bc362e20e245d4da6959889550ea4f4eb36054f3a"
+    }
+  }
+}

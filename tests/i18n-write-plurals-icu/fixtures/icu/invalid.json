@@ -1,0 +1,13 @@
+{
+  "no_other": "{n, plural, one {# file}}",
+  "unbalanced": "{n, plural, one {# file} other {# files}",
+  "bad_selector": "{n, plural, 1 {a file} other {# files}}",
+  "dup": "{n, plural, one {# a} one {# b} other {# c}}",
+  "select_no_other": "{g, select, male {He} female {She}}",
+  "french_apostrophe": "L'{name} a envoyé un fichier",
+  "swallowed": "It's '{name}' today",
+  "hardcoded_one": "{n, plural, one {1 file} other {# files}}",
+  "unknown_type": "{n, bogus, one {x} other {y}}",
+  "stray_close": "Hello } world",
+  "mf2": ".input {$count :number} .match $count one {{one file}} * {{many files}}"
+}

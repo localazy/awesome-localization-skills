@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Demo</string>
+    <string name="welcome">Hello, %1$s!</string>
+    <string name="markup">Press <b>Start</b> to begin</string>
+    <string name="no_translation">Settings</string>
+    <!-- <string name="commented">ignored</string> -->
+    <plurals name="messages">
+        <item quantity="one">%d message</item>
+        <item quantity="other">%d messages</item>
+    </plurals>
+</resources>

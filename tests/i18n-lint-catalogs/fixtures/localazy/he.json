@@ -1,0 +1,6 @@
+{
+  "item_one": "פריט {{count}}",
+  "item_two": "{{count}} פריטים",
+  "item_many": "{{count}} פריטים",
+  "item_other": "{{count}} פריטים"
+}

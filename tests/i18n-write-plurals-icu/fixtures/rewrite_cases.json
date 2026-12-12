@@ -1,0 +1,11 @@
+[
+  {"name": "js-ternary-suffix", "language": "js", "arg": "n",
+   "before": "`${n} item${n === 1 ? '' : 's'}`",
+   "icu": "{n, plural, one {# item} other {# items}}"},
+  {"name": "python-conditional-expression", "language": "python", "arg": "n",
+   "before": "'1 file' if n == 1 else f'{n} files'",
+   "icu": "{n, plural, one {# file} other {# files}}"},
+  {"name": "js-nested-zero-one-many", "language": "js", "arg": "count",
+   "before": "count === 0 ? 'No messages' : count === 1 ? '1 message' : `${count} messages`",
+   "icu": "{count, plural, =0 {No messages} one {# message} other {# messages}}"}
+]

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="single">Hallo %1$s</string>
+    <string name="single_numbered">Hallo %s</string>
+    <string name="two_numbered">%2$d Dateien von %1$s</string>
+    <string name="discount">Spare heute %1$d %</string>
+    <string name="percent_static">Spare heute 50%</string>
+    <string name="raw" formatted="false">Fertig 100%</string>
+</resources>

@@ -1,0 +1,8 @@
+{
+  "item_one": "{{count}} 個",
+  "item_other": "{{count}} 個",
+  "file_one": "{{count}} ファイル",
+  "file_other": "{{count}} ファイル",
+  "icu": "{n, plural, other {#件のコメント}}",
+  "dog": {"other": "{count}匹の犬"}
+}

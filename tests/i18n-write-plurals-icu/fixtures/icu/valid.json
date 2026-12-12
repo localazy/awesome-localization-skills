@@ -1,0 +1,11 @@
+{
+  "files": "{n, plural, one {# file} other {# files}}",
+  "zero_form": "{count, plural, =0 {No messages} one {# message} other {# messages}}",
+  "ordinal": "{pos, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+  "select_nested": "{gender, select, male {{n, plural, one {He has # cat} other {He has # cats}}} female {She has cats} other {They have cats}}",
+  "offset": "{n, plural, offset:1 =0 {Nobody} =1 {{host} invites you} one {{host} and # other} other {{host} and # others}}",
+  "escaped": "Use '{' and '}' literally; it''s fine",
+  "plain": "Hello, world",
+  "formats": "{price, number, ::currency/EUR} on {d, date, short}",
+  "tags": "Read <b>{n, plural, one {# rule} other {# rules}}</b>"
+}

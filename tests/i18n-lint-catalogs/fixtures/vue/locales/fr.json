@@ -1,0 +1,20 @@
+{
+  "alerts": {
+    "approved": "Commande de d'{count} article expédiée. | Commandes de {count} articles expédiées.",
+    "select_all": "Tout sélectionner : l'{count} magasin | Tout sélectionner : {count} magasins",
+    "projects": "Aucun panier | 1 panier | {count} paniers",
+    "files": "{count} fichier | {count} fichiers",
+    "rows": "{n} ligne | {n} lignes",
+    "confirm_delete": "Supprimer la réservation pour {guestName} ?",
+    "banner": "Envoyé à {'@'}"
+  },
+  "billing": {
+    "limit_part_one": "Vous avez atteint la limite de commandes du ",
+    "limit_part_two": "forfait de base.",
+    "label_one": "Adresse de livraison",
+    "label_many": "Adresses de livraison ({count})"
+  },
+  "phrase": {
+    "plural": { "zero": "Zéro", "one": "Un", "two": "Deux", "few": "Peu", "many": "Beaucoup", "other": "Autre" }
+  }
+}

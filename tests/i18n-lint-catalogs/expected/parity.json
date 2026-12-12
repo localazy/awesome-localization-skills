@@ -1,0 +1,99 @@
+{
+  "tool": "i18n-lint-catalogs",
+  "version": 1,
+  "source": "parity/en.json",
+  "source_lang": "en",
+  "targets": [
+    {
+      "file": "parity/cs.json",
+      "lang": "cs",
+      "keys": 8
+    }
+  ],
+  "summary": {
+    "error": 1,
+    "warning": 2,
+    "info": 2,
+    "by_id": {
+      "identical-to-source": 1,
+      "key-extra": 1,
+      "key-missing": 1,
+      "value-empty": 1,
+      "whitespace-mismatch": 1
+    },
+    "counts": {
+      "plural_literal_one": 0,
+      "html_in_translation": 0,
+      "xliff_tag_leak_values": 0,
+      "xliff_tag_leak_markers": 0,
+      "tag_related": 0,
+      "tag_related_other": 0,
+      "placeholder_issues": 0,
+      "unused_key": 0,
+      "maybe_dynamic_key": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "key-missing",
+      "severity": "error",
+      "file": "parity/cs.json",
+      "line": null,
+      "key": "only_source",
+      "lang": "cs",
+      "message": "key 'only_source' is in the source but not in this file"
+    },
+    {
+      "id": "key-extra",
+      "severity": "warning",
+      "file": "parity/cs.json",
+      "line": 9,
+      "key": "only_target",
+      "lang": "cs",
+      "message": "key 'only_target' is not in the source"
+    },
+    {
+      "id": "value-empty",
+      "severity": "warning",
+      "file": "parity/cs.json",
+      "line": 10,
+      "key": "blank",
+      "lang": "cs",
+      "message": "translation is empty",
+      "source": "Needs a translation"
+    },
+    {
+      "id": "identical-to-source",
+      "severity": "info",
+      "file": "parity/cs.json",
+      "line": null,
+      "key": null,
+      "lang": "cs",
+      "message": "2 value(s) identical to the source: 2 multi-word value(s) that may be sentences nobody translated (e.g. 'Dashboard overview', 'Northwind Cloud Platform'). Often legitimate, and Localazy's filterSource drops untranslated copies on upload; read the multi-word ones",
+      "count": 2,
+      "multi_word": 2,
+      "sample": [],
+      "multi_word_sample": [
+        {
+          "key": "app.title",
+          "value": "Dashboard overview"
+        },
+        {
+          "key": "app.brand",
+          "value": "Northwind Cloud Platform"
+        }
+      ]
+    },
+    {
+      "id": "whitespace-mismatch",
+      "severity": "info",
+      "file": "parity/cs.json",
+      "line": 11,
+      "key": "spaced",
+      "lang": "cs",
+      "message": "leading/trailing whitespace differs from the source",
+      "source": "Hello, ",
+      "target": "Ahoj,"
+    }
+  ]
+}

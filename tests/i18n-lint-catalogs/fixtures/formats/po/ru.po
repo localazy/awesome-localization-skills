@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Hello %(name)s"
+msgstr "Привет, %(name)s"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "%d file"
+msgid_plural "%d files"
+msgstr[0] "%d файл"
+msgstr[1] "%d файлов"

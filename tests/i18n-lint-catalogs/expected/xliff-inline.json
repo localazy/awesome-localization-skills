@@ -1,0 +1,56 @@
+{
+  "tool": "i18n-lint-catalogs",
+  "version": 1,
+  "source": null,
+  "source_lang": null,
+  "targets": [
+    {
+      "file": "formats/de.xlf",
+      "lang": "de",
+      "keys": 3
+    }
+  ],
+  "summary": {
+    "error": 1,
+    "warning": 1,
+    "info": 0,
+    "by_id": {
+      "tag-mismatch": 1,
+      "value-empty": 1
+    },
+    "counts": {
+      "plural_literal_one": 0,
+      "html_in_translation": 0,
+      "xliff_tag_leak_values": 0,
+      "xliff_tag_leak_markers": 0,
+      "tag_related": 1,
+      "tag_related_other": 1,
+      "placeholder_issues": 0,
+      "unused_key": 0,
+      "maybe_dynamic_key": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "tag-mismatch",
+      "severity": "error",
+      "file": "formats/de.xlf",
+      "line": 9,
+      "key": "b",
+      "lang": "de",
+      "message": "markup tags differ: missing ['close:g', 'open:g'], extra []",
+      "source": "Open <ns0:g xmlns:ns0=\"urn:oasis:names:tc:xliff:document:1.2\" id=\"1\">settings</ns0:g>",
+      "target": "Einstellungen öffnen"
+    },
+    {
+      "id": "value-empty",
+      "severity": "warning",
+      "file": "formats/de.xlf",
+      "line": 13,
+      "key": "c",
+      "lang": "de",
+      "message": "translation is empty",
+      "source": "Done"
+    }
+  ]
+}

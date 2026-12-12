@@ -1,0 +1,21 @@
+# Synonym families for "pick one" consistency groups (domain-neutral). Format: name: member | member | member
+# A family is reported only when at least two members each occur in the source strings at least 3 times.
+# A name starting with + marks a concept family (nouns the product treats as one concept): each member the app's key paths or code use also
+# gets a term row of its own, even when it is a common English word (key, string, phrase), so translators see every wording.
+# Extend this file for your own product; keep members lowercase singular. Multi-word members are allowed.
++unit of translation: key | string | phrase | segment | entry
+project vs app: project | app | application
++person with a role: user | member | contributor | collaborator | participant
++plan vs subscription: plan | subscription | tier | package
+remove vs delete: remove | delete | discard
+sign in vs log in: sign in | log in | login | sign-in
+sign up vs register: sign up | register | signup
+workspace vs organization: workspace | organization | organisation | team | account
+language vs locale: language | locale
++credits vs balance: credit | balance | points
+deprecate vs retire: deprecate | retire | archive
+settings vs preferences: settings | preferences | options
+documentation: documentation | docs | help center | manual
+customer vs client: customer | client
+email address: email | e-mail | mail
+machine translation vs AI translation: machine translation | ai translation | automatic translation

@@ -1,0 +1,7062 @@
+{
+ "provenance": {
+  "what": "Localazy default plural forms per language code (before any project Custom plural)",
+  "source": "Localazy's default plural data as of 2024-06-27: the forms a project gets before any Custom plural",
+  "source_commit": "Localazy plural rules, 2024-06-27",
+  "same_data_as": "the data the Localazy platform used on that date, compared file by file when this file was generated",
+  "generated_by": "a one-off offline conversion of that data; the converter is not published, and this file is the record",
+  "generated_on": "2026-11-29",
+  "verify": "GET /projects/{projectId}/plurals of the Localazy API returns a project's forms (languages[].forms): for a project without a Custom plural they should equal `forms` here",
+  "caveats": [
+   "old-CLDR style data: ru uk pl be have no `other`; cs sk lt have no `many`; fr es it pt pt_pt ca have no `many`; he has an extra `many`; mt has no `two`",
+   "a project may override with Custom plurals; GET /projects/{projectId}/plurals returns the authoritative forms",
+   "a base language absent from `forms` defaults to ['other'] only (code reading)"
+  ]
+ },
+ "default_forms_without_data": [
+  "other"
+ ],
+ "base_languages": {
+  "total": 566,
+  "without_data_count": 374,
+  "without_data": [
+   "aa",
+   "ab",
+   "ace",
+   "ach",
+   "ada",
+   "ady",
+   "ae",
+   "aeb",
+   "agq",
+   "ain",
+   "akk",
+   "akz",
+   "ale",
+   "aln",
+   "alq",
+   "alt",
+   "an",
+   "ang",
+   "anp",
+   "arc",
+   "arn",
+   "aro",
+   "arp",
+   "arq",
+   "arw",
+   "ary",
+   "arz",
+   "av",
+   "avk",
+   "awa",
+   "ay",
+   "ba",
+   "bal",
+   "ban",
+   "bar",
+   "bas",
+   "bax",
+   "bbc",
+   "bbj",
+   "bej",
+   "bew",
+   "bfd",
+   "bfq",
+   "bgn",
+   "bho",
+   "bi",
+   "bik",
+   "bin",
+   "bjn",
+   "bkm",
+   "bla",
+   "bpy",
+   "bqi",
+   "bra",
+   "brh",
+   "bss",
+   "bua",
+   "bug",
+   "bum",
+   "byn",
+   "byv",
+   "cad",
+   "car",
+   "cay",
+   "cch",
+   "ccp",
+   "ch",
+   "chk",
+   "chm",
+   "chn",
+   "cho",
+   "chp",
+   "chy",
+   "cic",
+   "co",
+   "cop",
+   "cps",
+   "cr",
+   "crh",
+   "crs",
+   "csb",
+   "cu",
+   "cv",
+   "dak",
+   "dar",
+   "dav",
+   "del",
+   "den",
+   "dgr",
+   "din",
+   "dje",
+   "doi",
+   "dtp",
+   "dua",
+   "dum",
+   "dyo",
+   "dyu",
+   "ebu",
+   "efi",
+   "egl",
+   "egy",
+   "eka",
+   "enm",
+   "esu",
+   "ewo",
+   "ext",
+   "fan",
+   "fit",
+   "fj",
+   "fon",
+   "frc",
+   "frm",
+   "fro",
+   "frp",
+   "frr",
+   "frs",
+   "gaa",
+   "gag",
+   "gan",
+   "gay",
+   "gba",
+   "gbz",
+   "gez",
+   "gil",
+   "glk",
+   "gmh",
+   "gn",
+   "goh",
+   "gom",
+   "gon",
+   "gor",
+   "got",
+   "grb",
+   "grc",
+   "guc",
+   "gur",
+   "guz",
+   "gwi",
+   "hai",
+   "hak",
+   "hif",
+   "hil",
+   "hit",
+   "hmn",
+   "ho",
+   "hsn",
+   "ht",
+   "hup",
+   "hz",
+   "iba",
+   "ibb",
+   "ik",
+   "ilo",
+   "inh",
+   "izh",
+   "jam",
+   "jpr",
+   "jrb",
+   "jut",
+   "kaa",
+   "kac",
+   "kam",
+   "kbd",
+   "kfo",
+   "kg",
+   "kgp",
+   "kha",
+   "khq",
+   "khw",
+   "ki",
+   "kiu",
+   "kj",
+   "kln",
+   "kmb",
+   "koi",
+   "kok",
+   "kos",
+   "kpe",
+   "kr",
+   "krc",
+   "kri",
+   "krj",
+   "krl",
+   "kru",
+   "ksf",
+   "kum",
+   "kut",
+   "kv",
+   "la",
+   "lad",
+   "lah",
+   "lam",
+   "lez",
+   "lfn",
+   "li",
+   "lij",
+   "liv",
+   "lld",
+   "lmo",
+   "lol",
+   "loz",
+   "lrc",
+   "ltg",
+   "lu",
+   "lua",
+   "lui",
+   "lun",
+   "luo",
+   "lus",
+   "luy",
+   "lzh",
+   "lzz",
+   "mad",
+   "maf",
+   "mag",
+   "mai",
+   "mak",
+   "man",
+   "mdf",
+   "mdr",
+   "men",
+   "mer",
+   "mfe",
+   "mgh",
+   "mh",
+   "mi",
+   "mic",
+   "min",
+   "mnc",
+   "mni",
+   "moh",
+   "mos",
+   "mrj",
+   "mua",
+   "mus",
+   "mwl",
+   "mwr",
+   "mwv",
+   "myv",
+   "mzn",
+   "na",
+   "nan",
+   "nap",
+   "nds",
+   "new",
+   "ng",
+   "nia",
+   "niu",
+   "njo",
+   "nmg",
+   "nog",
+   "non",
+   "nov",
+   "nus",
+   "nv",
+   "nym",
+   "nyo",
+   "nzi",
+   "oc",
+   "oj",
+   "oji",
+   "osa",
+   "pag",
+   "pal",
+   "pam",
+   "pau",
+   "pcd",
+   "pcm",
+   "pdc",
+   "pdt",
+   "peo",
+   "pfl",
+   "phn",
+   "pi",
+   "pms",
+   "pnt",
+   "pon",
+   "pro",
+   "qu",
+   "quc",
+   "qug",
+   "raj",
+   "rap",
+   "rar",
+   "rgn",
+   "rif",
+   "rn",
+   "rom",
+   "rtm",
+   "rue",
+   "rug",
+   "rup",
+   "rw",
+   "sa",
+   "sad",
+   "sam",
+   "sas",
+   "sat",
+   "saz",
+   "sbp",
+   "sco",
+   "sdc",
+   "see",
+   "sei",
+   "sel",
+   "sga",
+   "sgs",
+   "shn",
+   "sid",
+   "sli",
+   "sly",
+   "sm",
+   "snk",
+   "srn",
+   "srr",
+   "stq",
+   "su",
+   "suk",
+   "sus",
+   "swb",
+   "szl",
+   "tcy",
+   "tem",
+   "ter",
+   "tet",
+   "tg",
+   "tiv",
+   "tkl",
+   "tkr",
+   "tli",
+   "tly",
+   "tmh",
+   "tog",
+   "tpi",
+   "tru",
+   "trv",
+   "tsd",
+   "tsi",
+   "tt",
+   "ttt",
+   "tum",
+   "tvl",
+   "twq",
+   "ty",
+   "tyv",
+   "udm",
+   "uga",
+   "umb",
+   "vai",
+   "vec",
+   "vep",
+   "vls",
+   "vmf",
+   "vot",
+   "vro",
+   "wal",
+   "war",
+   "was",
+   "wbp",
+   "wuu",
+   "xal",
+   "xmf",
+   "yao",
+   "yap",
+   "yav",
+   "ybb",
+   "yrl",
+   "za",
+   "zap",
+   "zea",
+   "zen",
+   "zgh",
+   "zun",
+   "zza"
+  ]
+ },
+ "forms": {
+  "af": [
+   "one",
+   "other"
+  ],
+  "ak": [
+   "one",
+   "other"
+  ],
+  "am": [
+   "one",
+   "other"
+  ],
+  "ar": [
+   "zero",
+   "one",
+   "two",
+   "few",
+   "many",
+   "other"
+  ],
+  "ars": [
+   "zero",
+   "one",
+   "two",
+   "few",
+   "many",
+   "other"
+  ],
+  "as": [
+   "one",
+   "other"
+  ],
+  "asa": [
+   "one",
+   "other"
+  ],
+  "ast": [
+   "one",
+   "other"
+  ],
+  "az": [
+   "one",
+   "other"
+  ],
+  "be": [
+   "one",
+   "few",
+   "many"
+  ],
+  "bem": [
+   "one",
+   "other"
+  ],
+  "bez": [
+   "one",
+   "other"
+  ],
+  "bg": [
+   "one",
+   "other"
+  ],
+  "bh": [
+   "one",
+   "other"
+  ],
+  "bm": [
+   "other"
+  ],
+  "bn": [
+   "one",
+   "other"
+  ],
+  "bo": [
+   "other"
+  ],
+  "br": [
+   "one",
+   "two",
+   "few",
+   "many",
+   "other"
+  ],
+  "brx": [
+   "one",
+   "other"
+  ],
+  "bs": [
+   "one",
+   "few",
+   "other"
+  ],
+  "ca": [
+   "one",
+   "other"
+  ],
+  "ce": [
+   "one",
+   "other"
+  ],
+  "ceb": [
+   "one",
+   "other"
+  ],
+  "cgg": [
+   "one",
+   "other"
+  ],
+  "chr": [
+   "one",
+   "other"
+  ],
+  "ckb": [
+   "one",
+   "other"
+  ],
+  "cs": [
+   "one",
+   "few",
+   "other"
+  ],
+  "cy": [
+   "zero",
+   "one",
+   "two",
+   "few",
+   "many",
+   "other"
+  ],
+  "da": [
+   "one",
+   "other"
+  ],
+  "de": [
+   "one",
+   "other"
+  ],
+  "dsb": [
+   "one",
+   "two",
+   "few",
+   "other"
+  ],
+  "dv": [
+   "one",
+   "other"
+  ],
+  "dz": [
+   "other"
+  ],
+  "ee": [
+   "one",
+   "other"
+  ],
+  "el": [
+   "one",
+   "other"
+  ],
+  "en": [
+   "one",
+   "other"
+  ],
+  "eo": [
+   "one",
+   "other"
+  ],
+  "es": [
+   "one",
+   "other"
+  ],
+  "et": [
+   "one",
+   "other"
+  ],
+  "eu": [
+   "one",
+   "other"
+  ],
+  "fa": [
+   "one",
+   "other"
+  ],
+  "ff": [
+   "one",
+   "other"
+  ],
+  "fi": [
+   "one",
+   "other"
+  ],
+  "fil": [
+   "one",
+   "other"
+  ],
+  "fo": [
+   "one",
+   "other"
+  ],
+  "fr": [
+   "one",
+   "other"
+  ],
+  "fur": [
+   "one",
+   "other"
+  ],
+  "fy": [
+   "one",
+   "other"
+  ],
+  "ga": [
+   "one",
+   "two",
+   "few",
+   "many",
+   "other"
+  ],
+  "gd": [
+   "one",
+   "two",
+   "few",
+   "other"
+  ],
+  "gl": [
+   "one",
+   "other"
+  ],
+  "gsw": [
+   "one",
+   "other"
+  ],
+  "gu": [
+   "one",
+   "other"
+  ],
+  "guw": [
+   "one",
+   "other"
+  ],
+  "gv": [
+   "one",
+   "two",
+   "few",
+   "other"
+  ],
+  "ha": [
+   "one",
+   "other"
+  ],
+  "haw": [
+   "one",
+   "other"
+  ],
+  "he": [
+   "one",
+   "two",
+   "many",
+   "other"
+  ],
+  "hi": [
+   "one",
+   "other"
+  ],
+  "hr": [
+   "one",
+   "few",
+   "other"
+  ],
+  "hsb": [
+   "one",
+   "two",
+   "few",
+   "other"
+  ],
+  "hu": [
+   "one",
+   "other"
+  ],
+  "hy": [
+   "one",
+   "other"
+  ],
+  "ia": [
+   "one",
+   "other"
+  ],
+  "id": [
+   "other"
+  ],
+  "ig": [
+   "other"
+  ],
+  "ii": [
+   "other"
+  ],
+  "in": [
+   "other"
+  ],
+  "io": [
+   "one",
+   "other"
+  ],
+  "is": [
+   "one",
+   "other"
+  ],
+  "it": [
+   "one",
+   "other"
+  ],
+  "iu": [
+   "one",
+   "two",
+   "other"
+  ],
+  "iw": [
+   "one",
+   "two",
+   "many",
+   "other"
+  ],
+  "ja": [
+   "other"
+  ],
+  "jbo": [
+   "other"
+  ],
+  "jgo": [
+   "one",
+   "other"
+  ],
+  "ji": [
+   "one",
+   "other"
+  ],
+  "jmc": [
+   "one",
+   "other"
+  ],
+  "jv": [
+   "other"
+  ],
+  "jw": [
+   "other"
+  ],
+  "ka": [
+   "one",
+   "other"
+  ],
+  "kab": [
+   "one",
+   "other"
+  ],
+  "kaj": [
+   "one",
+   "other"
+  ],
+  "kcg": [
+   "one",
+   "other"
+  ],
+  "kde": [
+   "other"
+  ],
+  "kea": [
+   "other"
+  ],
+  "kk": [
+   "one",
+   "other"
+  ],
+  "kkj": [
+   "one",
+   "other"
+  ],
+  "kl": [
+   "one",
+   "other"
+  ],
+  "km": [
+   "other"
+  ],
+  "kn": [
+   "one",
+   "other"
+  ],
+  "ko": [
+   "other"
+  ],
+  "ks": [
+   "one",
+   "other"
+  ],
+  "ksb": [
+   "one",
+   "other"
+  ],
+  "ksh": [
+   "zero",
+   "one",
+   "other"
+  ],
+  "ku": [
+   "one",
+   "other"
+  ],
+  "kw": [
+   "zero",
+   "one",
+   "two",
+   "few",
+   "many",
+   "other"
+  ],
+  "ky": [
+   "one",
+   "other"
+  ],
+  "lag": [
+   "zero",
+   "one",
+   "other"
+  ],
+  "lb": [
+   "one",
+   "other"
+  ],
+  "lg": [
+   "one",
+   "other"
+  ],
+  "lkt": [
+   "other"
+  ],
+  "ln": [
+   "one",
+   "other"
+  ],
+  "lo": [
+   "other"
+  ],
+  "lt": [
+   "one",
+   "few",
+   "other"
+  ],
+  "lv": [
+   "zero",
+   "one",
+   "other"
+  ],
+  "mas": [
+   "one",
+   "other"
+  ],
+  "mg": [
+   "one",
+   "other"
+  ],
+  "mgo": [
+   "one",
+   "other"
+  ],
+  "mk": [
+   "one",
+   "other"
+  ],
+  "ml": [
+   "one",
+   "other"
+  ],
+  "mn": [
+   "one",
+   "other"
+  ],
+  "mo": [
+   "one",
+   "few",
+   "other"
+  ],
+  "mr": [
+   "one",
+   "other"
+  ],
+  "ms": [
+   "other"
+  ],
+  "mt": [
+   "one",
+   "few",
+   "many",
+   "other"
+  ],
+  "my": [
+   "other"
+  ],
+  "nah": [
+   "one",
+   "other"
+  ],
+  "naq": [
+   "one",
+   "two",
+   "other"
+  ],
+  "nb": [
+   "one",
+   "other"
+  ],
+  "nd": [
+   "one",
+   "other"
+  ],
+  "ne": [
+   "one",
+   "other"
+  ],
+  "nl": [
+   "one",
+   "other"
+  ],
+  "nn": [
+   "one",
+   "other"
+  ],
+  "nnh": [
+   "one",
+   "other"
+  ],
+  "no": [
+   "one",
+   "other"
+  ],
+  "nqo": [
+   "other"
+  ],
+  "nr": [
+   "one",
+   "other"
+  ],
+  "nso": [
+   "one",
+   "other"
+  ],
+  "ny": [
+   "one",
+   "other"
+  ],
+  "nyn": [
+   "one",
+   "other"
+  ],
+  "om": [
+   "one",
+   "other"
+  ],
+  "or": [
+   "one",
+   "other"
+  ],
+  "os": [
+   "one",
+   "other"
+  ],
+  "pa": [
+   "one",
+   "other"
+  ],
+  "pap": [
+   "one",
+   "other"
+  ],
+  "pl": [
+   "one",
+   "few",
+   "many"
+  ],
+  "prg": [
+   "zero",
+   "one",
+   "other"
+  ],
+  "ps": [
+   "one",
+   "other"
+  ],
+  "pt": [
+   "one",
+   "other"
+  ],
+  "pt_pt": [
+   "one",
+   "other"
+  ],
+  "rm": [
+   "one",
+   "other"
+  ],
+  "ro": [
+   "one",
+   "few",
+   "other"
+  ],
+  "rof": [
+   "one",
+   "other"
+  ],
+  "root": [
+   "other"
+  ],
+  "ru": [
+   "one",
+   "few",
+   "many"
+  ],
+  "rwk": [
+   "one",
+   "other"
+  ],
+  "sah": [
+   "other"
+  ],
+  "saq": [
+   "one",
+   "other"
+  ],
+  "sc": [
+   "one",
+   "other"
+  ],
+  "scn": [
+   "one",
+   "other"
+  ],
+  "sd": [
+   "one",
+   "other"
+  ],
+  "sdh": [
+   "one",
+   "other"
+  ],
+  "se": [
+   "one",
+   "two",
+   "other"
+  ],
+  "seh": [
+   "one",
+   "other"
+  ],
+  "ses": [
+   "other"
+  ],
+  "sg": [
+   "other"
+  ],
+  "sh": [
+   "one",
+   "few",
+   "other"
+  ],
+  "shi": [
+   "one",
+   "few",
+   "other"
+  ],
+  "si": [
+   "one",
+   "other"
+  ],
+  "sk": [
+   "one",
+   "few",
+   "other"
+  ],
+  "sl": [
+   "one",
+   "two",
+   "few",
+   "other"
+  ],
+  "sma": [
+   "one",
+   "two",
+   "other"
+  ],
+  "smi": [
+   "one",
+   "two",
+   "other"
+  ],
+  "smj": [
+   "one",
+   "two",
+   "other"
+  ],
+  "smn": [
+   "one",
+   "two",
+   "other"
+  ],
+  "sms": [
+   "one",
+   "two",
+   "other"
+  ],
+  "sn": [
+   "one",
+   "other"
+  ],
+  "so": [
+   "one",
+   "other"
+  ],
+  "sq": [
+   "one",
+   "other"
+  ],
+  "sr": [
+   "one",
+   "few",
+   "other"
+  ],
+  "ss": [
+   "one",
+   "other"
+  ],
+  "ssy": [
+   "one",
+   "other"
+  ],
+  "st": [
+   "one",
+   "other"
+  ],
+  "sv": [
+   "one",
+   "other"
+  ],
+  "sw": [
+   "one",
+   "other"
+  ],
+  "syr": [
+   "one",
+   "other"
+  ],
+  "ta": [
+   "one",
+   "other"
+  ],
+  "te": [
+   "one",
+   "other"
+  ],
+  "teo": [
+   "one",
+   "other"
+  ],
+  "th": [
+   "other"
+  ],
+  "ti": [
+   "one",
+   "other"
+  ],
+  "tig": [
+   "one",
+   "other"
+  ],
+  "tk": [
+   "one",
+   "other"
+  ],
+  "tl": [
+   "one",
+   "other"
+  ],
+  "tn": [
+   "one",
+   "other"
+  ],
+  "to": [
+   "other"
+  ],
+  "tr": [
+   "one",
+   "other"
+  ],
+  "ts": [
+   "one",
+   "other"
+  ],
+  "tzm": [
+   "one",
+   "other"
+  ],
+  "ug": [
+   "one",
+   "other"
+  ],
+  "uk": [
+   "one",
+   "few",
+   "many"
+  ],
+  "ur": [
+   "one",
+   "other"
+  ],
+  "uz": [
+   "one",
+   "other"
+  ],
+  "ve": [
+   "one",
+   "other"
+  ],
+  "vi": [
+   "other"
+  ],
+  "vo": [
+   "one",
+   "other"
+  ],
+  "vun": [
+   "one",
+   "other"
+  ],
+  "wa": [
+   "one",
+   "other"
+  ],
+  "wae": [
+   "one",
+   "other"
+  ],
+  "wo": [
+   "other"
+  ],
+  "xh": [
+   "one",
+   "other"
+  ],
+  "xog": [
+   "one",
+   "other"
+  ],
+  "yi": [
+   "one",
+   "other"
+  ],
+  "yo": [
+   "other"
+  ],
+  "yue": [
+   "other"
+  ],
+  "zh": [
+   "other"
+  ],
+  "zu": [
+   "one",
+   "other"
+  ]
+ },
+ "samples": {
+  "af": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ak": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "1.0",
+     "0.00"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "am": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "1.1",
+     "1.2",
+     "1.3"
+    ]
+   }
+  },
+  "ar": {
+   "zero": {
+    "integer": [
+     "0"
+    ],
+    "decimal": [
+     "0.0",
+     "0.00",
+     "0.000"
+    ]
+   },
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": [
+     "2.0",
+     "2.00",
+     "2.000"
+    ]
+   },
+   "few": {
+    "integer": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "decimal": [
+     "3.0",
+     "4.0",
+     "5.0"
+    ]
+   },
+   "many": {
+    "integer": [
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "decimal": [
+     "11.0",
+     "12.0",
+     "13.0"
+    ]
+   },
+   "other": {
+    "integer": [
+     "100",
+     "101",
+     "102",
+     "200",
+     "201"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "ars": {
+   "zero": {
+    "integer": [
+     "0"
+    ],
+    "decimal": [
+     "0.0",
+     "0.00",
+     "0.000"
+    ]
+   },
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": [
+     "2.0",
+     "2.00",
+     "2.000"
+    ]
+   },
+   "few": {
+    "integer": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "decimal": [
+     "3.0",
+     "4.0",
+     "5.0"
+    ]
+   },
+   "many": {
+    "integer": [
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "decimal": [
+     "11.0",
+     "12.0",
+     "13.0"
+    ]
+   },
+   "other": {
+    "integer": [
+     "100",
+     "101",
+     "102",
+     "200",
+     "201"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "as": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "1.1",
+     "1.2",
+     "1.3"
+    ]
+   }
+  },
+  "asa": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ast": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "az": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "be": {
+   "one": {
+    "integer": [
+     "1",
+     "21",
+     "31",
+     "41",
+     "51"
+    ],
+    "decimal": [
+     "1.0",
+     "21.0",
+     "31.0"
+    ]
+   },
+   "few": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "22",
+     "23"
+    ],
+    "decimal": [
+     "2.0",
+     "3.0",
+     "4.0"
+    ]
+   },
+   "many": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": [
+     "0.0",
+     "5.0",
+     "6.0"
+    ]
+   }
+  },
+  "bem": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "bez": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "bg": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "bh": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "1.0",
+     "0.00"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "bm": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "bn": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "1.1",
+     "1.2",
+     "1.3"
+    ]
+   }
+  },
+  "bo": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "br": {
+   "one": {
+    "integer": [
+     "1",
+     "21",
+     "31",
+     "41",
+     "51"
+    ],
+    "decimal": [
+     "1.0",
+     "21.0",
+     "31.0"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2",
+     "22",
+     "32",
+     "42",
+     "52"
+    ],
+    "decimal": [
+     "2.0",
+     "22.0",
+     "32.0"
+    ]
+   },
+   "few": {
+    "integer": [
+     "3",
+     "4",
+     "9",
+     "23",
+     "24"
+    ],
+    "decimal": [
+     "3.0",
+     "4.0",
+     "9.0"
+    ]
+   },
+   "many": {
+    "integer": [
+     "1000000"
+    ],
+    "decimal": [
+     "1000000.0",
+     "1000000.00",
+     "1000000.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "brx": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "bs": {
+   "one": {
+    "integer": [
+     "1",
+     "21",
+     "31",
+     "41",
+     "51"
+    ],
+    "decimal": [
+     "0.1",
+     "1.1",
+     "2.1"
+    ]
+   },
+   "few": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "22",
+     "23"
+    ],
+    "decimal": [
+     "0.2",
+     "0.3",
+     "0.4"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": [
+     "0.0",
+     "0.5",
+     "0.6"
+    ]
+   }
+  },
+  "ca": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ce": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ceb": {
+   "one": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "4",
+     "6",
+     "9",
+     "14",
+     "16"
+    ],
+    "decimal": [
+     "0.4",
+     "0.6",
+     "0.9"
+    ]
+   }
+  },
+  "cgg": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "chr": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ckb": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "cs": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "few": {
+    "integer": [
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": []
+   }
+  },
+  "cy": {
+   "zero": {
+    "integer": [
+     "0"
+    ],
+    "decimal": [
+     "0.0",
+     "0.00",
+     "0.000"
+    ]
+   },
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": [
+     "2.0",
+     "2.00",
+     "2.000"
+    ]
+   },
+   "few": {
+    "integer": [
+     "3"
+    ],
+    "decimal": [
+     "3.0",
+     "3.00",
+     "3.000"
+    ]
+   },
+   "many": {
+    "integer": [
+     "6"
+    ],
+    "decimal": [
+     "6.0",
+     "6.00",
+     "6.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "4",
+     "5",
+     "7",
+     "8",
+     "9"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "da": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "2.0",
+     "2.1"
+    ]
+   }
+  },
+  "de": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "dsb": {
+   "one": {
+    "integer": [
+     "1",
+     "101",
+     "201",
+     "301",
+     "401"
+    ],
+    "decimal": [
+     "0.1",
+     "1.1",
+     "2.1"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2",
+     "102",
+     "202",
+     "302",
+     "402"
+    ],
+    "decimal": [
+     "0.2",
+     "1.2",
+     "2.2"
+    ]
+   },
+   "few": {
+    "integer": [
+     "3",
+     "4",
+     "103",
+     "104",
+     "203"
+    ],
+    "decimal": [
+     "0.3",
+     "0.4",
+     "1.3"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": [
+     "0.0",
+     "0.5",
+     "0.6"
+    ]
+   }
+  },
+  "dv": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "dz": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ee": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "el": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "en": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "eo": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "es": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "et": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "eu": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "fa": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "1.1",
+     "1.2",
+     "1.3"
+    ]
+   }
+  },
+  "ff": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "2.0",
+     "2.1",
+     "2.2"
+    ]
+   }
+  },
+  "fi": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "fil": {
+   "one": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "4",
+     "6",
+     "9",
+     "14",
+     "16"
+    ],
+    "decimal": [
+     "0.4",
+     "0.6",
+     "0.9"
+    ]
+   }
+  },
+  "fo": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "fr": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "2.0",
+     "2.1",
+     "2.2"
+    ]
+   }
+  },
+  "fur": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "fy": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ga": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": [
+     "2.0",
+     "2.00",
+     "2.000"
+    ]
+   },
+   "few": {
+    "integer": [
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "3.0",
+     "4.0",
+     "5.0"
+    ]
+   },
+   "many": {
+    "integer": [
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "decimal": [
+     "7.0",
+     "8.0",
+     "9.0"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "11",
+     "12",
+     "13",
+     "14"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "gd": {
+   "one": {
+    "integer": [
+     "1",
+     "11"
+    ],
+    "decimal": [
+     "1.0",
+     "11.0",
+     "1.00"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2",
+     "12"
+    ],
+    "decimal": [
+     "2.0",
+     "12.0",
+     "2.00"
+    ]
+   },
+   "few": {
+    "integer": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "decimal": [
+     "3.0",
+     "4.0",
+     "5.0"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "20",
+     "21",
+     "22",
+     "23"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "gl": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "gsw": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "gu": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "1.1",
+     "1.2",
+     "1.3"
+    ]
+   }
+  },
+  "guw": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "1.0",
+     "0.00"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "gv": {
+   "one": {
+    "integer": [
+     "1",
+     "11",
+     "21",
+     "31",
+     "41"
+    ],
+    "decimal": []
+   },
+   "two": {
+    "integer": [
+     "2",
+     "12",
+     "22",
+     "32",
+     "42"
+    ],
+    "decimal": []
+   },
+   "few": {
+    "integer": [
+     "0",
+     "20",
+     "40",
+     "60",
+     "80"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "decimal": []
+   }
+  },
+  "ha": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "haw": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "he": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": []
+   },
+   "many": {
+    "integer": [
+     "20",
+     "30",
+     "40",
+     "50",
+     "60"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "hi": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "1.1",
+     "1.2",
+     "1.3"
+    ]
+   }
+  },
+  "hr": {
+   "one": {
+    "integer": [
+     "1",
+     "21",
+     "31",
+     "41",
+     "51"
+    ],
+    "decimal": [
+     "0.1",
+     "1.1",
+     "2.1"
+    ]
+   },
+   "few": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "22",
+     "23"
+    ],
+    "decimal": [
+     "0.2",
+     "0.3",
+     "0.4"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": [
+     "0.0",
+     "0.5",
+     "0.6"
+    ]
+   }
+  },
+  "hsb": {
+   "one": {
+    "integer": [
+     "1",
+     "101",
+     "201",
+     "301",
+     "401"
+    ],
+    "decimal": [
+     "0.1",
+     "1.1",
+     "2.1"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2",
+     "102",
+     "202",
+     "302",
+     "402"
+    ],
+    "decimal": [
+     "0.2",
+     "1.2",
+     "2.2"
+    ]
+   },
+   "few": {
+    "integer": [
+     "3",
+     "4",
+     "103",
+     "104",
+     "203"
+    ],
+    "decimal": [
+     "0.3",
+     "0.4",
+     "1.3"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": [
+     "0.0",
+     "0.5",
+     "0.6"
+    ]
+   }
+  },
+  "hu": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "hy": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "2.0",
+     "2.1",
+     "2.2"
+    ]
+   }
+  },
+  "ia": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "id": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ig": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ii": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "in": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "io": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "is": {
+   "one": {
+    "integer": [
+     "1",
+     "21",
+     "31",
+     "41",
+     "51"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "2.0",
+     "3.0"
+    ]
+   }
+  },
+  "it": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "iu": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": [
+     "2.0",
+     "2.00",
+     "2.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "iw": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": []
+   },
+   "many": {
+    "integer": [
+     "20",
+     "30",
+     "40",
+     "50",
+     "60"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ja": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "jbo": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "jgo": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ji": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "jmc": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "jv": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "jw": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ka": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "kab": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "2.0",
+     "2.1",
+     "2.2"
+    ]
+   }
+  },
+  "kaj": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "kcg": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "kde": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "kea": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "kk": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "kkj": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "kl": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "km": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "kn": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "1.1",
+     "1.2",
+     "1.3"
+    ]
+   }
+  },
+  "ko": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ks": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ksb": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ksh": {
+   "zero": {
+    "integer": [
+     "0"
+    ],
+    "decimal": [
+     "0.0",
+     "0.00",
+     "0.000"
+    ]
+   },
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "ku": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "kw": {
+   "zero": {
+    "integer": [
+     "0"
+    ],
+    "decimal": [
+     "0.0",
+     "0.00",
+     "0.000"
+    ]
+   },
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2",
+     "22",
+     "42",
+     "62",
+     "82"
+    ],
+    "decimal": [
+     "2.0",
+     "22.0",
+     "42.0"
+    ]
+   },
+   "few": {
+    "integer": [
+     "3",
+     "23",
+     "43",
+     "63",
+     "83"
+    ],
+    "decimal": [
+     "3.0",
+     "23.0",
+     "43.0"
+    ]
+   },
+   "many": {
+    "integer": [
+     "21",
+     "41",
+     "61",
+     "81",
+     "101"
+    ],
+    "decimal": [
+     "21.0",
+     "41.0",
+     "61.0"
+    ]
+   },
+   "other": {
+    "integer": [
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "ky": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "lag": {
+   "zero": {
+    "integer": [
+     "0"
+    ],
+    "decimal": [
+     "0.0",
+     "0.00",
+     "0.000"
+    ]
+   },
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "2.0",
+     "2.1",
+     "2.2"
+    ]
+   }
+  },
+  "lb": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "lg": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "lkt": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ln": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "1.0",
+     "0.00"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "lo": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "lt": {
+   "one": {
+    "integer": [
+     "1",
+     "21",
+     "31",
+     "41",
+     "51"
+    ],
+    "decimal": [
+     "1.0",
+     "21.0",
+     "31.0"
+    ]
+   },
+   "few": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "2.0",
+     "3.0",
+     "4.0"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "decimal": [
+     "0.0",
+     "10.0",
+     "11.0"
+    ]
+   }
+  },
+  "lv": {
+   "zero": {
+    "integer": [
+     "0",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "decimal": [
+     "0.0",
+     "10.0",
+     "11.0"
+    ]
+   },
+   "one": {
+    "integer": [
+     "1",
+     "21",
+     "31",
+     "41",
+     "51"
+    ],
+    "decimal": [
+     "0.1",
+     "1.0",
+     "1.1"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.2",
+     "0.3",
+     "0.4"
+    ]
+   }
+  },
+  "mas": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "mg": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "1.0",
+     "0.00"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "mgo": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "mk": {
+   "one": {
+    "integer": [
+     "1",
+     "21",
+     "31",
+     "41",
+     "51"
+    ],
+    "decimal": [
+     "0.1",
+     "1.1",
+     "2.1"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "ml": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "mn": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "mo": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "few": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "20",
+     "21",
+     "22",
+     "23",
+     "24"
+    ],
+    "decimal": []
+   }
+  },
+  "mr": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ms": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "mt": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "few": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "2.0",
+     "3.0"
+    ]
+   },
+   "many": {
+    "integer": [
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "decimal": [
+     "11.0",
+     "12.0",
+     "13.0"
+    ]
+   },
+   "other": {
+    "integer": [
+     "20",
+     "21",
+     "22",
+     "23",
+     "24"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "my": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "nah": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "naq": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": [
+     "2.0",
+     "2.00",
+     "2.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "nb": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "nd": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ne": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "nl": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "nn": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "nnh": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "no": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "nqo": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "nr": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "nso": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "1.0",
+     "0.00"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "ny": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "nyn": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "om": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "or": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "os": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "pa": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "1.0",
+     "0.00"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "pap": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "pl": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "few": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "22",
+     "23"
+    ],
+    "decimal": []
+   },
+   "many": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": []
+   }
+  },
+  "prg": {
+   "zero": {
+    "integer": [
+     "0",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "decimal": [
+     "0.0",
+     "10.0",
+     "11.0"
+    ]
+   },
+   "one": {
+    "integer": [
+     "1",
+     "21",
+     "31",
+     "41",
+     "51"
+    ],
+    "decimal": [
+     "0.1",
+     "1.0",
+     "1.1"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.2",
+     "0.3",
+     "0.4"
+    ]
+   }
+  },
+  "ps": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "pt": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "2.0",
+     "2.1",
+     "2.2"
+    ]
+   }
+  },
+  "pt_pt": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "rm": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ro": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "few": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "20",
+     "21",
+     "22",
+     "23",
+     "24"
+    ],
+    "decimal": []
+   }
+  },
+  "rof": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "root": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ru": {
+   "one": {
+    "integer": [
+     "1",
+     "21",
+     "31",
+     "41",
+     "51"
+    ],
+    "decimal": []
+   },
+   "few": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "22",
+     "23"
+    ],
+    "decimal": []
+   },
+   "many": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": []
+   }
+  },
+  "rwk": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "sah": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "saq": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "sc": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "scn": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "sd": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "sdh": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "se": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": [
+     "2.0",
+     "2.00",
+     "2.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "seh": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ses": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "sg": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "sh": {
+   "one": {
+    "integer": [
+     "1",
+     "21",
+     "31",
+     "41",
+     "51"
+    ],
+    "decimal": [
+     "0.1",
+     "1.1",
+     "2.1"
+    ]
+   },
+   "few": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "22",
+     "23"
+    ],
+    "decimal": [
+     "0.2",
+     "0.3",
+     "0.4"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": [
+     "0.0",
+     "0.5",
+     "0.6"
+    ]
+   }
+  },
+  "shi": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "few": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "2.0",
+     "3.0",
+     "4.0"
+    ]
+   },
+   "other": {
+    "integer": [
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "decimal": [
+     "1.1",
+     "1.2",
+     "1.3"
+    ]
+   }
+  },
+  "si": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "1.0"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.2",
+     "0.3",
+     "0.4"
+    ]
+   }
+  },
+  "sk": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "few": {
+    "integer": [
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": []
+   }
+  },
+  "sl": {
+   "one": {
+    "integer": [
+     "1",
+     "101",
+     "201",
+     "301",
+     "401"
+    ],
+    "decimal": []
+   },
+   "two": {
+    "integer": [
+     "2",
+     "102",
+     "202",
+     "302",
+     "402"
+    ],
+    "decimal": []
+   },
+   "few": {
+    "integer": [
+     "3",
+     "4",
+     "103",
+     "104",
+     "203"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": []
+   }
+  },
+  "sma": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": [
+     "2.0",
+     "2.00",
+     "2.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "smi": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": [
+     "2.0",
+     "2.00",
+     "2.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "smj": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": [
+     "2.0",
+     "2.00",
+     "2.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "smn": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": [
+     "2.0",
+     "2.00",
+     "2.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "sms": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "two": {
+    "integer": [
+     "2"
+    ],
+    "decimal": [
+     "2.0",
+     "2.00",
+     "2.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "sn": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "so": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "sq": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "sr": {
+   "one": {
+    "integer": [
+     "1",
+     "21",
+     "31",
+     "41",
+     "51"
+    ],
+    "decimal": [
+     "0.1",
+     "1.1",
+     "2.1"
+    ]
+   },
+   "few": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "22",
+     "23"
+    ],
+    "decimal": [
+     "0.2",
+     "0.3",
+     "0.4"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": [
+     "0.0",
+     "0.5",
+     "0.6"
+    ]
+   }
+  },
+  "ss": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ssy": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "st": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "sv": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "sw": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "syr": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ta": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "te": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "teo": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "th": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ti": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "1.0",
+     "0.00"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "tig": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "tk": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "tl": {
+   "one": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "4",
+     "6",
+     "9",
+     "14",
+     "16"
+    ],
+    "decimal": [
+     "0.4",
+     "0.6",
+     "0.9"
+    ]
+   }
+  },
+  "tn": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "to": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "tr": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ts": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "tzm": {
+   "one": {
+    "integer": [
+     "0",
+     "1",
+     "11",
+     "12",
+     "13"
+    ],
+    "decimal": [
+     "0.0",
+     "1.0",
+     "11.0"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "ug": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "uk": {
+   "one": {
+    "integer": [
+     "1",
+     "21",
+     "31",
+     "41",
+     "51"
+    ],
+    "decimal": []
+   },
+   "few": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "22",
+     "23"
+    ],
+    "decimal": []
+   },
+   "many": {
+    "integer": [
+     "0",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "decimal": []
+   }
+  },
+  "ur": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "uz": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "ve": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "vi": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "vo": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "vun": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "wa": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "1.0",
+     "0.00"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "0.1",
+     "0.2",
+     "0.3"
+    ]
+   }
+  },
+  "wae": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "wo": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "xh": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "xog": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": [
+     "1.0",
+     "1.00",
+     "1.000"
+    ]
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "yi": {
+   "one": {
+    "integer": [
+     "1"
+    ],
+    "decimal": []
+   },
+   "other": {
+    "integer": [
+     "0",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "yo": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "yue": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "zh": {
+   "other": {
+    "integer": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   }
+  },
+  "zu": {
+   "one": {
+    "integer": [
+     "0",
+     "1"
+    ],
+    "decimal": [
+     "0.0",
+     "0.1",
+     "0.2"
+    ]
+   },
+   "other": {
+    "integer": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "decimal": [
+     "1.1",
+     "1.2",
+     "1.3"
+    ]
+   }
+  }
+ }
+}

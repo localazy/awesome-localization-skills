@@ -1,0 +1,5 @@
+term,count,kind,translateTerm,caseSensitive,existing,approved,description,reason,examples
+Localazy,1,capitalized,false,true,true,yes,Product name,,
+GitHub,1,camelcase,false,true,false,yes,Code host name,,
+dashboard,3,term,true,false,false,no,,,
+workspace,4,term,true,false,false,yes,Container for projects,,
