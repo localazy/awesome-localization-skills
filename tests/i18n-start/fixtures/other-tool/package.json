@@ -1,0 +1,7 @@
+{
+  "name": "site",
+  "dependencies": {
+    "react-i18next": "14.1.0",
+    "i18next": "23.11.0"
+  }
+}

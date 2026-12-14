@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "History"
+msgstr "Verlauf"

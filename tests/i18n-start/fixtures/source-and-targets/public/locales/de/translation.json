@@ -1,0 +1,5 @@
+{
+  "title": "Hallo",
+  "items_one": "{{count}} Eintrag",
+  "items_other": "{{count}} Eintraege"
+}

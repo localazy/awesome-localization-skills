@@ -4,6 +4,19 @@ All notable changes to this repository are documented here. The format follows [
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
+The entry point: `i18n-start` checks where a repository's localization stands and what to fix first.
+
+### Added
+
+- `i18n-start`: reads a repository offline and reports the packages that hold strings and the state of each, a health check of eight concerns (catalog integrity, strings in code, terminology, style and tone, translator context, credentials in translation-tool files, what ships, CI checks), Do first with the first step for each finding: a ready command for the skill that owns it where that command can run safely as printed, otherwise a fixed manual step, and a one-page summary with its checker. Translation-tool files are recognised by name and never opened. Reads only.
+- `i18n-lint-catalogs --no-config`: reads no translation-tool config; such a file is never opened, also through a link, and cannot be combined with `--all` or `--config`.
+
+### Changed
+
+- The manifests describe the set as vendor-neutral i18n skills that start with a health check of the repository, without a count; Codex's first starter prompt asks for that health check.
+
 ## [1.0.0] - 2026-12-11
 
 The first public release: one plugin, `i18n-skills`, with six vendor-neutral i18n skills for AI coding agents. They work offline with any translation tool, and their helper scripts need only Python 3.9 or newer.
@@ -20,4 +33,5 @@ The first public release: one plugin, `i18n-skills`, with six vendor-neutral i18
 - The tests of every skill, run against the skill alone and against an installed copy, and the repository checks behind `python3 tools/check.py`.
 
 [Unreleased]: https://github.com/localazy/awesome-localization-skills/commits/main
+[1.1.0]: https://github.com/localazy/awesome-localization-skills/releases/tag/v1.1.0
 [1.0.0]: https://github.com/localazy/awesome-localization-skills/releases/tag/v1.0.0

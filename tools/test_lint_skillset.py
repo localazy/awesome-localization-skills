@@ -108,23 +108,25 @@ class LintTests(unittest.TestCase):
     def test_real_repo_has_no_errors(self):
         rep, info = ls.lint(ROOT)
         self.assertEqual(rep.errors, [], rep.errors[:5])
-        self.assertEqual(info["skills"], 6)
+        self.assertEqual(info["skills"], 7)
 
-    def test_real_catalog_is_the_six_i18n_skills_without_the_lifecycle_model(self):
+    def test_real_catalog_is_the_seven_i18n_skills_without_the_lifecycle_model(self):
         cat = ls.load_catalog(ROOT)
         self.assertEqual(cat["families"], ["i18n"])
         self.assertEqual(sorted(s["name"] for s in cat["skills"]), sorted(cat["readme_order"]["i18n"]))
-        self.assertEqual(len(cat["skills"]), 6)
-        for key in ("states", "journey", "router", "docs_mcp", "concerns", "bundles", "known_gaps"):
+        self.assertEqual(len(cat["skills"]), 7)
+        self.assertEqual((cat["router"], cat["verb_only_names"]), ("i18n-start", ["i18n-start"]))     # the entry point
+        for key in ("states", "journey", "docs_mcp", "bundles", "known_gaps"):
             self.assertNotIn(key, cat)
+        self.assertEqual([c["id"] for c in cat["concerns"]], ["C%d" % i for i in range(1, len(cat["concerns"]) + 1)])
         for s in cat["skills"]:
-            for key in ("journey_stage", "stages", "also_stages", "sweeps", "bundle", "mcp_tools", "mcp_mentions", "mcp_fallback"):
+            for key in ("journey_stage", "stages", "also_stages", "bundle", "mcp_tools", "mcp_mentions", "mcp_fallback"):
                 self.assertNotIn(key, s, s["name"])
             text = rd(os.path.join(ROOT, "skills", s["name"], "SKILL.md"))
             self.assertIn("\n" + ls.expected_line(s, staged=False) + "\n", text, s["name"])
             self.assertNotRegex(text, r"(?m)^Stage: ", s["name"])
 
-    # --- a catalog without the lifecycle model (`states`, `router`): the six-skill tree ---------------------------------
+    # --- a catalog without the lifecycle model (`states`, `router`): the public tree ------------------------------------
 
     def flat_catalog(self, keep=()):
         """CATALOG without `states` and `router` (and without the skills' stages), keeping the keys named in `keep`."""
@@ -664,9 +666,25 @@ class LintTests(unittest.TestCase):
             cat[k] = v
         return cat
 
-    def concern_errors(self, cat):
-        rep = self.run_lint(cat=cat)
-        return [e["message"] for e in rep.errors if e["rule"] == "concerns"]
+    def concern_errors(self, cat, routes=None, extras=None):
+        """The `concerns` errors of a tree whose router ships routes.json: by default a copy of the catalog's concerns."""
+        with tempfile.TemporaryDirectory() as r:
+            build(r, cat=cat, extras=extras)
+            if cat.get("router") and "concerns" in cat:
+                p = os.path.join(r, "skills", cat["router"], "references", "routes.json")
+                os.makedirs(os.path.dirname(p))
+                wr(p, json.dumps({"concerns": cat["concerns"]} if routes is None else routes))
+            rep, _ = ls.lint(r)
+            return [e["message"] for e in rep.errors if e["rule"] == "concerns"]
+
+    def ownerless(self, **change):
+        """concern_cat with a second concern that no skill owns: it carries a fixed advice sentence instead."""
+        cat = self.concern_cat()
+        c2 = {"id": "C2", "name": "Credentials", "owners": [], "probe": "none", "severity_rule": "always unknown",
+              "report": ["fixed advice"], "advice": "make sure no tool file holds a token"}
+        c2.update(change)
+        cat["concerns"].append({k: v for k, v in c2.items() if v is not None})
+        return cat
 
     def test_concerns_section_is_optional_and_a_valid_one_passes(self):
         self.assertEqual(self.concern_errors(copy.deepcopy(CATALOG)), [])
@@ -722,6 +740,80 @@ class LintTests(unittest.TestCase):
             rep, _ = ls.lint(r)
             self.assertTrue(any("routes.json" in e["where"] for e in rep.errors if e["rule"] == "concerns"))
 
+    def test_concern_without_owner_passes_when_it_carries_advice(self):
+        self.assertEqual(self.concern_errors(self.ownerless()), [])
+        # an ownerless concern is in no skill's `sweeps`
+        cat = self.ownerless()
+        cat["skills"][1]["sweeps"] = ["C1", "C2"]
+        self.assertTrue(any("`sweeps` is ['C1', 'C2'] but the concerns that name it are ['C1']" in m for m in self.concern_errors(cat)))
+
+    def test_concern_without_owner_and_without_advice_fails(self):
+        errs = self.concern_errors(self.ownerless(advice=None))
+        self.assertTrue(any("needs at least one owner skill" in m and "`advice`" in m for m in errs), errs)
+
+    def test_concern_advice_must_be_a_non_empty_sentence(self):
+        for bad in ("", "  ", ["a sentence"], 3):
+            errs = self.concern_errors(self.ownerless(advice=bad))
+            self.assertTrue(any("`advice` must be a non-empty sentence" in m for m in errs), bad)
+        cat = self.concern_cat()                                  # an owned concern may carry advice too, but a valid one
+        cat["concerns"][0]["advice"] = ""
+        self.assertTrue(any("`advice` must be" in m for m in self.concern_errors(cat)))
+
+    def test_concern_owners_must_be_a_list_of_names(self):
+        for bad in (None, "localazy-setup-thing", [3]):
+            errs = self.concern_errors(self.ownerless(owners=bad))
+            self.assertTrue(any("needs a list of owner skills" in m for m in errs), bad)
+
+    def test_router_cannot_own_a_concern_even_with_advice(self):
+        cat = self.ownerless(owners=["localazy-check-thing"])
+        cat["skills"][0]["sweeps"] = ["C2"]
+        self.assertTrue(any("cannot own a concern" in m for m in self.concern_errors(cat)))
+
+    def test_router_routes_json_is_required(self):
+        cat = self.concern_cat()
+        with tempfile.TemporaryDirectory() as r:
+            build(r, cat=cat)
+            rep, _ = ls.lint(r)
+            errs = [e for e in rep.errors if e["rule"] == "concerns"]
+            self.assertEqual([e["where"] for e in errs], ["skills/localazy-check-thing/references/routes.json"])
+            self.assertIn("no routes.json", errs[0]["message"])
+        for bad in ([], {"commands": {}}, {"concerns": {"C1": {}}}):
+            self.assertTrue(any("must be an object with a `concerns` list" in m for m in self.concern_errors(cat, routes=bad)), bad)
+        cat = self.flat_catalog()                                 # no router: no routes file to require
+        cat["concerns"] = [{"id": "C1", "name": "Setup health", "owners": ["localazy-setup-thing"], "probe": "counts files",
+                            "severity_rule": "high: none", "report": ["counts"]}]
+        cat["skills"][1]["sweeps"] = ["C1"]
+        with tempfile.TemporaryDirectory() as r:
+            self.flat_tree(r, cat)
+            rep, _ = ls.lint(r)
+            self.assertEqual([e for e in rep.errors if e["rule"] == "concerns"], [])
+
+    def test_routes_json_compares_every_field_of_every_concern(self):
+        cat = self.ownerless(must_state=["fixed advice"])
+        self.assertEqual(self.concern_errors(cat, extras={"localazy-check-thing": " It prints fixed advice."}), [])
+        changes = {"name": "Other", "probe": "other", "severity_rule": "other", "report": ["fixed advice", "more"],
+                   "must_state": None, "owners": ["localazy-setup-thing"], "advice": "other advice"}
+        self.assertEqual(sorted(changes), sorted(ls.ROUTES_FIELDS))
+        for field, value in changes.items():
+            stale = copy.deepcopy(cat["concerns"])
+            if value is None:
+                del stale[1][field]
+            else:
+                stale[1][field] = value
+            errs = self.concern_errors(cat, routes={"concerns": stale})
+            self.assertTrue(any("concern C2 differs from the catalog in `%s`" % field in m for m in errs), (field, errs))
+
+    def test_routes_json_has_every_concern_once_and_no_other(self):
+        cat = self.ownerless()
+        both = cat["concerns"]
+        cases = ((both[:1], "concern C2 of the catalog is missing"),
+                 (both + [dict(both[1], id="C3")], "concern C3 is not in the catalog"),
+                 (both + [both[1]], "concern C2 is listed twice"),
+                 (both + [{"name": "no id"}], "needs an `id`"))
+        for concerns, needle in cases:
+            errs = self.concern_errors(cat, routes={"concerns": concerns})
+            self.assertTrue(any(needle in m for m in errs), (needle, errs))
+
     def test_concern_report_checklist_is_required_and_must_match_routes_json(self):
         cat = self.concern_cat()
         del cat["concerns"][0]["report"]
@@ -770,7 +862,7 @@ class LintTests(unittest.TestCase):
         cat["concerns"][0]["must_state"] = ["repo files"]
         self.assertTrue(any("phrase 'repo files' is missing" in m for m in self.concern_errors(cat)))
         cat["concerns"][0]["report"] = ["counts in repo files"]
-        self.assertEqual(self.concern_errors(cat), [])
+        self.assertEqual(self.concern_errors(cat, extras={"localazy-check-thing": " It counts repo files."}), [])
         for bad in ([], "x", [""]):
             cat["concerns"][0]["must_state"] = bad
             self.assertTrue(any("must_state" in m for m in self.concern_errors(cat)), bad)

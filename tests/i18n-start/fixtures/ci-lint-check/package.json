@@ -1,0 +1,10 @@
+{
+  "name": "app",
+  "dependencies": {
+    "i18next": "23.11.0"
+  },
+  "scripts": {
+    "i18n:check": "python3 tools/lint_catalog.py --source locales/en.json --targets 'locales/*.json'",
+    "test": "vitest"
+  }
+}

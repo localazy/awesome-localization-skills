@@ -1,0 +1,10 @@
+{
+  "files_pipe": "1 file | {count} files",
+  "projects_pipe": "No project | 1 project | {count} projects",
+  "files_ok": "{count} file | {count} files",
+  "banner": "Click {br} or {link}",
+  "used": "Used",
+  "unused_a": "Unused A",
+  "unused_b": "Unused B",
+  "leak": "Select all {count} languages"
+}

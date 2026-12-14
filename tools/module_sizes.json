@@ -6,7 +6,7 @@
   },
   "files": {
     "skills/i18n-extract-glossary/scripts/extract_terms.py": 1841,
-    "skills/i18n-lint-catalogs/scripts/lint_catalog.py": 2504,
+    "skills/i18n-lint-catalogs/scripts/lint_catalog.py": 2533,
     "skills/i18n-scan-patterns/scripts/scan.py": 1902
   },
   "functions": {

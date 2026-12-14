@@ -1,0 +1,7 @@
+{
+  "name": "web",
+  "dependencies": {
+    "vue": "3.5.0",
+    "vue-i18n": "11.0.0"
+  }
+}

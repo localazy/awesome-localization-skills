@@ -21,11 +21,12 @@ Errors (exit 1)
   references  every skill name written in backticks (or after "use") resolves; a token that looks like a skill name
               (family and a known verb) but is not in the catalog is stale; `not_skill_tokens` is the allow-list
   concerns    the health-sweep `concerns` section of the catalog (optional, but valid when present): unique ids `C<n>`,
-              a name, a probe, a severity rule and a `report` checklist, at least one owner skill per concern, every owner
-              exists, is not the router and is a direct hand-off of the router, a skill's `sweeps` list agrees with the
-              concerns that name it, and the router's generated `references/routes.json` carries the same concerns, owners
-              and report checklists; its ready `commands` name a script that exists in a concern owner and only flags that
-              script's source spells
+              a name, a probe, a severity rule and a `report` checklist, a list of owner skills (empty only when the concern
+              carries a non-empty `advice` sentence: no skill in the set owns it), every owner exists, is not the router and
+              is a direct hand-off of the router, a skill's `sweeps` list agrees with the concerns that name it; with a
+              `router`, the router's generated `references/routes.json` must exist and carry the same concerns, every field
+              compared (name, probe, severity_rule, report, must_state, owners, advice); its ready `commands` name a script
+              that exists in a concern owner and only flags that script's source spells
   standalone  no `../<skill>/` path in a skill's SKILL.md, references or scripts (a skill is installed alone; the tests in
               tests/<skill>/ may cross-check siblings because they skip when the sibling is absent)
   description the description formula: opens with a third-person verb (not "Use"/"When"), at least 3 quoted triggers,
@@ -627,9 +628,17 @@ def check_concerns(root, cat, rep):
                 for phrase in must:
                     if phrase.lower() not in text:
                         rep.error("concerns", cid, "`must_state` phrase %r is missing from the `report` checklist" % phrase)
+        advice = c.get("advice")
+        if advice is not None and (not isinstance(advice, str) or not advice.strip()):
+            rep.error("concerns", cid, "`advice` must be a non-empty sentence (printed when no skill in the set owns the concern)")
         owners = c.get("owners")
-        if not isinstance(owners, list) or not owners or not all(isinstance(o, str) for o in owners):
-            rep.error("concerns", cid, "needs at least one owner skill in `owners` (primary first)")
+        if not isinstance(owners, list) or not all(isinstance(o, str) for o in owners):
+            rep.error("concerns", cid, "needs a list of owner skills in `owners` (primary first; empty only with `advice`)")
+            continue
+        if not owners:
+            if advice is None:
+                rep.error("concerns", cid, "needs at least one owner skill in `owners` (primary first), or an `advice` sentence "
+                                           "when no skill in the set owns it")
             continue
         if len(set(owners)) != len(owners):
             rep.error("concerns", cid, "an owner is listed twice")
@@ -647,21 +656,57 @@ def check_concerns(root, cat, rep):
         if have != want:
             rep.error("concerns", s["name"], "`sweeps` is %s but the concerns that name it are %s" % (have, want))
     if router:
-        path = os.path.join(root, "skills", router, "references", "routes.json")
-        if os.path.isfile(path):
-            try:
-                routes = json.loads(read(path))
-            except ValueError:
-                rep.error("concerns", path, "routes.json is not valid JSON")
-                return
-            got = {c["id"]: (c["owners"], c.get("report"), c.get("must_state")) for c in routes.get("concerns", []) if isinstance(c, dict) and "id" in c}
-            want = {c["id"]: (c["owners"], c.get("report"), c.get("must_state")) for c in concerns if isinstance(c, dict) and "id" in c}
-            if got != want:
-                rep.error("concerns", "skills/%s/references/routes.json" % router,
-                          "concerns differ from the catalog (regenerate with: python3 scripts/detect_state.py --dump-routes > references/routes.json; "
-                          "catalog has %s, routes.json has %s)" % (sorted(want), sorted(got)))
-            check_concern_commands(root, routes, set(owned), names, rep)
-            check_router_summary(root, router, concerns, rep)
+        routes = load_routes(root, router, rep)
+        if routes is None:
+            return
+        compare_routes(routes, concerns, "skills/%s/references/routes.json" % router, rep)
+        check_concern_commands(root, routes, set(owned), names, rep)
+        check_router_summary(root, router, concerns, rep)
+
+
+ROUTES_FIELDS = ("name", "probe", "severity_rule", "report", "must_state", "owners", "advice")
+ROUTES_REGEN = "regenerate with: python3 scripts/check_health.py --dump-routes > references/routes.json"
+
+
+def load_routes(root, router, rep):
+    """The router's generated routes file: required when the catalog has `router` and `concerns`."""
+    where = "skills/%s/references/routes.json" % router
+    path = os.path.join(root, "skills", router, "references", "routes.json")
+    if not os.path.isfile(path):
+        rep.error("concerns", where, "the router has concerns but no routes.json (%s)" % ROUTES_REGEN)
+        return None
+    try:
+        routes = json.loads(read(path))
+    except ValueError:
+        rep.error("concerns", where, "routes.json is not valid JSON")
+        return None
+    if not isinstance(routes, dict) or not isinstance(routes.get("concerns"), list):
+        rep.error("concerns", where, "routes.json must be an object with a `concerns` list (%s)" % ROUTES_REGEN)
+        return None
+    return routes
+
+
+def compare_routes(routes, concerns, where, rep):
+    """Every concern of the catalog is in routes.json once, with every field of ROUTES_FIELDS equal; nothing else is there."""
+    want = {c["id"]: c for c in concerns if isinstance(c, dict) and isinstance(c.get("id"), str)}
+    got, ids = {}, []
+    for c in routes["concerns"]:
+        if not isinstance(c, dict) or not isinstance(c.get("id"), str):
+            rep.error("concerns", where, "every entry of `concerns` needs an `id` (%s)" % ROUTES_REGEN)
+            continue
+        ids.append(c["id"])
+        got[c["id"]] = c
+    for cid in sorted({x for x in ids if ids.count(x) > 1}):
+        rep.error("concerns", where, "concern %s is listed twice (%s)" % (cid, ROUTES_REGEN))
+    for cid in sorted(set(want) - set(got)):
+        rep.error("concerns", where, "concern %s of the catalog is missing (%s)" % (cid, ROUTES_REGEN))
+    for cid in sorted(set(got) - set(want)):
+        rep.error("concerns", where, "concern %s is not in the catalog (%s)" % (cid, ROUTES_REGEN))
+    for cid in sorted(set(want) & set(got)):
+        diff = [f for f in ROUTES_FIELDS if want[cid].get(f) != got[cid].get(f)]
+        if diff:
+            rep.error("concerns", where, "concern %s differs from the catalog in %s (%s)"
+                      % (cid, ", ".join("`%s`" % f for f in diff), ROUTES_REGEN))
 
 
 def check_router_summary(root, router, concerns, rep):
@@ -1638,7 +1683,7 @@ def lint(root, write_lines=False):
     for s in cat["skills"]:
         desc = check_skill(root, cat, s, rep, all_names, not_tokens)
         total += len(desc or "")
-    if "router" in cat and "states" in cat:          # the lifecycle model; a six-skill catalog without it has neither rule
+    if "router" in cat and "states" in cat:          # the lifecycle model: a catalog without `states` skips both rules
         check_states(cat, rep)
         check_reachability(cat, rep)
     check_concerns(root, cat, rep)

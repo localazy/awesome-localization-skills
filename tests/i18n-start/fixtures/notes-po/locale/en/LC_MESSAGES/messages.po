@@ -1,0 +1,14 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+
+#. The button that saves the order
+msgid "Save"
+msgstr "Save"
+
+msgid "Open"
+msgstr "Open"
+
+#. A noun: the list of past orders
+msgid "History"
+msgstr "History"

@@ -1,0 +1,5 @@
+{
+  "greet": "Hallo {name}",
+  "save": "Speichern",
+  "banner": "Lies die {link}"
+}

@@ -3,7 +3,8 @@
 
 Errors (exit 1): a manifest does not parse; versions differ from VERSION; a plugin or extension name is not
 `i18n-skills` or a marketplace name not `awesome-localization-skills`; license missing or not MIT; LICENSE is not the
-MIT text; description too long; a skill directory is not covered by a manifest's skills path or lacks SKILL.md; a SKILL.md
+MIT text; description too long; a display name or Codex's interface.shortDescription over 30 characters, more than three
+interface.defaultPrompt entries or one over 128 characters (Codex's limits); a skill directory is not covered by a manifest's skills path or lacks SKILL.md; a SKILL.md
 frontmatter is not strict YAML or uses a key outside the Agent Skills standard.
 Warnings (printed, exit 0): a skill calls a script in a sibling skill (`../<skill>/`), so it does not
 work installed alone; a body names a Claude-specific tool.
@@ -29,6 +30,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = "i18n-skills"                               # the plugin (and Gemini extension) every manifest names
 MARKETPLACE = "awesome-localization-skills"        # the name of each marketplace file
 MAX_MANIFEST_DESC = 1024  # Agent Skills limit for a description; manifests stay under it too
+# Codex's listing limits (OpenAI's plugin submission reference): a display field at most 30 characters, at most
+# three starter prompts of at most 128
+MAX_DISPLAY, MAX_PROMPTS, MAX_PROMPT = 30, 3, 128
 STANDARD_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 CLAUDE_TOOLS = re.compile(r"\b(AskUserQuestion|TodoWrite|NotebookEdit|ExitPlanMode|Task tool|Bash tool|Read tool|Edit tool|Write tool|Grep tool|Glob tool|WebFetch|WebSearch)\b")
 
@@ -180,6 +184,26 @@ def check_bundles(rel, plugins, all_skills):
         err(f"{rel}: skill {s} is in no bundle")
 
 
+def display_errors(rel, data):
+    """The display limits: displayName (top level or under interface) and interface.shortDescription at most MAX_DISPLAY
+    characters; interface.defaultPrompt at most MAX_PROMPTS entries of at most MAX_PROMPT characters."""
+    out = []
+    iface = data.get("interface") if isinstance(data.get("interface"), dict) else {}
+    for where, value in (("displayName", data.get("displayName")), ("interface.displayName", iface.get("displayName")),
+                         ("interface.shortDescription", iface.get("shortDescription"))):
+        if value is not None and (not isinstance(value, str) or len(value) > MAX_DISPLAY):
+            out.append(f"{rel}: {where} must be at most {MAX_DISPLAY} characters "
+                       f"({len(value) if isinstance(value, str) else type(value).__name__})")
+    prompts = iface.get("defaultPrompt")
+    if prompts is not None:
+        if not isinstance(prompts, list) or len(prompts) > MAX_PROMPTS:
+            out.append(f"{rel}: interface.defaultPrompt must be a list of at most {MAX_PROMPTS} prompts")
+        for i, prompt in enumerate(prompts if isinstance(prompts, list) else []):
+            if not isinstance(prompt, str) or len(prompt) > MAX_PROMPT:
+                out.append(f"{rel}: interface.defaultPrompt {i + 1} must be at most {MAX_PROMPT} characters")
+    return out
+
+
 def read_version():
     with open(os.path.join(ROOT, "VERSION"), encoding="utf-8") as fh:
         return fh.read().strip()
@@ -238,6 +262,8 @@ def main():
         d = data.get("description", "")
         if not d or len(d) > MAX_MANIFEST_DESC:
             err(f"{rel}: description missing or longer than {MAX_MANIFEST_DESC} characters ({len(d)})")
+        for e in display_errors(rel, data):
+            err(e)
         if rel != "gemini-extension.json":
             if data.get("license") != "MIT":
                 err(f"{rel}: license is {data.get('license')!r}, expected 'MIT'")

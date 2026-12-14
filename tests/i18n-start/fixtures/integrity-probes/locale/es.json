@@ -1,0 +1,10 @@
+{
+  "files_pipe": "1 archivo | {count} archivos",
+  "projects_pipe": "Sin proyecto | 1 proyecto | {count} proyectos",
+  "files_ok": "{count} archivo | {count} archivos",
+  "banner": "Haga clic<br>o <span class=\"x\">{link}</span>",
+  "used": "Usado",
+  "unused_a": "No usado A",
+  "unused_b": "No usado B",
+  "leak": "Seleccionar todos los <x id=\"1\"/> idiomas"
+}

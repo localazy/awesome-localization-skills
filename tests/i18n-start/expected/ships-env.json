@@ -1,0 +1,385 @@
+{
+  "cannot_tell": [
+    "What a translation tool holds: which languages it serves, translation progress and review state, and the notes, glossary and screenshots kept there."
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "{skills}/i18n-lint-catalogs/scripts/lint_catalog.py",
+        "--no-config",
+        "--source",
+        "src/locale/en.json",
+        "--source-lang",
+        "en",
+        "--targets",
+        "src/locale/de.json",
+        "src/locale/es.json",
+        "--unused",
+        "src",
+        "--missing-keys",
+        "--format",
+        "text"
+      ],
+      "scope": ".",
+      "skill": "i18n-lint-catalogs"
+    },
+    {
+      "manual": "scan the code folders of this package that hold no translation-tool file, naming each folder",
+      "scope": ".",
+      "skill": "i18n-scan-patterns"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "{skills}/i18n-extract-glossary/scripts/extract_terms.py",
+        "src/locale/en.json",
+        "--source-lang",
+        "en",
+        "--format",
+        "json"
+      ],
+      "scope": ".",
+      "skill": "i18n-extract-glossary"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "{skills}/i18n-write-style-guide/scripts/collect_evidence.py",
+        "src/locale",
+        "--source-lang",
+        "en"
+      ],
+      "scope": ".",
+      "skill": "i18n-write-style-guide"
+    }
+  ],
+  "do_first": [
+    {
+      "concern": "C1",
+      "run": {
+        "argv": [
+          "python3",
+          "-B",
+          "{skills}/i18n-lint-catalogs/scripts/lint_catalog.py",
+          "--no-config",
+          "--source",
+          "src/locale/en.json",
+          "--source-lang",
+          "en",
+          "--targets",
+          "src/locale/de.json",
+          "src/locale/es.json",
+          "--unused",
+          "src",
+          "--missing-keys",
+          "--format",
+          "text"
+        ]
+      },
+      "severity": "medium",
+      "skill": "i18n-lint-catalogs",
+      "why": "Catalog integrity: 2 placeholder mismatch(es), 1 tag difference(s) (1 html-in-translation, 0 other); 0 key(s) the source no longer has; 0 source key(s) missing in targets; 0 plural-literal-one; ~3 unused key(s) (estimate; the lint's --unused gives the list); .: affects staging/dev only (production ships: en)"
+    },
+    {
+      "concern": "C4",
+      "run": {
+        "argv": [
+          "python3",
+          "-B",
+          "{skills}/i18n-write-style-guide/scripts/collect_evidence.py",
+          "src/locale",
+          "--source-lang",
+          "en"
+        ]
+      },
+      "severity": "medium",
+      "skill": "i18n-write-style-guide",
+      "why": "Style and tone: no style-guide file in the repository; 2 target languages"
+    },
+    {
+      "concern": "C3",
+      "run": {
+        "argv": [
+          "python3",
+          "-B",
+          "{skills}/i18n-extract-glossary/scripts/extract_terms.py",
+          "src/locale/en.json",
+          "--source-lang",
+          "en",
+          "--format",
+          "json"
+        ]
+      },
+      "severity": "low",
+      "skill": "i18n-extract-glossary",
+      "why": "Terminology: no glossary file in the repository; 0 brand-like term(s) used twice or more in the source strings"
+    }
+  ],
+  "exit": 0,
+  "flags": {},
+  "more_catalog_sets": 0,
+  "no_skill_for": [
+    {
+      "advice": "This check does not open translation-tool files; make sure they hold no token and that a keys file is not tracked.",
+      "concern": "C6"
+    }
+  ],
+  "not_checked": [],
+  "questions": [],
+  "scan": {
+    "files": 8,
+    "levels_up": 0,
+    "mode": "whole",
+    "truncated": false
+  },
+  "schema": 1,
+  "scopes": [
+    {
+      "catalog_groups": 1,
+      "confidence": "high",
+      "evidence": [
+        "1 catalog group(s)",
+        "i18n library: vue-i18n"
+      ],
+      "incomplete_evidence": false,
+      "label": ".",
+      "languages": [
+        "de",
+        "en",
+        "es"
+      ],
+      "libraries": [
+        "vue-i18n"
+      ],
+      "next": [
+        "i18n-lint-catalogs"
+      ],
+      "source_language": "en",
+      "source_reason": "en catalog",
+      "state": "translated",
+      "strings": 3,
+      "ui_files": 0
+    }
+  ],
+  "scopes_line": "Scopes: . translated",
+  "siblings": {
+    "installed": [
+      "i18n-externalize-strings",
+      "i18n-extract-glossary",
+      "i18n-lint-catalogs",
+      "i18n-scan-patterns",
+      "i18n-write-plurals-icu",
+      "i18n-write-style-guide"
+    ],
+    "not_installed": []
+  },
+  "sweep": [
+    {
+      "data": {
+        "html_in_translation": 1,
+        "missing": 0,
+        "missing_per_language": {},
+        "other_tag": 0,
+        "placeholder": 2,
+        "plural_literal_one": 0,
+        "scopes": [
+          {
+            "defect_languages": [
+              "es"
+            ],
+            "html_in_translation": 1,
+            "missing": 0,
+            "other_tag": 0,
+            "placeholder": 2,
+            "production_languages": [
+              "en"
+            ],
+            "reach_production": 0,
+            "scope": ".",
+            "severity": "medium",
+            "staging_only": true,
+            "stale": 0
+          }
+        ],
+        "stale": 0,
+        "tag": 1,
+        "targets_read": 2,
+        "unused_dynamic": 0,
+        "unused_estimate": 3,
+        "unused_withheld": null
+      },
+      "id": "C1",
+      "locations": [
+        "src/locale/es.json"
+      ],
+      "name": "Catalog integrity",
+      "owners": [
+        "i18n-lint-catalogs",
+        "i18n-write-plurals-icu"
+      ],
+      "result": "2 placeholder mismatch(es), 1 tag difference(s) (1 html-in-translation, 0 other); 0 key(s) the source no longer has; 0 source key(s) missing in targets; 0 plural-literal-one; ~3 unused key(s) (estimate; the lint's --unused gives the list); .: affects staging/dev only (production ships: en)",
+      "severity": "medium"
+    },
+    {
+      "data": {
+        "capped": [],
+        "concat": 0,
+        "hardcoded": 0,
+        "plural_cond": 0,
+        "ui_files": 0
+      },
+      "id": "C2",
+      "locations": [],
+      "name": "Strings in code",
+      "owners": [
+        "i18n-scan-patterns",
+        "i18n-externalize-strings",
+        "i18n-write-plurals-icu"
+      ],
+      "result": "no cheap signal in 0 UI file(s); a pointer, not a scan",
+      "severity": "unknown"
+    },
+    {
+      "data": {
+        "glossary_files": 0,
+        "terms": 0
+      },
+      "id": "C3",
+      "locations": [],
+      "name": "Terminology",
+      "owners": [
+        "i18n-extract-glossary"
+      ],
+      "result": "no glossary file in the repository; 0 brand-like term(s) used twice or more in the source strings",
+      "severity": "low"
+    },
+    {
+      "data": {
+        "style_files": 0,
+        "target_languages": 2
+      },
+      "id": "C4",
+      "locations": [],
+      "name": "Style and tone",
+      "owners": [
+        "i18n-write-style-guide"
+      ],
+      "result": "no style-guide file in the repository; 2 target languages",
+      "severity": "medium"
+    },
+    {
+      "data": {
+        "label_like": 0,
+        "label_like_all": 1,
+        "notes": 0,
+        "notes_scope": "repo files",
+        "strings": 0,
+        "unknown_formats": {
+          ".json": 1
+        }
+      },
+      "id": "C5",
+      "locations": [],
+      "name": "Translator context",
+      "owners": [],
+      "result": "no source catalog in a format with note syntax; notes cannot be counted in repo files (.json x1)",
+      "severity": "unknown"
+    },
+    {
+      "data": {},
+      "id": "C6",
+      "locations": [],
+      "name": "Credentials in translation-tool files",
+      "owners": [],
+      "result": "not checked: translation-tool files are recognised by name and never opened",
+      "severity": "unknown"
+    },
+    {
+      "data": {
+        "scopes": [
+          {
+            "entries": [
+              {
+                "at": ".env:2",
+                "env": "default",
+                "locales": [
+                  "en",
+                  "es",
+                  "de"
+                ]
+              },
+              {
+                "at": ".env.production:2",
+                "env": "production",
+                "locales": [
+                  "en"
+                ]
+              },
+              {
+                "at": ".env.staging:1",
+                "env": "staging",
+                "locales": [
+                  "en",
+                  "es",
+                  "de"
+                ]
+              }
+            ],
+            "languages_per_environment": {
+              "default": [
+                "en",
+                "es",
+                "de"
+              ],
+              "production": [
+                "en"
+              ],
+              "staging": [
+                "en",
+                "es",
+                "de"
+              ]
+            },
+            "production": [
+              "en"
+            ],
+            "production_at": [
+              ".env.production:2"
+            ],
+            "scope": "."
+          }
+        ]
+      },
+      "id": "C7",
+      "locations": [
+        ".env",
+        ".env.production",
+        ".env.staging"
+      ],
+      "name": "What ships",
+      "owners": [],
+      "result": ".: production ships en (.env.production:2)",
+      "severity": "ok"
+    },
+    {
+      "data": {
+        "catalog_checks": 0,
+        "ci_files": 0
+      },
+      "id": "C8",
+      "locations": [],
+      "name": "CI checks",
+      "owners": [
+        "i18n-lint-catalogs"
+      ],
+      "result": "no CI configuration found",
+      "severity": "unknown"
+    }
+  ],
+  "tool": "i18n-start",
+  "translation_tools": []
+}

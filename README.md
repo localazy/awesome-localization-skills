@@ -4,7 +4,7 @@ Agent skills for internationalizing software, by [Localazy](https://localazy.com
 
 ## What it is
 
-Six skills in the `SKILL.md` format for AI coding agents (Claude Code, Codex, Cursor, Gemini CLI and every agent that `npx skills` supports). Each skill teaches the agent one i18n job and carries small, tested helper scripts, so the agent works from evidence in your repository instead of reciting rules from memory: plural categories are looked up, catalogs are linted by a script, a glossary is judged row by row.
+Seven skills in the `SKILL.md` format for AI coding agents (Claude Code, Codex, Cursor, Gemini CLI and every agent that `npx skills` supports). Each skill teaches the agent one i18n job and carries small, tested helper scripts, so the agent works from evidence in your repository instead of reciting rules from memory: plural categories are looked up, catalogs are linted by a script, a glossary is judged row by row.
 
 Four rules hold across every skill:
 
@@ -15,10 +15,11 @@ Four rules hold across every skill:
 
 ## Skills
 
-Names read `<family>-<verb>-<object>`. Mode is read-only (R) or writes only after an explicit yes (W). Every skill ends with a `Next:` line that names the skill to run after it.
+Names read `<family>-<verb>-<object>`; the entry point, `i18n-start`, is the one name without an object. Mode is read-only (R) or writes only after an explicit yes (W). Every skill ends with a `Next:` line that names the skill to run after it.
 
 | Skill | What it does | Mode |
 |---|---|---|
+| `i18n-start` | Starts here: finds the packages that hold strings and the state of each (not internationalized, source only, translated), runs a health check of the catalogs, the strings in code, terminology, style, translator context and CI, and names the skill to run next, with a ready command where it can run safely as printed | R |
 | `i18n-scan-patterns` | Finds strings that break translation in code and source catalogs: concatenation, sentence fragments, plural conditionals, hard-coded and default text, case changes, locale-pinned date and money formatting; on a folder or only on the lines a diff adds | R |
 | `i18n-externalize-strings` | Moves hard-coded UI text into the project's existing i18n catalog with collision-safe keys, from a written plan, one file at a time | W |
 | `i18n-lint-catalogs` | Checks translated catalogs against the source: placeholders, tags, missing and unused keys, plural forms; JSON, YAML, PO, XLIFF, Android XML, `.strings`, ARB and properties files, one catalog set or a whole monorepo | R |
@@ -26,9 +27,13 @@ Names read `<family>-<verb>-<object>`. Mode is read-only (R) or writes only afte
 | `i18n-extract-glossary` | Builds an evidence-based glossary shortlist (names, acronyms, jargon, special senses, inconsistent wording), judged row by row in a worksheet; exports the approved terms | W |
 | `i18n-write-style-guide` | Drafts a translation style guide from repository evidence: tone, formality and forms of address per language, button verb forms, capitalization, punctuation, do-not-translate names; one Markdown file | W |
 
+## Where to start
+
+Ask your agent where your localization stands, or run `i18n-start` by name. It reads the repository offline: the packages that hold strings and the state of each, a health check of eight concerns (catalogs, strings in code, glossary, style, translator context, what ships, CI), and what to fix first: a ready command for the skill that owns each item where it can run safely as printed, otherwise a fixed manual step. It changes nothing; the other skills take it from there.
+
 ## Install
 
-Every command installs from the `stable` branch or the `v1.0.0` tag. Both hold only the skills, the manifests, this README and the license, never the tests or tools of this repository.
+Every command installs from the `stable` branch or the `v1.1.0` tag. Both hold only the skills, the manifests, this README and the license, never the tests or tools of this repository.
 
 ### Claude Code
 
@@ -50,9 +55,9 @@ claude plugin uninstall i18n-skills@awesome-localization-skills
 [`npx skills`](https://github.com/vercel-labs/skills) installs into many agents; pick yours with `-a`:
 
 ```bash
-npx skills add localazy/awesome-localization-skills@v1.0.0 --skill '*' --list       # show the six skills
-npx skills add localazy/awesome-localization-skills@v1.0.0 --skill '*' -a codex
-npx skills add localazy/awesome-localization-skills@v1.0.0 --skill '*' -a cursor
+npx skills add localazy/awesome-localization-skills@v1.1.0 --skill '*' --list       # show the seven skills
+npx skills add localazy/awesome-localization-skills@v1.1.0 --skill '*' -a codex
+npx skills add localazy/awesome-localization-skills@v1.1.0 --skill '*' -a cursor
 ```
 
 Add `-g` to install for your user instead of the current project, or name single skills with `--skill i18n-lint-catalogs`. The repository also carries `.codex-plugin/plugin.json` with `.agents/plugins/marketplace.json` for Codex's plugin route, and `.cursor-plugin/` for Cursor's.

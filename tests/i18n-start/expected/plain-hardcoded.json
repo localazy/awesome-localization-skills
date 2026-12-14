@@ -1,0 +1,101 @@
+{
+  "cannot_tell": [
+    "What a translation tool holds: which languages it serves, translation progress and review state, and the notes, glossary and screenshots kept there."
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "{skills}/i18n-scan-patterns/scripts/scan.py",
+        "--no-all-scopes",
+        ".",
+        "--format",
+        "text"
+      ],
+      "scope": ".",
+      "skill": "i18n-scan-patterns"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "{skills}/i18n-externalize-strings/scripts/find_candidates.py",
+        ".",
+        "--format",
+        "text"
+      ],
+      "scope": ".",
+      "skill": "i18n-externalize-strings"
+    }
+  ],
+  "do_first": [
+    {
+      "concern": null,
+      "run": {
+        "argv": [
+          "python3",
+          "-B",
+          "{skills}/i18n-scan-patterns/scripts/scan.py",
+          "--no-all-scopes",
+          ".",
+          "--format",
+          "text"
+        ]
+      },
+      "severity": null,
+      "skill": "i18n-scan-patterns",
+      "why": ". is not internationalized: confirm which strings are user-facing before anything moves"
+    }
+  ],
+  "exit": 0,
+  "flags": {},
+  "more_catalog_sets": 0,
+  "no_skill_for": [],
+  "not_checked": [],
+  "questions": [],
+  "scan": {
+    "files": 2,
+    "levels_up": 0,
+    "mode": "whole",
+    "truncated": false
+  },
+  "schema": 1,
+  "scopes": [
+    {
+      "catalog_groups": 0,
+      "confidence": "medium",
+      "evidence": [
+        "UI code: 1 file(s)"
+      ],
+      "incomplete_evidence": false,
+      "label": ".",
+      "languages": [],
+      "libraries": [],
+      "next": [
+        "i18n-scan-patterns",
+        "i18n-externalize-strings"
+      ],
+      "source_language": null,
+      "source_reason": "",
+      "state": "not-internationalized",
+      "strings": 0,
+      "ui_files": 1
+    }
+  ],
+  "scopes_line": "Scopes: . not-internationalized",
+  "siblings": {
+    "installed": [
+      "i18n-externalize-strings",
+      "i18n-extract-glossary",
+      "i18n-lint-catalogs",
+      "i18n-scan-patterns",
+      "i18n-write-plurals-icu",
+      "i18n-write-style-guide"
+    ],
+    "not_installed": []
+  },
+  "sweep": [],
+  "tool": "i18n-start",
+  "translation_tools": []
+}

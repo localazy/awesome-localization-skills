@@ -1,0 +1,6 @@
+{
+  "name": "app",
+  "dependencies": {
+    "i18next": "23.11.0"
+  }
+}

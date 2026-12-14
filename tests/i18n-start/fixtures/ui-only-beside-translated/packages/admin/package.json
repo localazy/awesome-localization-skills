@@ -1,0 +1,6 @@
+{
+  "name": "admin",
+  "dependencies": {
+    "vue": "3.5.0"
+  }
+}

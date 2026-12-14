@@ -1,0 +1,8 @@
+{
+  "name": "shop",
+  "dependencies": {
+    "react": "18.3.1",
+    "i18next": "23.11.0",
+    "react-i18next": "14.1.0"
+  }
+}

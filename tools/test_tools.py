@@ -202,6 +202,25 @@ class BundleTests(unittest.TestCase):
             self.assertNotIn("skills", json.load(fh))
 
 
+class DisplayLimitTests(unittest.TestCase):
+    """check_manifests.display_errors: Codex's display fields at most 30 characters, at most three starter prompts of 128."""
+
+    def test_the_limits_and_the_real_manifests(self):
+        cm = load("check_manifests")
+        ok = {"displayName": "i18n skills by Localazy", "interface": {"displayName": "x" * 30, "shortDescription": "Vendor-neutral i18n skills",
+                                                                    "defaultPrompt": ["p" * 128, "q", "r"]}}
+        self.assertEqual(cm.display_errors("m.json", ok), [])
+        bad = {"displayName": "y" * 31, "interface": {"shortDescription": "z" * 31, "defaultPrompt": ["a", "b", "c", "d" * 129]}}
+        errs = cm.display_errors("m.json", bad)
+        for needle in ("m.json: displayName must be at most 30", "interface.shortDescription must be at most 30",
+                       "interface.defaultPrompt must be a list of at most 3", "interface.defaultPrompt 4 must be at most 128"):
+            self.assertTrue(any(needle in e for e in errs), (needle, errs))
+        root = os.path.dirname(HERE)
+        for rel in cm.VERSION_FILES:
+            with open(os.path.join(root, rel), encoding="utf-8") as fh:
+                self.assertEqual(cm.display_errors(rel, json.load(fh)), [], rel)
+
+
 class SkillDocsTests(unittest.TestCase):
     def test_no_shell_example_holds_a_bracketed_option(self):
         # `[--existing dump.json]` in a fenced command is passed literally or globbed by the shell: optional flags go in prose
@@ -385,7 +404,7 @@ class SyncSharedTests(unittest.TestCase):
             names = [s["name"] for s in json.load(fh)["skills"]]
         scripted = sum(1 for s in names if os.path.isdir(os.path.join(root, "skills", s, "scripts")))
         self.assertEqual(n, scripted)        # every skill folder with scripts/ is a catalog skill, and each one was checked
-        self.assertEqual(n, 6)
+        self.assertEqual(n, 7)
 
     def test_fixture_tree_is_one_kit_file_and_restores_encoded_names(self):
         root = os.path.dirname(HERE)
@@ -547,7 +566,7 @@ class SyncSharedTests(unittest.TestCase):
 
         root = os.path.dirname(HERE)
         dests = [os.path.relpath(d, root).replace(os.sep, "/") for _s, _n, d, _st in ss.plan(root)]
-        self.assertEqual(len(dests), 12)
+        self.assertEqual(len(dests), 13)
         for d in dests:
             self.assertEqual(sum(1 for q in patterns if matches(q, d)), 1, d)
 

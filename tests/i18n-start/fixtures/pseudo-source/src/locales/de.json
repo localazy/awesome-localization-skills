@@ -1,0 +1,31 @@
+{
+  "app": {
+    "save": "Save (de)",
+    "cancel": "Cancel (de)",
+    "delete": "Delete (de)",
+    "edit": "Edit (de)",
+    "close": "Close (de)",
+    "open": "Open (de)",
+    "back": "Back (de)",
+    "next": "Next (de)",
+    "home": "Home (de)",
+    "search": "Search (de)",
+    "settings": "Settings (de)",
+    "profile": "Profile (de)",
+    "logout": "Logout (de)",
+    "login": "Login (de)",
+    "share": "Share (de)",
+    "copy": "Copy (de)",
+    "paste": "Paste (de)",
+    "undo": "Undo (de)",
+    "redo": "Redo (de)",
+    "help": "Help (de)",
+    "export": "Export (de)",
+    "import": "Import (de)",
+    "upload": "Upload (de)",
+    "download": "Download (de)",
+    "welcome": "Willkommen zurueck! Du hast {n} neue Nachrichten.",
+    "items": "1 item | {count} items (de)",
+    "old_key": "Alt"
+  }
+}

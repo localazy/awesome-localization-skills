@@ -28,7 +28,44 @@ LINT = os.path.join(SCRIPTS, "lint_catalog.py")
 
 sys.path.insert(0, SCRIPTS)
 import cldr_plurals  # noqa: E402
+import lint_catalog  # noqa: E402
 import tokens  # noqa: E402
+
+# The translation-tool config files of i18n-start's table, by name: with --no-config the lint opens none of them
+TOOL_FILES = (".phrase.yml", ".tx/config", ".weblate", ".weblate.ini", "crowdin.yaml", "crowdin.yml", "localazy.json",
+              "localazy.keys.json", "weblate.ini")
+HOOK_EXIT = 86
+# `python3 -I -c READ_HOOK NAMES SCRIPT ARGS...` runs SCRIPT as __main__ with builtins.open, io.open and os.open hooked: opening a
+# path whose supplied or resolved name (a link; for `.tx/config`, the last two parts) is in NAMES, in any letter case, ends the
+# process at once with HOOK_EXIT and `READ-HOOK <name>` on stderr. os._exit: no `except` in the script can swallow the attempt.
+READ_HOOK = r"""
+import sys
+sys.dont_write_bytecode = True
+import builtins, io, os, runpy
+NAMES = set(sys.argv[1].split(","))
+def _hit(path):
+    try:
+        p = os.fsdecode(os.fspath(path))
+    except TypeError:
+        return None
+    for q in (os.path.abspath(p), os.path.realpath(p)):
+        parts = q.replace(os.sep, "/").lower().split("/")
+        if parts[-1] in NAMES or "/".join(parts[-2:]) in NAMES:
+            return q
+    return None
+def _wrap(fn):
+    def hooked(file, *a, **k):
+        hit = None if isinstance(file, int) else _hit(file)
+        if hit:
+            os.write(2, ("READ-HOOK %s\n" % os.path.basename(hit)).encode("utf-8", "replace"))
+            os._exit(86)
+        return fn(file, *a, **k)
+    return hooked
+builtins.open = io.open = _wrap(io.open)
+os.open = _wrap(os.open)
+sys.argv = sys.argv[2:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
 
 CASES = {
     "placeholders": ["--source", "placeholders/en.json", "--targets", "placeholders/de.json"],
@@ -747,6 +784,201 @@ class ConfigAllAndNameTheseBlock(unittest.TestCase):
         self.assertNotIn("localazy-", tail)              # no command of a skill that is not part of this set
         self.assertIn("only if the i18n-scan-patterns skill is installed, its scripts/scan.py", tail)
         self.assertNotIn("python3 i18n-", out)           # no path that assumes a skill folder in the working folder
+
+
+class NoConfig(unittest.TestCase):
+    """--no-config: no translation-tool config is looked for or opened (every run here is under the read hook)."""
+
+    JSON_CONFIG = '{"upload": {"features": ["plural_postfix_us"]}}'
+
+    def hooked(self, *args, cwd=FIX):
+        """The lint as a child under the read hook: (exit code, JSON or text stdout, stderr)."""
+        p = subprocess.run([sys.executable, "-I", "-c", READ_HOOK, ",".join(TOOL_FILES), LINT] + list(args), cwd=cwd,
+                           capture_output=True, text=True)
+        return p.returncode, (json.loads(p.stdout) if p.stdout.startswith("{") else p.stdout), p.stderr
+
+    def assertNoRead(self, code, err):
+        self.assertNotEqual(code, HOOK_EXIT, err)
+        self.assertNotIn("READ-HOOK", err)
+
+    def plant(self, folder, content=None):
+        """Every file of TOOL_FILES in folder, with fixed harmless content (the JSON ones hold an upload feature)."""
+        for name in TOOL_FILES:
+            path = os.path.join(folder, *name.split("/"))
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(content or (self.JSON_CONFIG if name.endswith(".json") else "# planted by the test\n"))
+
+    def app(self, tmp):
+        """tmp/app: locales/en.json and de.json, src/App.vue, every tool file planted in app, locales and src."""
+        for rel, text in (("app/locales/en.json", '{"used": "Used", "gone": "Gone {n}"}'),
+                          ("app/locales/de.json", '{"used": "Benutzt", "gone": "Weg"}'),
+                          ("app/src/App.vue", "<template>{{ $t('used') }}</template>\n")):
+            os.makedirs(os.path.dirname(os.path.join(tmp, rel)), exist_ok=True)
+            with open(os.path.join(tmp, rel), "w", encoding="utf-8") as fh:
+                fh.write(text)
+        for sub in ("app", "app/locales", "app/src", "app/src/deep"):
+            self.plant(os.path.join(tmp, sub))
+
+    def test_the_table_is_i18n_starts_and_the_hook_catches_a_read(self):
+        self.assertEqual(lint_catalog.TOOL_FILES, TOOL_FILES)
+        self.assertEqual(list(TOOL_FILES), sorted(TOOL_FILES))
+        with tempfile.TemporaryDirectory() as t:           # without the flag the same runs open a config: the hook is not vacuous
+            self.app(t)
+            code, _, err = self.hooked("--source", "app/locales/en.json", "--targets", "app/locales/de.json", cwd=t)
+            self.assertEqual((code, err.strip()), (HOOK_EXIT, "READ-HOOK localazy.json"))
+            os.remove(os.path.join(t, "app", "localazy.json"))
+            os.remove(os.path.join(t, "app", "locales", "localazy.json"))
+            code, _, err = self.hooked("--source", "app/locales/en.json", "--targets", "app/locales/*", cwd=t)
+            self.assertEqual(code, HOOK_EXIT)
+            self.assertTrue(err.startswith("READ-HOOK "), err)
+
+    def test_a_config_above_the_catalog_is_not_looked_for(self):
+        with tempfile.TemporaryDirectory() as t:
+            shutil.copytree(os.path.join(FIX, "vue"), os.path.join(t, "vue"))
+            os.remove(os.path.join(t, "vue", "localazy.json"))
+            self.plant(os.path.join(t, "vue"), '{"upload": {"features": ["plural_pipeline"]}}')
+            args = ["--source", "vue/locales/xxa.json", "--targets", "vue/locales/fr.json", "vue/locales/cs.json"]
+            _, before, _ = VueI18nPluralsAndKeys.lint(self, *args, cwd=t)
+            self.assertEqual((before["context"]["profile_from"], before["profile"]), ("localazy.json", "localazy"))
+            code, d, err = self.hooked("--no-config", *args, cwd=t)
+            self.assertNoRead(code, err)
+            self.assertEqual(code, 1)
+            self.assertEqual(d["context"], {"profile_from": "default", "library": "vue-i18n", "plural_suffix_keys": "strict",
+                                            "library_reason": "package.json depends on vue-i18n"})
+            self.assertNotIn("profile", d)                     # cldr, the unmarked default
+        with tempfile.TemporaryDirectory() as t:              # plural suffixes: the rule of a project without a config
+            os.makedirs(os.path.join(t, "l"))
+            self.plant(t, '{"upload": {"features": []}}')
+            with open(os.path.join(t, "l", "en.json"), "w") as fh:
+                json.dump({"part_one": "One", "part_two": "Two"}, fh)
+            _, before, _ = VueI18nPluralsAndKeys.lint(self, "--source", "l/en.json", cwd=t)
+            self.assertEqual(before["context"]["plural_suffix_keys"], "strict")
+            code, d, err = self.hooked("--no-config", "--source", "l/en.json", cwd=t)
+            self.assertNoRead(code, err)
+            self.assertNotIn("context", d)
+            self.assertTrue(any(f["id"] == "plural-category-missing" for f in d["findings"]))
+
+    def test_a_config_matched_by_the_targets_is_left_out_unread(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.app(t)
+            hidden = ["app/locales/" + n for n in TOOL_FILES if n.startswith(".")]      # a glob `*` skips dot files: name them
+            code, d, err = self.hooked("--no-config", "--source", "app/locales/en.json", "--targets", "app/locales/*", *hidden, cwd=t)
+            self.assertNoRead(code, err)
+            self.assertEqual([x["file"] for x in d["targets"]], ["app/locales/de.json"])
+            self.assertIn("--no-config: %d file(s) matched by --targets are translation-tool config files; left out, not read"
+                          % len(TOOL_FILES), d["notes"])
+            code, out, err = self.hooked("--no-config", "--source", "app/locales/en.json", "--targets", "app/locales/crowdin.yml",
+                                         "app/locales/.tx/config", cwd=t)
+            self.assertNoRead(code, err)
+            self.assertEqual(code, 2)
+            self.assertIn("matched only translation-tool config files", err)
+
+    def test_a_source_with_a_tool_file_name_is_refused(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.app(t)
+            for name in TOOL_FILES:
+                code, _, err = self.hooked("--no-config", "--source", "app/locales/" + name, "--targets", "app/locales/de.json", cwd=t)
+                self.assertNoRead(code, err)
+                self.assertEqual(code, 2, name)
+                self.assertIn("is a translation-tool config file; it is not read", err)
+
+    def test_a_config_inside_the_unused_folder_is_skipped(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.app(t)
+            code, d, err = self.hooked("--no-config", "--source", "app/locales/en.json", "--targets", "app/locales/de.json",
+                                       "--unused", "app/src", "--fail-on", "error", cwd=t)
+            self.assertNoRead(code, err)
+            self.assertEqual([f["key"] for f in d["findings"] if f["id"] == "unused-key"], ["gone"])
+            code, _, err = self.hooked("--no-config", "--source", "app/locales/en.json", "--unused", "auto", cwd=t)
+            self.assertNoRead(code, err)
+        with tempfile.TemporaryDirectory() as t:              # the walk skips the names even where their extension would be read
+            self.plant(t, "TOOL-CANARY")
+            self.plant(os.path.join(t, "sub"), "TOOL-CANARY")
+            with open(os.path.join(t, "sub", "a.js"), "w") as fh:
+                fh.write("t('used')\n")
+            saved = lint_catalog.CODE_EXT
+            lint_catalog.CODE_EXT = saved | {".json", ".yml", ".yaml", ".ini", ""}
+            try:
+                corpus = lint_catalog._read_corpus(t)
+            finally:
+                lint_catalog.CODE_EXT = saved
+            self.assertIn("t('used')", corpus)
+            self.assertNotIn("TOOL-CANARY", corpus)
+
+    def link(self, target, path):
+        """A symbolic link at `path` to `target` (relative); the test is skipped where links cannot be made."""
+        try:
+            os.symlink(target, path)
+        except (OSError, NotImplementedError, AttributeError):
+            self.skipTest("symbolic links are not available here")
+
+    def test_a_linked_input_is_screened_by_its_resolved_name(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.app(t)
+            self.link("crowdin.yml", os.path.join(t, "app", "locales", "fr.json"))          # a target named like a catalog
+            code, d, err = self.hooked("--no-config", "--source", "app/locales/en.json", "--targets", "app/locales/*.json", cwd=t)
+            self.assertNoRead(code, err)
+            self.assertEqual([x["file"] for x in d["targets"]], ["app/locales/de.json"])
+            self.assertIn("--no-config: 3 file(s) matched by --targets are translation-tool config files; left out, not read",
+                          d["notes"])                                   # the link and the two planted .json tool files
+            self.link("../localazy.json", os.path.join(t, "app", "locales", "pt.json"))     # a source named like a catalog
+            code, _, err = self.hooked("--no-config", "--source", "app/locales/pt.json", "--targets", "app/locales/de.json", cwd=t)
+            self.assertNoRead(code, err)
+            self.assertEqual(code, 2)
+            self.assertIn("is a translation-tool config file; it is not read", err)
+
+    def test_a_linked_file_in_a_walked_folder_is_not_opened(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.app(t)
+            with open(os.path.join(t, "app", "package.json"), "w") as fh:
+                json.dump({"dependencies": {"vue-i18n": "11"}}, fh)                   # vue-i18n: the pluralRules walk runs too
+            self.link("../crowdin.yml", os.path.join(t, "app", "src", "app.js"))
+            self.link("../.weblate", os.path.join(t, "app", "src", "rules.ts"))
+            code, d, err = self.hooked("--no-config", "--source", "app/locales/en.json", "--targets", "app/locales/de.json",
+                                       "--unused", "app/src", "--fail-on", "error", cwd=t)
+            self.assertNoRead(code, err)
+            self.assertEqual(d["context"]["library"], "vue-i18n")
+            self.assertEqual([f["key"] for f in d["findings"] if f["id"] == "unused-key"], ["gone"])
+        with tempfile.TemporaryDirectory() as t:                 # a package.json that is a link to a tool file is not read
+            self.app(t)
+            self.link("crowdin.yml", os.path.join(t, "app", "package.json"))
+            code, d, err = self.hooked("--no-config", "--source", "app/locales/en.json", "--targets", "app/locales/de.json", cwd=t)
+            self.assertNoRead(code, err)
+            self.assertNotIn("context", d)
+
+    def test_refused_with_all_or_config_before_any_discovery(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.app(t)
+            self.plant(t)
+            for args in (["--all"], ["--all", "--config", "."], ["--config", "localazy.json", "--source", "app/locales/en.json"],
+                         ["--config", "app", "--source", "app/locales/en.json", "--targets", "app/locales/de.json"]):
+                code, out, err = self.hooked("--no-config", *args, cwd=t)
+                self.assertNoRead(code, err)
+                self.assertEqual((code, out), (2, ""), args)
+                self.assertIn("--no-config reads no translation-tool config", err)
+
+    def test_without_the_flag_every_golden_is_byte_for_byte_and_with_it_nothing_changes_where_no_config_is(self):
+        for name, args in CASES.items():
+            with self.subTest(case=name):
+                if name in ("unused", "vue-i18n"):
+                    args = args + ["--fail-on", "info"]
+                code, out, err = run(args)
+                with open(os.path.join(EXPECTED, name + ".json"), encoding="utf-8") as fh:
+                    self.assertEqual(out, fh.read())
+                if name == "vue-i18n":                         # its catalogs sit below a localazy.json (the test above)
+                    continue
+                p = subprocess.run([sys.executable, "-I", "-c", READ_HOOK, ",".join(TOOL_FILES), LINT, "--no-config"] + args,
+                                   cwd=FIX, capture_output=True, text=True)
+                self.assertNoRead(p.returncode, p.stderr)
+                self.assertEqual((p.returncode, p.stdout, p.stderr), (code, out, err))
+
+    def test_help_and_the_text_run_keep_the_flag(self):
+        p = subprocess.run([sys.executable, "-I", LINT, "--help"], capture_output=True, text=True)
+        self.assertIn("--no-config", p.stdout)
+        code, out, err = self.hooked("--no-config", "--source", "parity/en.json", "--targets", "parity/cs.json", "--format", "text")
+        self.assertNoRead(code, err)
+        self.assertIn("this script again: lint_catalog.py --no-config --source parity/en.json --unused", out.split("also run:")[1])
 
 
 class SummaryDetailsAndDenominators(unittest.TestCase):

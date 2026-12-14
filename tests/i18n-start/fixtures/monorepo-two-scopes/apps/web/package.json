@@ -1,0 +1,9 @@
+{
+  "name": "web",
+  "scripts": {
+    "build:scripts": "vite build"
+  },
+  "dependencies": {
+    "vue-i18n": "11.0.0"
+  }
+}

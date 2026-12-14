@@ -1,0 +1,55 @@
+{
+  "cannot_tell": [
+    "What a translation tool holds: which languages it serves, translation progress and review state, and the notes, glossary and screenshots kept there."
+  ],
+  "commands": [],
+  "do_first": [],
+  "exit": 3,
+  "flags": {},
+  "more_catalog_sets": 0,
+  "no_skill_for": [],
+  "not_checked": [],
+  "questions": [
+    "What are you building, and where is the application code? Point me at its folder.",
+    "Is this the root of the repository? Run from the root so every package is seen."
+  ],
+  "scan": {
+    "files": 1,
+    "levels_up": 0,
+    "mode": "whole",
+    "truncated": false
+  },
+  "schema": 1,
+  "scopes": [
+    {
+      "catalog_groups": 0,
+      "confidence": "low",
+      "evidence": [],
+      "incomplete_evidence": false,
+      "label": ".",
+      "languages": [],
+      "libraries": [],
+      "next": [],
+      "source_language": null,
+      "source_reason": "",
+      "state": "nothing-to-classify",
+      "strings": 0,
+      "ui_files": 0
+    }
+  ],
+  "scopes_line": "Scopes: . nothing-to-classify",
+  "siblings": {
+    "installed": [
+      "i18n-externalize-strings",
+      "i18n-extract-glossary",
+      "i18n-lint-catalogs",
+      "i18n-scan-patterns",
+      "i18n-write-plurals-icu",
+      "i18n-write-style-guide"
+    ],
+    "not_installed": []
+  },
+  "sweep": [],
+  "tool": "i18n-start",
+  "translation_tools": []
+}

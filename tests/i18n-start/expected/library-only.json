@@ -1,0 +1,256 @@
+{
+  "cannot_tell": [
+    "What a translation tool holds: which languages it serves, translation progress and review state, and the notes, glossary and screenshots kept there."
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "{skills}/i18n-scan-patterns/scripts/scan.py",
+        "--no-all-scopes",
+        ".",
+        "--format",
+        "text"
+      ],
+      "scope": ".",
+      "skill": "i18n-scan-patterns"
+    },
+    {
+      "manual": "extract the glossary pool from the source catalog files themselves, with the source language named",
+      "scope": ".",
+      "skill": "i18n-extract-glossary"
+    },
+    {
+      "manual": "collect the style evidence from a folder that holds only JSON catalogs, with the source language named",
+      "scope": ".",
+      "skill": "i18n-write-style-guide"
+    }
+  ],
+  "do_first": [
+    {
+      "concern": "C3",
+      "run": {
+        "manual": "extract the glossary pool from the source catalog files themselves, with the source language named"
+      },
+      "severity": "low",
+      "skill": "i18n-extract-glossary",
+      "why": "Terminology: no glossary file in the repository; 0 brand-like term(s) used twice or more in the source strings"
+    },
+    {
+      "concern": "C4",
+      "run": {
+        "manual": "collect the style evidence from a folder that holds only JSON catalogs, with the source language named"
+      },
+      "severity": "low",
+      "skill": "i18n-write-style-guide",
+      "why": "Style and tone: no style-guide file in the repository; 0 target language(s)"
+    }
+  ],
+  "exit": 0,
+  "flags": {},
+  "more_catalog_sets": 0,
+  "no_skill_for": [
+    {
+      "advice": "This check does not open translation-tool files; make sure they hold no token and that a keys file is not tracked.",
+      "concern": "C6"
+    }
+  ],
+  "not_checked": [],
+  "questions": [],
+  "scan": {
+    "files": 2,
+    "levels_up": 0,
+    "mode": "whole",
+    "truncated": false
+  },
+  "schema": 1,
+  "scopes": [
+    {
+      "catalog_groups": 0,
+      "confidence": "low",
+      "evidence": [
+        "i18n library: i18next, react-i18next",
+        "library, no catalog found",
+        "UI code: 1 file(s)"
+      ],
+      "incomplete_evidence": false,
+      "label": ".",
+      "languages": [],
+      "libraries": [
+        "i18next",
+        "react-i18next"
+      ],
+      "next": [
+        "i18n-extract-glossary",
+        "i18n-write-style-guide"
+      ],
+      "source_language": null,
+      "source_reason": "",
+      "state": "source-only",
+      "strings": 0,
+      "ui_files": 1
+    }
+  ],
+  "scopes_line": "Scopes: . source-only",
+  "siblings": {
+    "installed": [
+      "i18n-externalize-strings",
+      "i18n-extract-glossary",
+      "i18n-lint-catalogs",
+      "i18n-scan-patterns",
+      "i18n-write-plurals-icu",
+      "i18n-write-style-guide"
+    ],
+    "not_installed": []
+  },
+  "sweep": [
+    {
+      "data": {
+        "html_in_translation": 0,
+        "missing": 0,
+        "missing_per_language": {},
+        "other_tag": 0,
+        "placeholder": 0,
+        "plural_literal_one": 0,
+        "scopes": [
+          {
+            "defect_languages": [],
+            "html_in_translation": 0,
+            "missing": 0,
+            "other_tag": 0,
+            "placeholder": 0,
+            "production_languages": null,
+            "reach_production": null,
+            "scope": ".",
+            "severity": "unknown",
+            "staging_only": false,
+            "stale": 0
+          }
+        ],
+        "stale": 0,
+        "tag": 0,
+        "targets_read": 0,
+        "unused_dynamic": 0,
+        "unused_estimate": null,
+        "unused_withheld": "no source keys"
+      },
+      "id": "C1",
+      "locations": [],
+      "name": "Catalog integrity",
+      "owners": [
+        "i18n-lint-catalogs",
+        "i18n-write-plurals-icu"
+      ],
+      "result": "no source and target catalog pair readable offline",
+      "severity": "unknown"
+    },
+    {
+      "data": {
+        "capped": [],
+        "concat": 0,
+        "hardcoded": 0,
+        "plural_cond": 0,
+        "ui_files": 1
+      },
+      "id": "C2",
+      "locations": [],
+      "name": "Strings in code",
+      "owners": [
+        "i18n-scan-patterns",
+        "i18n-externalize-strings",
+        "i18n-write-plurals-icu"
+      ],
+      "result": "no cheap signal in 1 UI file(s); a pointer, not a scan",
+      "severity": "unknown"
+    },
+    {
+      "data": {
+        "glossary_files": 0,
+        "terms": 0
+      },
+      "id": "C3",
+      "locations": [],
+      "name": "Terminology",
+      "owners": [
+        "i18n-extract-glossary"
+      ],
+      "result": "no glossary file in the repository; 0 brand-like term(s) used twice or more in the source strings",
+      "severity": "low"
+    },
+    {
+      "data": {
+        "style_files": 0,
+        "target_languages": 0
+      },
+      "id": "C4",
+      "locations": [],
+      "name": "Style and tone",
+      "owners": [
+        "i18n-write-style-guide"
+      ],
+      "result": "no style-guide file in the repository; 0 target language(s)",
+      "severity": "low"
+    },
+    {
+      "data": {
+        "label_like": 0,
+        "label_like_all": 0,
+        "notes": 0,
+        "notes_scope": "repo files",
+        "strings": 0,
+        "unknown_formats": {}
+      },
+      "id": "C5",
+      "locations": [],
+      "name": "Translator context",
+      "owners": [],
+      "result": "no source catalog in a format with note syntax; notes cannot be counted in repo files (no source catalog)",
+      "severity": "unknown"
+    },
+    {
+      "data": {},
+      "id": "C6",
+      "locations": [],
+      "name": "Credentials in translation-tool files",
+      "owners": [],
+      "result": "not checked: translation-tool files are recognised by name and never opened",
+      "severity": "unknown"
+    },
+    {
+      "data": {
+        "scopes": [
+          {
+            "entries": [],
+            "languages_per_environment": {},
+            "production": null,
+            "production_at": [],
+            "scope": "."
+          }
+        ]
+      },
+      "id": "C7",
+      "locations": [],
+      "name": "What ships",
+      "owners": [],
+      "result": ".: no language list found",
+      "severity": "unknown"
+    },
+    {
+      "data": {
+        "catalog_checks": 0,
+        "ci_files": 0
+      },
+      "id": "C8",
+      "locations": [],
+      "name": "CI checks",
+      "owners": [
+        "i18n-lint-catalogs"
+      ],
+      "result": "no CI configuration found",
+      "severity": "unknown"
+    }
+  ],
+  "tool": "i18n-start",
+  "translation_tools": []
+}

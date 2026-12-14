@@ -11,6 +11,7 @@ body:
     attributes:
       label: Skill
       options:
+        - i18n-start
         - i18n-scan-patterns
         - i18n-externalize-strings
         - i18n-lint-catalogs
