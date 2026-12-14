@@ -1,7 +1,7 @@
 {
   "name": "i18n-skills",
   "displayName": "i18n skills by Localazy",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Vendor-neutral i18n skills for AI coding agents: start with a health check of the repository, find strings that break translation, move hard-coded text into catalogs, lint translated catalogs, write plurals and ICU messages, extract a glossary and draft a translation style guide. They work offline with any translation tool; the helper scripts are standard-library Python.",
   "author": {
     "name": "Localazy",
