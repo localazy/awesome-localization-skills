@@ -4,6 +4,14 @@ All notable changes to this repository are documented here. The format follows [
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-14
+
+The README in Localazy's layout. The skills and their scripts are unchanged.
+
+### Changed
+
+- README: the Localazy header, sections for support and the Localazy ecosystem, and the install commands at `v1.1.1`.
+
 ## [1.1.0] - 2026-12-14
 
 The entry point: `i18n-start` checks where a repository's localization stands and what to fix first.
@@ -33,5 +41,6 @@ The first public release: one plugin, `i18n-skills`, with six vendor-neutral i18
 - The tests of every skill, run against the skill alone and against an installed copy, and the repository checks behind `python3 tools/check.py`.
 
 [Unreleased]: https://github.com/localazy/awesome-localization-skills/commits/main
+[1.1.1]: https://github.com/localazy/awesome-localization-skills/releases/tag/v1.1.1
 [1.1.0]: https://github.com/localazy/awesome-localization-skills/releases/tag/v1.1.0
 [1.0.0]: https://github.com/localazy/awesome-localization-skills/releases/tag/v1.0.0
