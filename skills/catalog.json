@@ -7,7 +7,8 @@
   "verbs": {
     "read-only": [
       "scan",
-      "lint"
+      "lint",
+      "start"
     ],
     "may-write": [
       "write",
@@ -15,6 +16,122 @@
       "extract"
     ]
   },
+  "verb_only_names": [
+    "i18n-start"
+  ],
+  "router": "i18n-start",
+  "concerns": [
+    {
+      "id": "C1",
+      "name": "Catalog integrity",
+      "owners": [
+        "i18n-lint-catalogs",
+        "i18n-write-plurals-icu"
+      ],
+      "probe": "per target catalog against its source: missing keys per language (each over its own source keys, whole absent files counted), keys the source no longer has, placeholder and tag mismatches as N (html, other) with html-in-translation by the lint's rule, plural-literal-one source strings, and an estimate of unused keys; each defect placed in the languages that scope's production ships (C7)",
+      "severity_rule": "high: any placeholder or tag mismatch or html-in-translation in a language the scope's production ships, or when its production languages are not found; medium: the same only in languages production does not ship (staging/dev only), keys the source no longer has or plural-literal-one; low: only missing keys; ok: none; unknown: no catalog pair readable",
+      "report": [
+        "placeholder and tag mismatches as N (html, other), with the files that hold them",
+        "missing keys per language over its own source keys (whole absent files counted) and keys the source no longer has",
+        "plural-literal-one with its count, a real finding and never noise",
+        "the unused-key estimate, and the list from the lint's --unused run"
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "Strings in code",
+      "owners": [
+        "i18n-scan-patterns",
+        "i18n-externalize-strings",
+        "i18n-write-plurals-icu"
+      ],
+      "probe": "capped regex counts over the UI and script files: literal UI text, concatenation around t(), manual plural conditionals; a pointer, not a scan",
+      "severity_rule": "high: 50 or more hits; medium: 10 or more; low: 1 to 9; unknown: no cheap signal",
+      "report": [
+        "the counts per kind and the files with the most hits",
+        "the scan's top rules with their counts"
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "Terminology",
+      "owners": [
+        "i18n-extract-glossary"
+      ],
+      "probe": "glossary or terminology files in the repository; brand-like terms (CamelCase, capitalised mid-sentence, acronyms) used twice or more in the source strings, counted and never printed",
+      "severity_rule": "ok: a glossary file is in the repository; medium: none and 5 or more brand-like terms; low: none and fewer",
+      "report": [
+        "whether a glossary file is in the repository",
+        "the count of brand-like terms; the judged shortlist comes from the glossary skill"
+      ]
+    },
+    {
+      "id": "C4",
+      "name": "Style and tone",
+      "owners": [
+        "i18n-write-style-guide"
+      ],
+      "probe": "a style-guide file in the repository (STYLE*.md, *style-guide*, docs/**/style*); the number of target languages",
+      "severity_rule": "ok: a style-guide file is in the repository; medium: none and two or more target languages; low: none and fewer",
+      "report": [
+        "whether a style-guide file is in the repository",
+        "the number of target languages that share one tone"
+      ]
+    },
+    {
+      "id": "C5",
+      "name": "Translator context",
+      "owners": [],
+      "must_state": [
+        "repo files"
+      ],
+      "advice": "Add a translator note, in the catalog format's own note syntax, to short or ambiguous strings; notes kept in a translation tool cannot be seen in repo files.",
+      "probe": "translator notes in repo files, in the format's own syntax (PO #., XLIFF note, ARB @key description, Android and .strings comments, Xcode String Catalog comment), against the source strings; label-like strings (three words or fewer, no placeholder); a format without note syntax (plain JSON, YAML, properties) is unknown, never zero",
+      "severity_rule": "high: no notes in repo files and 20 or more label-like strings; medium: notes cover under 10% of the label-like strings, or none at all with 10 or more strings; low: otherwise; unknown: no format with note syntax",
+      "report": [
+        "notes found in repo files against the source strings, per format; a format without note syntax is unknown",
+        "the label-like strings, the likeliest to be mistranslated without a note"
+      ]
+    },
+    {
+      "id": "C6",
+      "name": "Credentials in translation-tool files",
+      "owners": [],
+      "advice": "This check does not open translation-tool files; make sure they hold no token and that a keys file is not tracked.",
+      "probe": "no probe: translation-tool files are recognised by name and never opened",
+      "severity_rule": "always unknown: a file name cannot show whether a credential is inside",
+      "report": [
+        "the fixed advice sentence, whether or not a translation-tool file was seen"
+      ]
+    },
+    {
+      "id": "C7",
+      "name": "What ships",
+      "owners": [],
+      "must_state": [
+        "file:line"
+      ],
+      "advice": "Keep the list of languages each environment ships in the repository (an env file, a build script or the i18n config), so a check can tell which catalog defects reach users.",
+      "probe": "the languages each environment enables, per scope, with file:line: .env* files, inline assignments in package scripts and CI files, the locales list of an i18n, nuxt, next, astro or vite config; evidence at the repository root applies to a scope only when the repository has one scope",
+      "severity_rule": "ok: a language list is found for the scope (context for C1); unknown: none is found, and C1 keeps its full severity",
+      "report": [
+        "the languages each environment enables and which production ships, per scope, with file:line"
+      ]
+    },
+    {
+      "id": "C8",
+      "name": "CI checks",
+      "owners": [
+        "i18n-lint-catalogs"
+      ],
+      "probe": "whether a CI workflow, or a package script a workflow runs, checks the catalogs (a catalog lint, a missing- or unused-key check)",
+      "severity_rule": "ok: a check runs in CI; low: CI is configured and nothing in it checks the catalogs; unknown: no CI configuration found",
+      "report": [
+        "the CI files found and whether one checks the catalogs",
+        "the lint's CI section as the way to add the check"
+      ]
+    }
+  ],
   "not_skill_tokens": [
     "i18n-t",
     "i18n-ignore",
@@ -26,6 +143,7 @@
   ],
   "readme_order": {
     "i18n": [
+      "i18n-start",
       "i18n-scan-patterns",
       "i18n-externalize-strings",
       "i18n-lint-catalogs",
@@ -44,6 +162,9 @@
       "mode": "writes-after-confirm",
       "needs": [
         "files"
+      ],
+      "sweeps": [
+        "C2"
       ],
       "handoffs": [
         {
@@ -66,6 +187,9 @@
       "needs": [
         "files"
       ],
+      "sweeps": [
+        "C3"
+      ],
       "handoffs": [
         {
           "skill": "i18n-write-style-guide",
@@ -82,6 +206,10 @@
       "mode": "read-only",
       "needs": [
         "files"
+      ],
+      "sweeps": [
+        "C1",
+        "C8"
       ],
       "handoffs": [
         {
@@ -104,6 +232,9 @@
       "needs": [
         "files"
       ],
+      "sweeps": [
+        "C2"
+      ],
       "handoffs": [
         {
           "skill": "i18n-write-plurals-icu",
@@ -120,6 +251,42 @@
       ]
     },
     {
+      "name": "i18n-start",
+      "family": "i18n",
+      "verb": "start",
+      "summary": "Check where a repository's localization stands: its packages and the state of each, a health check of eight concerns and what to do first, with ready commands where they can run safely",
+      "mode": "read-only",
+      "needs": [
+        "files"
+      ],
+      "handoffs": [
+        {
+          "skill": "i18n-scan-patterns",
+          "when": "UI code holds hard-coded text or strings that break translation"
+        },
+        {
+          "skill": "i18n-externalize-strings",
+          "when": "a package is not internationalized yet and its strings should move into catalogs"
+        },
+        {
+          "skill": "i18n-lint-catalogs",
+          "when": "translated catalogs may hold broken placeholders, tags, missing or stale keys"
+        },
+        {
+          "skill": "i18n-write-plurals-icu",
+          "when": "plurals are hand-rolled in code or a plural form is wrong in a catalog"
+        },
+        {
+          "skill": "i18n-extract-glossary",
+          "when": "there is no glossary and product terms recur across the strings"
+        },
+        {
+          "skill": "i18n-write-style-guide",
+          "when": "there is no style guide and translation is starting or under way"
+        }
+      ]
+    },
+    {
       "name": "i18n-write-plurals-icu",
       "family": "i18n",
       "verb": "write",
@@ -128,6 +295,10 @@
       "mode": "writes-after-confirm",
       "needs": [
         "files"
+      ],
+      "sweeps": [
+        "C1",
+        "C2"
       ],
       "handoffs": [
         {
@@ -149,6 +320,9 @@
       "mode": "writes-after-confirm",
       "needs": [
         "files"
+      ],
+      "sweeps": [
+        "C4"
       ],
       "handoffs": [
         {

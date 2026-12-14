@@ -1,6 +1,6 @@
 {
   "name": "awesome-localization-skills",
-  "description": "Localization skills for AI coding agents, by Localazy. One plugin today: i18n-skills, six vendor-neutral i18n skills.",
+  "description": "Localization skills for AI coding agents, by Localazy. One plugin today: i18n-skills, vendor-neutral i18n skills.",
   "owner": {
     "name": "Localazy",
     "url": "https://localazy.com"
@@ -9,7 +9,7 @@
     {
       "name": "i18n-skills",
       "source": "./",
-      "description": "Six vendor-neutral i18n skills for AI coding agents: find strings that break translation, move hard-coded text into catalogs, lint translated catalogs, write plurals and ICU messages, extract a glossary and draft a translation style guide. They work offline with any translation tool; the helper scripts are standard-library Python.",
+      "description": "Vendor-neutral i18n skills for AI coding agents: start with a health check of the repository, find strings that break translation, move hard-coded text into catalogs, lint translated catalogs, write plurals and ICU messages, extract a glossary and draft a translation style guide. They work offline with any translation tool; the helper scripts are standard-library Python.",
       "category": "localization",
       "tags": [
         "i18n",

@@ -791,13 +791,25 @@ def _read_json_lenient(path):
 
 
 _VUE_PKGS = ("vue-i18n", "@intlify/", "@nuxtjs/i18n", "nuxt-i18n", "vue-i18n-composable")
+# Translation-tool config files, by name (the table of i18n-start): with --no-config none of them is ever opened
+TOOL_FILES = (".phrase.yml", ".tx/config", ".weblate", ".weblate.ini", "crowdin.yaml", "crowdin.yml", "localazy.json",
+              "localazy.keys.json", "weblate.ini")
+
+
+def is_tool_file(path):
+    """The supplied or the resolved name (a link) is in TOOL_FILES (`.tx/config`: the last two parts), in any letter case."""
+    for full in (os.path.abspath(path), os.path.realpath(path)):
+        parts = full.replace(os.sep, "/").lower().split("/")
+        if parts[-1] in TOOL_FILES or "/".join(parts[-2:]) in TOOL_FILES:
+            return True
+    return False
 
 
 class Context:
     """What the folders around the catalog say about the project (localazy.json, package.json). Reads only
     `upload.features` from localazy.json: the keys inside it are never read or printed."""
 
-    def __init__(self, start, config=None):
+    def __init__(self, start, config=None, no_config=False):
         self.start = start
         self.localazy_json = config if config and os.path.isfile(config) else None
         self.features = []
@@ -809,11 +821,12 @@ class Context:
         for d in _walk_up(start):
             if self.root is None and any(os.path.exists(os.path.join(d, m)) for m in ("pnpm-workspace.yaml", "lerna.json", "nx.json", ".git")):
                 self.root = d
-            if self.localazy_json is None and os.path.isfile(os.path.join(d, "localazy.json")):
+            if self.localazy_json is None and not no_config and os.path.isfile(os.path.join(d, "localazy.json")):
                 self.localazy_json = os.path.join(d, "localazy.json")
             if self.pkg_dir is None and os.path.isfile(os.path.join(d, "package.json")):
                 self.pkg_dir = d
-            if self.library is None and os.path.isfile(os.path.join(d, "package.json")):
+            if self.library is None and os.path.isfile(os.path.join(d, "package.json")) and not (no_config and is_tool_file(
+                    os.path.join(d, "package.json"))):
                 pkg = _read_json_lenient(os.path.join(d, "package.json"))
                 if isinstance(pkg, dict):
                     deps = {}
@@ -878,7 +891,7 @@ class Context:
             for dp, dirs, files in os.walk(base):
                 dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
                 for f in sorted(files):
-                    if not f.endswith((".ts", ".js", ".mjs", ".vue", ".mts")) or f.endswith(".d.ts"):
+                    if not f.endswith((".ts", ".js", ".mjs", ".vue", ".mts")) or f.endswith(".d.ts") or is_tool_file(os.path.join(dp, f)):
                         continue
                     budget -= 1
                     if budget <= 0:
@@ -1553,7 +1566,8 @@ def _read_corpus(src_dir):
     for root, dirs, files in os.walk(src_dir):
         dirs[:] = sorted(d for d in dirs if not _skip_dir(root, d) and d.lower() not in TEST_DIRS)
         for f in sorted(files):
-            if os.path.splitext(f)[1].lower() not in CODE_EXT or re.search(r"\.(test|spec|story|stories)\.", f):
+            if (os.path.splitext(f)[1].lower() not in CODE_EXT or re.search(r"\.(test|spec|story|stories)\.", f)
+                    or is_tool_file(os.path.join(root, f))):
                 continue
             try:
                 with open(os.path.join(root, f), encoding="utf-8", errors="ignore") as fh:
@@ -1709,6 +1723,10 @@ def build_parser():
                          "has no plural_postfix feature, where only groups with an `_other`/`_many`/`_few` sibling count")
     ap.add_argument("--config", metavar="localazy.json|DIR", help="localazy.json to read upload.features from (default: found above the catalog); "
                                                                   "with --all a localazy.json, or a folder whose localazy.json files (one per package) are all linted")
+    ap.add_argument("--no-config", action="store_true",
+                    help="read no translation-tool config (localazy.json, crowdin.yml, .phrase.yml, .tx/config, ...): none is looked "
+                         "for or opened, a source with such a name is refused, a target with one is left out unread (a note counts "
+                         "them) and --unused skips them; the profile defaults to cldr; not with --all or --config")
     ap.add_argument("--all", action="store_true",
                     help="lint every catalog set the localazy.json declares (upload.files patterns for the sources, download.files for "
                          "the targets: e.g. 50 module folders) in ONE run: findings carry scope and module, the report groups by them and "
@@ -1741,7 +1759,10 @@ class SetError(Exception):
 
 def lint_set(args, source, target_pats, config=None, ctx=None, unused_dir=None, quiet=False):
     """Lint one source catalog against its targets. Returns the pieces both run modes report from."""
-    tgt_paths = []
+    no_config = getattr(args, "no_config", False)
+    if no_config and source and is_tool_file(source):
+        raise SetError(2, "--no-config: the source %s is a translation-tool config file; it is not read" % source)
+    tgt_paths, tool_targets = [], 0
     if target_pats:
         for pat in target_pats:
             hits = sorted(glob.glob(pat, recursive=True)) or ([pat] if os.path.exists(pat) else [])
@@ -1749,11 +1770,16 @@ def lint_set(args, source, target_pats, config=None, ctx=None, unused_dir=None, 
         tgt_paths = sorted(dict.fromkeys(tgt_paths))
         if not tgt_paths:
             raise SetError(2, "no target files matched %s" % target_pats)
+        if no_config:
+            kept = [p for p in tgt_paths if not is_tool_file(p)]
+            tgt_paths, tool_targets = kept, len(tgt_paths) - len(kept)
+            if not tgt_paths:
+                raise SetError(2, "--no-config: %s matched only translation-tool config files; none is read" % target_pats)
     if source and not os.path.exists(source):
         raise SetError(2, "source not found: %s" % source)
     own_ctx = ctx is None
     if own_ctx:
-        ctx = Context(source or tgt_paths[0], config)
+        ctx = Context(source or tgt_paths[0], config, no_config=no_config)
         if args.library != "auto":
             ctx.library, ctx.library_reason = args.library, "--library"
     mode = ctx.plural_suffix_mode(args.plural_suffix)
@@ -1813,6 +1839,8 @@ def lint_set(args, source, target_pats, config=None, ctx=None, unused_dir=None, 
 
     profile = args.profile or ("localazy" if ctx.localazy_json else "cldr")
     rep = Report([x for x in args.ignore.split(",") if x], profile, vue=ctx.library == "vue-i18n", ctx=ctx)
+    if tool_targets:
+        rep.notes.append("--no-config: %d file(s) matched by --targets are translation-tool config files; left out, not read" % tool_targets)
     for sp, why in skipped:
         rep.items.append({"id": "catalog-unreadable", "severity": "warning", "file": sp, "line": None, "key": None,
                           "lang": None, "message": "file skipped, not checked: %s" % why})
@@ -2035,14 +2063,15 @@ def print_languages(by_lang):
     print("  (a plural group counts as ONE key, in the source and in the translation, so a flat key-by-key diff can differ by a few)")
 
 
-def also_run(source, code_dir, did_unused, scan_root, config=None):
+def also_run(source, code_dir, did_unused, scan_root, config=None, no_config=False):
     """One list for the offline checks this run did not do: this script again, and the scan of another skill, which the agent runs
     only when that skill is installed (from that skill's own folder)."""
     cmds = []
     if source:
         if not did_unused:
-            cmds.append("this script again: lint_catalog.py --source %s --unused %s    # source keys no code mentions "
-                        "(unused-key = deletion candidate after a human check, maybe-dynamic-key = built at runtime)" % (source, code_dir))
+            cmds.append("this script again: lint_catalog.py %s--source %s --unused %s    # source keys no code mentions "
+                        "(unused-key = deletion candidate after a human check, maybe-dynamic-key = built at runtime)"
+                        % ("--no-config " if no_config else "", source, code_dir))
     else:
         cfg = config or "."
         if not did_unused:
@@ -2391,6 +2420,8 @@ def main_all(args, ap):
 def main(argv=None):
     ap = build_parser()
     args = ap.parse_args(argv)
+    if args.no_config and (args.all or args.config is not None):
+        ap.error("--no-config reads no translation-tool config: drop --all and --config, and give --source and --targets")
     if args.all:
         return main_all(args, ap)
     if not args.source and not args.targets:
@@ -2417,7 +2448,7 @@ def main(argv=None):
     by_id = Counter(f["id"] for f in items)
     nt = name_these(items, rep.leaks, rep.html)
     code_dir = _guess_code_dir(ctx, args.source)
-    also = also_run(args.source, code_dir, bool(args.unused), ".")
+    also = also_run(args.source, code_dir, bool(args.unused), ".", no_config=args.no_config)
     result = {
         "tool": "i18n-lint-catalogs", "version": 1,
         "source": src.path if src else None, "source_lang": src.lang if src else None,
