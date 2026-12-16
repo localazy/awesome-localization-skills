@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security problem privately
-    url: https://github.com/localazy/awesome-localization-skills/security/advisories/new
+    url: https://github.com/localazy/skills/security/advisories/new
     about: Please report security problems through GitHub's private vulnerability reporting, not in an issue.

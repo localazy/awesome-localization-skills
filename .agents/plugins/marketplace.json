@@ -1,8 +1,8 @@
 {
-  "name": "awesome-localization-skills",
+  "name": "localazy",
   "plugins": [
     {
-      "name": "i18n-skills",
+      "name": "localazy-i18n",
       "source": {
         "source": "local",
         "path": "./"

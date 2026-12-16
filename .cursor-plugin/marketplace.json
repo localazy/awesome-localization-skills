@@ -1,5 +1,5 @@
 {
-  "name": "awesome-localization-skills",
+  "name": "localazy",
   "owner": {
     "name": "Localazy"
   },
@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "i18n-skills",
+      "name": "localazy-i18n",
       "source": "./",
       "description": "Agent skills for internationalizing apps and websites: start with a health check of the repository, find strings that break translation, move hard-coded text into catalogs, lint translated catalogs, write plurals and ICU messages, extract a glossary and draft a translation style guide. They work offline with any translation tool; the helper scripts are standard-library Python."
     }
