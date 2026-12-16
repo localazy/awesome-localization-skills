@@ -87,7 +87,7 @@ def build(root, cat=None, descs=None, extras=None, readme=True, asks=None):
         d = descs.get(s["name"], DESC if s["mode"] == "read-only" else DESC_W)
         w("skills/%s/SKILL.md" % s["name"], skill_md(s, d, extras.get(s["name"], ""), (asks or {}).get(s["name"])))
     if readme:
-        w("README.md", "".join("| `%s` | x |\n" % s["name"] for s in cat["skills"]))
+        w("docs/skills.md", "".join("| `%s` | x |\n" % s["name"] for s in cat["skills"]))
     return cat
 
 
@@ -437,12 +437,12 @@ class LintTests(unittest.TestCase):
         self.assertIn("unknown state", msgs)
         self.assertIn("unknown skill", msgs)
 
-    def test_readme_must_list_every_skill(self):
+    def test_skill_list_must_name_every_skill(self):
         with tempfile.TemporaryDirectory() as r:
             build(r)
-            wr(os.path.join(r, "README.md"), "| `localazy-check-thing` | x |\n| `localazy-scan-old` | y |\n")
+            wr(os.path.join(r, "docs", "skills.md"), "| `localazy-check-thing` | x |\n| `localazy-scan-old` | y |\n")
             rep, _ = ls.lint(r)
-            msgs = " ".join(e["message"] for e in rep.errors if e["rule"] == "readme")
+            msgs = " ".join(e["message"] for e in rep.errors if e["rule"] == "skill-list")
             self.assertIn("localazy-setup-thing is missing", msgs)
             self.assertIn("unknown skill localazy-scan-old", msgs)
 

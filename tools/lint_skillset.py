@@ -36,7 +36,7 @@ Errors (exit 1)
               the router is in the catalog, and every skill is reachable from it through hand-offs
   state-coverage  only when the catalog has the keys `router` and `states`: every state has at least one primary owner
   read-only   a read-only skill's scripts contain no HTTP write-method literal (POST, PUT, DELETE, PATCH)
-  readme      README.md names every skill (and no unknown one) in its catalog tables
+  skill-list  docs/skills.md names every skill (and no unknown one) in its table
   journey     when the catalog has `journey` (the five stages of the localization journey): `stages` has exactly the keys "1" to "5";
               `state_stage` maps every state and nothing else, `concern_stage` every concern id and nothing else, each to
               1..5; every skill has an integer `journey_stage` 1..5, or 0 for the router only; an `i18n-*` skill has 1, 2 or 3
@@ -536,17 +536,17 @@ def check_read_only(root, sd, s, rep):
 
 
 def check_readme(root, cat, rep):
-    path = os.path.join(root, "README.md")
+    path = os.path.join(root, "docs", "skills.md")
     if not os.path.isfile(path):
-        rep.error("readme", "README.md", "missing")
+        rep.error("skill-list", "docs/skills.md", "missing")
         return
     names = {s["name"] for s in cat["skills"]}
     rows = set(re.findall(r"^\|\s*`((?:localazy|i18n)-[a-z0-9-]+)`\s*\|", read(path), re.M))
     for n in sorted(names - rows):
-        rep.error("readme", "README.md", "skill %s is missing from the catalog tables" % n)
+        rep.error("skill-list", "docs/skills.md", "skill %s is missing from the table" % n)
     bundles = {b.get("name") for b in cat.get("bundles", [])}
     for n in sorted(rows - names - bundles):
-        rep.error("readme", "README.md", "catalog table row for unknown skill %s" % n)
+        rep.error("skill-list", "docs/skills.md", "table row for unknown skill %s" % n)
 
 
 def check_states(cat, rep):
