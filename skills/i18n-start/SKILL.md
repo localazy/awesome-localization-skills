@@ -29,7 +29,7 @@ The health check runs for every scope in `source-only` or `translated`: one chea
 | C3 | Terminology | glossary files; brand-like terms used twice or more (counted, never printed) | `i18n-extract-glossary` |
 | C4 | Style and tone | a style-guide file; the number of target languages | `i18n-write-style-guide` |
 | C5 | Translator context | notes in repo files, in the format's own note syntax; a format without one is unknown, never zero | no skill in this set: advice |
-| C6 | Credentials in translation-tool files | no probe: those files are never opened; always `unknown`, always the fixed advice | no skill in this set: advice |
+| C6 | Credentials in translation-tool files | those files are never opened; only their absence by name is checked: `ok` when none is seen, else `unknown` with the fixed advice | no skill in this set: advice |
 | C7 | What ships | languages per environment, per scope, with file:line (`.env*`, package scripts, CI, i18n config) | no skill in this set: context for C1 |
 | C8 | CI checks | whether a command a workflow runs (comments and step names left out), or a script it runs, checks the catalogs | `i18n-lint-catalogs` (its `## CI` section) |
 
@@ -59,7 +59,7 @@ No Python? Read `references/no-python-fallback.md` first; the safety rules still
    python3 -B scripts/check_health.py . --source-lang en          # when the script says the source is ambiguous
    ```
    Exit 0: every scope has a state; 3: nothing to classify (put the printed questions to the user, rerun with the folder); 2: a usage error. Run on a sub-folder, the first line says so and no command is printed: rerun from the root (`--no-root-lookup` turns the lookup off).
-2. **Read the output** top to bottom: the `Scopes:` line, the state per scope (confidence, evidence, source language and why), the health check table, `No skill in this set for:` (fixed advice; the C6 sentence is always there), `Do first`, `Ready commands`, `Cannot tell offline`, `Not checked`. `incomplete evidence` means the scan stopped at `--max-files`: do not trust an absence.
+2. **Read the output** top to bottom: the `Scopes:` line, the state per scope (confidence, evidence, source language and why), the health check table, `No skill in this set for:` (fixed advice; the C6 sentence is there while C6 is `unknown`, that is, when a translation-tool file is seen by name), `Do first`, `Ready commands`, `Cannot tell offline`, `Not checked`. `incomplete evidence` means the scan stopped at `--max-files`: do not trust an absence.
 3. **A problem said in words**: look it up in `references/problem-map.md`; the owner goes first, then Do first. A need outside the set (tool setup and sync, machine translation, delivery, screenshots, review, migration) is the translation tool's job: say so.
 4. **Ready commands**: set `I18N_SKILLS` to the folder that holds the skills (the folder above this skill's folder, or the one `--skills-dir` named) and run from the repository root. Each is the owner's first step and reads only. Where no command is printed the output gives `manual: <step>` (the command could not be both runnable and safe), `not installed: <skill>` (say to install the skill set; do not improvise its job) or the advice of a concern no skill owns.
 5. **Report**: the one-page summary below.

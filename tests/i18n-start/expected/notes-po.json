@@ -92,10 +92,6 @@
     {
       "advice": "Add a translator note, in the catalog format's own note syntax, to short or ambiguous strings; notes kept in a translation tool cannot be seen in repo files.",
       "concern": "C5"
-    },
-    {
-      "advice": "This check does not open translation-tool files; make sure they hold no token and that a keys file is not tracked.",
-      "concern": "C6"
     }
   ],
   "not_checked": [],
@@ -248,13 +244,15 @@
       "severity": "low"
     },
     {
-      "data": {},
+      "data": {
+        "tool_files": 0
+      },
       "id": "C6",
       "locations": [],
       "name": "Credentials in translation-tool files",
       "owners": [],
-      "result": "not checked: translation-tool files are recognised by name and never opened",
-      "severity": "unknown"
+      "result": "no translation-tool file in the repository (recognised by name; none is ever opened)",
+      "severity": "ok"
     },
     {
       "data": {
