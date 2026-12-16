@@ -4,6 +4,10 @@
     ".claude-plugin/icon.png": {
       "mode": "100644",
       "sha256": "f863b284e061c029b2f7694bc362e20e245d4da6959889550ea4f4eb36054f3a"
+    },
+    "docs/assets/demo.gif": {
+      "mode": "100644",
+      "sha256": "55106d5154fb7987aab04a515bbbb39648fc2c9303b88cc4ead09dcf4456f399"
     }
   }
 }

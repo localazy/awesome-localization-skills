@@ -6,7 +6,7 @@
 
 Find and fix what breaks your app in other languages: missing plural forms, broken placeholders, hard-coded text.
 
-Skills for Claude Code, Codex, Cursor, Gemini CLI and more. They work offline, with any translation tool and any stack.
+Skills for Claude Code, Codex, Cursor, Gemini CLI and more. They work offline, with any file format and stack.
 
 Start with one question: *Where does our localization stand?*
 
@@ -16,7 +16,7 @@ Start with one question: *Where does our localization stand?*
 
 </div>
 
-<!-- Demo GIF of i18n-start on a sample app goes here, above "What it catches". -->
+![Claude Code answers "Where does our localization stand?" with the i18n-start skill: it finds a broken Polish placeholder and lists what to fix first](docs/assets/demo.gif?raw=true)
 
 ## 👀 What it catches
 
@@ -34,7 +34,7 @@ Ask your agent to *check our translation files*, and `i18n-lint-catalogs` report
 | ❌ | `locales/pl.json:4` | `placeholder-renamed` | `cart.greeting`: placeholder names differ: source has `['name']`, target has `['imie']` |
 | ❌ | `locales/pl.json:3` | `plural-category-missing` | `cart.items`: ICU plural on `count` missing for `pl`: `['few', 'many']` (CLDR: `['one', 'few', 'many', 'other']`) |
 
-Polish needs its own form for 2, 3 and 4, and the customer's name never reaches the greeting. A script finds both, so the answer is the same on every run and does not depend on what the model remembers about Polish.
+Polish needs its own form for 2, 3 and 4, and the customer's name never reaches the greeting. The type of issue that is likely to make it to production.
 
 <details>
 <summary>The script's raw output</summary>
@@ -162,13 +162,11 @@ Python 3.9 or newer for the helper scripts, with nothing to `pip install`. On Wi
 
 Agent skills run with your agent's permissions, so read a skill and its `scripts/` before you install it from any source, this one included. Keep `.env` files and keys out of git.
 
-## 🛟 Support
+## 🐛 Issues and contributing
 
-Join the [Localazy Discussion Forum](https://discuss.localazy.com/) to discuss all things localization. If you hit a problem or have a question, use the forum, [GitHub issues](https://github.com/localazy/skills/issues) or write to team@localazy.com. Report a security problem privately, as [SECURITY.md](SECURITY.md) describes.
+GitHub issues are the place to report problems and ask for things: [open an issue](https://github.com/localazy/skills/issues/new/choose) and pick **Bug report** when a skill or script does the wrong thing, or **Feature request** for a missing framework, file format or skill. Name the skill and your agent, and keep real keys and secrets out of what you paste. Report a security problem privately, as [SECURITY.md](SECURITY.md) describes.
 
-## 🤝 Contributing
-
-Issues and pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+Pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## 📜 License
 
