@@ -130,7 +130,7 @@ Once installed, ask your agent:
 
 > Where does our localization stand, and what should we fix first?
 
-That runs `i18n-start`, the entry point of the set. You can also call it by name: `/i18n-start` in Claude Code (the full form, `/localazy-i18n:i18n-start`, works too), or ask for `i18n-start` in other agents. It reads the repository, checks everything from catalogs to CI, and gives you a short list with the next command for each item. It changes nothing.
+That runs `i18n-start`, the entry point of the set. You can also ask for it by name, `i18n-start`, or run `/i18n-start` where your agent supports slash commands. It reads the repository, checks everything from catalogs to CI, and gives you a short list with the next command for each item. It changes nothing.
 
 You do not have to use it. Your agent also reacts to questions about localization or translations without it, and picks the skill that fits:
 
