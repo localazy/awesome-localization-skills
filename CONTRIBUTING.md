@@ -4,7 +4,7 @@ Thank you for helping. Bug reports, fixes, new test cases and new skills are all
 
 ## Pull requests go to `dev`
 
-`main` holds only published releases: every commit there is one signed Localazy release, and it is what people see and install. New work goes into `dev`: [open a pull request against `dev`](https://github.com/localazy/awesome-localization-skills/compare/dev...). If you open one against `main`, a bot moves it to `dev` for you; you may start your branch from either.
+`main` holds only published releases: every commit there is one signed Localazy release, and it is what people see and install. New work goes into `dev`: [open a pull request against `dev`](https://github.com/localazy/skills/compare/dev...). If you open one against `main`, a bot moves it to `dev` for you; you may start your branch from either.
 
 The title of your pull request becomes a line of the release notes, so write it for the people who use the skills: `✨ feat(i18n-start): report the languages each environment ships`. The emoji and the skill in brackets are optional.
 
