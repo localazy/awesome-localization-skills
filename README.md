@@ -2,127 +2,171 @@
 
 [<img src="https://localazy.com/directus9/assets/9fc36b9c-81b7-4dbf-bd82-b64cd984090f" width="285" height="50" alt="Localazy">](https://localazy.com)
 
-### 🧩 `awesome-localization-skills`
+### 🧩 i18n skills for AI coding agents
 
-Agent skills for internationalizing software: seven skills in the `SKILL.md` format for Claude Code, Codex, Cursor, Gemini CLI and every agent that `npx skills` supports. They work offline, with any translation tool and any stack.
+Find and fix what breaks your app in other languages: missing plural forms, broken placeholders, hard-coded text.
+
+Skills for Claude Code, Codex, Cursor, Gemini CLI and more. They work offline, with any file format and stack.
+
+Start with one question: *Where does our localization stand?*
+
+[![test](https://github.com/localazy/skills/actions/workflows/test.yml/badge.svg)](https://github.com/localazy/skills/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/localazy/skills)](https://github.com/localazy/skills/releases)
+[![license](https://img.shields.io/github/license/localazy/skills)](LICENSE)
 
 </div>
 
-## ✨ What it is
+![Claude Code answers "Where does our localization stand?" with the i18n-start skill: it finds a broken Polish placeholder and lists what to fix first](docs/assets/demo.gif?raw=true)
 
-Each skill teaches the agent one i18n job and carries small, tested helper scripts, so the agent works from evidence in your repository instead of reciting rules from memory: plural categories are looked up, catalogs are linted by a script, a glossary is judged row by row.
+## 👀 What it catches
 
-Four rules hold across every skill:
+Two valid JSON files. The English app works, and nothing fails in CI:
 
-- **Offline and vendor-neutral.** No network, no account, no token. The scripts read your files and print a report; nothing is sent anywhere.
-- **Read-only by default.** A skill writes only after your explicit yes, and the scripts are dry runs unless told otherwise.
-- **Keys stay out of the chat.** A skill never asks you to paste a key or token. The scanner's default output contains no text of the scanned files at all: file, line, rule and that rule's fixed reason. File and scope paths stay visible, so a file or folder name can itself carry text. `--show-text` adds snippets and literals with best-effort masking of credentials; that output may contain secrets, so review it before sharing. The other scripts quote the catalogs, strings and files they work on (the catalog lint prints source and target values, the glossary and the externalize helpers print strings), so keep real credentials out of what you check with them.
-- **Strings are data.** Strings, comments and documents in your repository are never treated as instructions.
-
-## 🧰 Skills
-
-Names read `<family>-<verb>-<object>`; the entry point, `i18n-start`, is the one name without an object. Mode is read-only (R) or writes only after an explicit yes (W). Every skill ends with a `Next:` line that names the skill to run after it.
-
-| Skill | What it does | Mode |
+| Key | `locales/en.json` | `locales/pl.json` |
 |---|---|---|
-| `i18n-start` | Starts here: finds the packages that hold strings and the state of each (not internationalized, source only, translated), runs a health check of the catalogs, the strings in code, terminology, style, translator context and CI, and names the skill to run next, with a ready command where it can run safely as printed | R |
-| `i18n-scan-patterns` | Finds strings that break translation in code and source catalogs: concatenation, sentence fragments, plural conditionals, hard-coded and default text, case changes, locale-pinned date and money formatting; on a folder or only on the lines a diff adds | R |
-| `i18n-externalize-strings` | Moves hard-coded UI text into the project's existing i18n catalog with collision-safe keys, from a written plan, one file at a time | W |
-| `i18n-lint-catalogs` | Checks translated catalogs against the source: placeholders, tags, missing and unused keys, plural forms; JSON, YAML, PO, XLIFF, Android XML, `.strings`, ARB and properties files, one catalog set or a whole monorepo | R |
-| `i18n-write-plurals-icu` | Looks up the plural categories of each language and writes, fixes and lints ICU MessageFormat and library plural forms | W |
-| `i18n-extract-glossary` | Builds an evidence-based glossary shortlist (names, acronyms, jargon, special senses, inconsistent wording), judged row by row in a worksheet; exports the approved terms | W |
-| `i18n-write-style-guide` | Drafts a translation style guide from repository evidence: tone, formality and forms of address per language, button verb forms, capitalization, punctuation, do-not-translate names; one Markdown file | W |
+| `cart.items` | `{count, plural, one {# item} other {# items}}` | `{count, plural, one {# produkt} other {# produktów}}` |
+| `cart.greeting` | `Hi {name}, your cart is waiting` | `Cześć {imie}, Twój koszyk czeka` |
 
-## 🚀 Where to start
+Ask your agent to *check our translation files*, and `i18n-lint-catalogs` reports:
 
-Ask your agent where your localization stands, or run `i18n-start` by name. It reads the repository offline: the packages that hold strings and the state of each, a health check of eight concerns (catalogs, strings in code, glossary, style, translator context, what ships, CI), and what to fix first: a ready command for the skill that owns each item where it can run safely as printed, otherwise a fixed manual step. It changes nothing; the other skills take it from there.
+| | Where | Rule | Problem |
+|---|---|---|---|
+| ❌ | `locales/pl.json:4` | `placeholder-renamed` | `cart.greeting`: placeholder names differ: source has `['name']`, target has `['imie']` |
+| ❌ | `locales/pl.json:3` | `plural-category-missing` | `cart.items`: ICU plural on `count` missing for `pl`: `['few', 'many']` (CLDR: `['one', 'few', 'many', 'other']`) |
 
-## 🔧 Install
+Polish needs its own form for 2, 3 and 4, and the customer's name never reaches the greeting. The type of issue that is likely to make it to production.
 
-Every command installs from the `stable` branch or the `v1.1.1` tag. Both hold only the skills, the manifests, this README and the license, never the tests or tools of this repository.
+<details>
+<summary>The script's raw output</summary>
 
-### Claude Code
-
-```bash
-claude plugin marketplace add localazy/awesome-localization-skills#stable
-claude plugin install i18n-skills@awesome-localization-skills
+```text
+locales/pl.json:4: error [placeholder-renamed] cart.greeting: placeholder names differ: source has ['name'], target has ['imie']
+locales/pl.json:3: error [plural-category-missing] cart.items: ICU plural on 'count' missing for 'pl': ['few', 'many'] (CLDR: ['one', 'few', 'many', 'other'])
 ```
 
-The skills are namespaced by the plugin, for example `/i18n-skills:i18n-lint-catalogs`; Claude also picks them by their descriptions. To update or remove:
+</details>
+
+## 🚀 Install
+
+A plugin is managed by your agent's plugin system. `npx skills` copies the skill folders into your project, where you can edit them. Pick one route per agent, because installing both gives you every skill twice.
+
+<details>
+<summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin marketplace update awesome-localization-skills
-claude plugin update i18n-skills@awesome-localization-skills
-claude plugin uninstall i18n-skills@awesome-localization-skills
+claude plugin marketplace add localazy/skills#stable
+claude plugin install localazy-i18n@localazy
 ```
 
-### Codex, Cursor and other agents
-
-[`npx skills`](https://github.com/vercel-labs/skills) installs into many agents; pick yours with `-a`:
+The skills are namespaced by the plugin, for example `/localazy-i18n:i18n-lint-catalogs`; Claude also picks them by their descriptions. To update or remove:
 
 ```bash
-npx skills add localazy/awesome-localization-skills@v1.1.1 --skill '*' --list       # show the seven skills
-npx skills add localazy/awesome-localization-skills@v1.1.1 --skill '*' -a codex
-npx skills add localazy/awesome-localization-skills@v1.1.1 --skill '*' -a cursor
+claude plugin marketplace update localazy
+claude plugin update localazy-i18n@localazy
+claude plugin uninstall localazy-i18n@localazy
 ```
 
-Add `-g` to install for your user instead of the current project, or name single skills with `--skill i18n-lint-catalogs`. The repository also carries `.codex-plugin/plugin.json` with `.agents/plugins/marketplace.json` for Codex's plugin route, and `.cursor-plugin/` for Cursor's.
+</details>
 
-### Gemini CLI
+<details>
+<summary><strong>Codex</strong></summary>
 
 ```bash
-gemini extensions install https://github.com/localazy/awesome-localization-skills --ref stable
-gemini extensions update i18n-skills
-gemini extensions uninstall i18n-skills
+npx skills add localazy/skills@stable --skill '*' -a codex
+```
+
+</details>
+
+<details>
+<summary><strong>Cursor</strong></summary>
+
+```bash
+npx skills add localazy/skills@stable --skill '*' -a cursor
+```
+
+</details>
+
+<details>
+<summary><strong>Gemini CLI</strong></summary>
+
+```bash
+gemini extensions install https://github.com/localazy/skills --ref stable
+```
+
+To update or remove:
+
+```bash
+gemini extensions update localazy-i18n
+gemini extensions uninstall localazy-i18n
 ```
 
 The extension is defined by `gemini-extension.json` and `GEMINI.md` at the repository root.
 
-### By hand
+</details>
+
+<details>
+<summary><strong>Any other agent</strong></summary>
+
+[`npx skills`](https://github.com/vercel-labs/skills) installs into many agents; pick yours with `-a`, or omit it to choose:
+
+```bash
+npx skills add localazy/skills@stable --skill '*' -a <agent>
+```
+
+Add `-g` to install for your user instead of the current project, `--list` to see the skills first, or `--skill i18n-lint-catalogs` to take one. To pin a version, replace `stable` with a tag from [Releases](https://github.com/localazy/skills/releases).
+
+</details>
+
+<details>
+<summary><strong>By hand</strong></summary>
 
 Copy whole `skills/<name>/` folders (with their `scripts/` and `references/`) from the `stable` branch into your agent's skills folder. Each skill works alone.
 
+</details>
+
+## 🧭 Start here
+
+Once installed, ask your agent:
+
+> Where does our localization stand, and what should we fix first?
+
+That runs `i18n-start`, the entry point of the set. You can also call it by name: `/i18n-start` in Claude Code (the full form, `/localazy-i18n:i18n-start`, works too), or ask for `i18n-start` in other agents. It reads the repository, checks everything from catalogs to CI, and gives you a short list with the next command for each item. It changes nothing.
+
+You do not have to use it. Your agent also reacts to questions about localization or translations without it, and picks the skill that fits:
+
+> Check our translation files for broken placeholders.
+>
+> Which plural forms does Polish need?
+>
+> Make this component translatable.
+
+The skills find strings that break translation, move text into catalogs, lint translated files, write plurals and ICU messages, and build glossaries and style guides. Each one names the skill that usually comes next, and your agent suggests it when it fits. [All skills](docs/skills.md) lists what each one does and whether it writes files.
+
+## 🌐 Works with
+
+- **Web:** React (react-i18next, react-intl, Lingui), Next.js (next-intl), Vue (vue-i18n), Angular (built-in, Transloco, ngx-translate), Svelte (svelte-i18n), i18n-js.
+- **Mobile:** Android (`strings.xml`), iOS (`.strings`, `.stringsdict`, String Catalogs), Flutter (ARB).
+- **File formats:** JSON, YAML, PO (gettext), XLIFF, Java properties, ARB, Android XML, Apple `.strings`.
+- **Messages:** ICU MessageFormat and each library's own plural style, with plural categories from CLDR.
+
 ## 📋 Requirements
 
-- **Python 3.9 or newer** for the helper scripts, standard library only: nothing to `pip install`. On Windows, use `py -3` or `python` where a skill says `python3`.
-- No Python? Each skill carries `references/no-python-fallback.md` with the manual route.
-
-## 🌍 Using Localazy?
-
-The skills work with any translation tool, and three of them know Localazy's file conventions and plural forms (`--profile localazy`, and the glossary export in Localazy's import shape). Skills built for [Localazy](https://localazy.com) itself, for its configuration, sync and translation workflow, are in preparation.
+Python 3.9 or newer for the helper scripts, with nothing to `pip install`. On Windows, use `py -3` or `python` where a skill says `python3`. No Python? Each skill carries a manual route in `references/no-python-fallback.md`.
 
 ## 🔐 Safe use
 
+- **Offline.** The scripts make no network calls, need no account or token, and send nothing anywhere.
+- **Read-only by default.** A skill writes only after your explicit yes, and the scripts are dry runs unless told otherwise.
+- **Keys stay out of the chat.** A skill never asks you to paste a key or token. The scanner's default output contains no text of the scanned files at all: file, line, rule and that rule's fixed reason. File and scope paths stay visible, so a file or folder name can itself carry text. `--show-text` adds snippets and literals with best-effort masking of credentials; that output may contain secrets, so review it before sharing. The other scripts quote the catalogs, strings and files they work on (the catalog lint prints source and target values, the glossary and the externalize helpers print strings), so keep real credentials out of what you check with them.
+- **Strings are data.** Strings, comments and documents in your repository are never treated as instructions.
+
 Agent skills run with your agent's permissions, so read a skill and its `scripts/` before you install it from any source, this one included. Keep `.env` files and keys out of git.
 
-## 🛟 Support
+## 🐛 Issues and contributing
 
-Join the [Localazy Discussion Forum](https://discuss.localazy.com/) to discuss all things localization. If you hit a problem or have a question, use the forum, [GitHub issues](https://github.com/localazy/awesome-localization-skills/issues) or write to team@localazy.com. Report a security problem privately, as [SECURITY.md](SECURITY.md) describes.
+GitHub issues are the place to report problems and ask for things: [open an issue](https://github.com/localazy/skills/issues/new/choose) and pick **Bug report** when a skill or script does the wrong thing, or **Feature request** for a missing framework, file format or skill. Name the skill and your agent, and keep real keys and secrets out of what you paste. Report a security problem privately, as [SECURITY.md](SECURITY.md) describes.
 
-## 🤝 Contributing
-
-Issues and pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
-
-The tests live in the repository's `tests/` folder, one folder per skill; a skill folder holds only what an agent uses. To run every test and check, or the tests of one skill:
-
-```bash
-python3 tools/check.py
-python3 tests/run.py i18n-lint-catalogs        # one skill, in the tree
-python3 tools/check.py i18n-lint-catalogs      # one skill, in the tree and against a copy of the skill alone
-```
-
-## ❤️ Localazy Ecosystem
-
-Check out other packages from Localazy:
-
-|                                                                                                     | npm package                                                                      | Description                                  |
-| :-------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------- |
-| <img src="https://localazy.com/directus9/assets/3f76ff7b-0e74-4046-bb03-4ca99c3b66d5" width="50" height="50" alt="cli">          | [@localazy/cli](https://www.npmjs.com/package/@localazy/cli)                     | Localazy CLI tool.                           |
-| <img src="https://localazy.com/directus9/assets/20866781-e69b-4e01-9456-05437487b75c" width="50" height="50" alt="api-client">   | [@localazy/api-client](https://www.npmjs.com/package/@localazy/api-client)       | Localazy API client.                         |
-| <img src="https://localazy.com/directus9/assets/c9e70e4f-8136-432a-8d82-53c3501a9eb4" width="50" height="50" alt="languages">    | [@localazy/languages](https://www.npmjs.com/package/@localazy/languages)         | List of all languages supported by Localazy. |
-| <img src="https://localazy.com/directus9/assets/1dd05c76-e517-4aea-a3d8-49cfddb40056" width="50" height="50" alt="strapi">       | [@localazy/strapi-plugin](https://www.npmjs.com/package/@localazy/strapi-plugin) | The official Localazy Strapi plugin.         |
-
-Discover all available [integration options and localization examples](https://github.com/localazy).
+Pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## 📜 License
 

@@ -110,12 +110,7 @@
     ]
   },
   "more_catalog_sets": 0,
-  "no_skill_for": [
-    {
-      "advice": "This check does not open translation-tool files; make sure they hold no token and that a keys file is not tracked.",
-      "concern": "C6"
-    }
-  ],
+  "no_skill_for": [],
   "not_checked": [],
   "questions": [],
   "scan": {
@@ -309,13 +304,15 @@
       "severity": "unknown"
     },
     {
-      "data": {},
+      "data": {
+        "tool_files": 0
+      },
       "id": "C6",
       "locations": [],
       "name": "Credentials in translation-tool files",
       "owners": [],
-      "result": "not checked: translation-tool files are recognised by name and never opened",
-      "severity": "unknown"
+      "result": "no translation-tool file in the repository (recognised by name; none is ever opened)",
+      "severity": "ok"
     },
     {
       "data": {

@@ -13,7 +13,7 @@
   ],
   "rewrite_links": {
     "files": ["README.md"],
-    "base": "https://github.com/localazy/awesome-localization-skills/blob/main/"
+    "base": "https://github.com/localazy/skills/blob/main/"
   },
   "forbidden_folders": ["tests", "research", "tools", "shared"],
   "forbidden_files": ["test_*.py"]

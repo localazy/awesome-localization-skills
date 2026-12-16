@@ -2,7 +2,7 @@
 """Check the distribution manifests (Claude Code, Cursor, Codex, Gemini CLI) and portability of the skills.
 
 Errors (exit 1): a manifest does not parse; versions differ from VERSION; a plugin or extension name is not
-`i18n-skills` or a marketplace name not `awesome-localization-skills`; license missing or not MIT; LICENSE is not the
+`localazy-i18n` or a marketplace name not `localazy`; license missing or not MIT; LICENSE is not the
 MIT text; description too long; a display name or Codex's interface.shortDescription over 30 characters, more than three
 interface.defaultPrompt entries or one over 128 characters (Codex's limits); a skill directory is not covered by a manifest's skills path or lacks SKILL.md; a SKILL.md
 frontmatter is not strict YAML or uses a key outside the Agent Skills standard.
@@ -27,8 +27,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # python3 -I le
 import skillmd  # noqa: E402  (the one frontmatter parser)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAME = "i18n-skills"                               # the plugin (and Gemini extension) every manifest names
-MARKETPLACE = "awesome-localization-skills"        # the name of each marketplace file
+NAME = "localazy-i18n"                               # the plugin (and Gemini extension) every manifest names
+MARKETPLACE = "localazy"        # the name of each marketplace file
 MAX_MANIFEST_DESC = 1024  # Agent Skills limit for a description; manifests stay under it too
 # Codex's listing limits (OpenAI's plugin submission reference): a display field at most 30 characters, at most
 # three starter prompts of at most 128

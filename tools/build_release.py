@@ -147,10 +147,11 @@ def rewrite(text, shipped, base):
         if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", target) or target.startswith(("#", "/")):
             return m.group(0)
         path, _, anchor = target.partition("#")
+        path, _, query = path.partition("?")
         norm = posixpath.normpath(path)
         if norm in shipped or norm in dirs or norm.startswith("../"):
             return m.group(0)
-        return m.group(1) + base + norm + ("#" + anchor if anchor else "") + m.group(3)
+        return m.group(1) + base + norm + ("?" + query if query else "") + ("#" + anchor if anchor else "") + m.group(3)
     return LINK_RX.sub(sub, text)
 
 

@@ -33,6 +33,7 @@
     "localazy-tools"
   ],
   "repositories": [
-    "awesome-localization-skills"
+    "awesome-localization-skills",
+    "skills"
   ]
 }
