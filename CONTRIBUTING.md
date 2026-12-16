@@ -129,7 +129,7 @@ A script's flags use the standard names wherever the meaning fits:
 Nobody edits a version or writes release notes by hand. `.github/workflows/release.yml` does it with `tools/release.py`:
 
 1. Every merge into `dev` opens or updates one pull request by localazy-bot, "🚀 release: X.Y.Z". It raises `VERSION`, every manifest and the tags that `README.md` pins, and writes the `CHANGELOG.md` section from the titles of the merged pull requests.
-2. A maintainer merges it. **That merge is the approval**: the workflow tests that commit again and then moves `main`, `stable`, the tag `vX.Y.Z` and `dev` in one push (all of them or none), and creates the GitHub Release with the notes and the Codex ZIP.
+2. A maintainer merges it. **That merge is the approval**: the workflow tests that commit again and drafts the GitHub Release with the notes and the Codex ZIP, moves `main`, `stable`, the tag `vX.Y.Z` and `dev` in one push (all of them or none), and publishes the draft. A pull request that was merged before the bot had taken in the newest change publishes nothing: the bot opens the next one.
 
 | Branch | Holds | Who writes it |
 |---|---|---|
@@ -137,12 +137,12 @@ Nobody edits a version or writes release notes by hand. `.github/workflows/relea
 | `main` | one commit per release, the same files as `dev` at that release | the release workflow only |
 | `stable` | one commit per release with the install tree (`tools/ship.json`): no `tests/`, `tools/` or `shared/`. Every install command names it or its tag | the release workflow only |
 
-Each commit on `main` and `stable` is authored by Localazy and signed. The workflow first pushes it to a temporary branch and goes on only when GitHub shows it as verified.
+Each commit on `main` and `stable` is authored by Localazy and signed. The workflow first pushes it to a temporary branch and goes on only when GitHub shows it as verified. Its two keys (one may change these branches, one signs) are in the environment `release`, which only workflows on `dev` can use.
 
-- **A line of the notes is wrong**: edit the title of that merged pull request, then run the `release` workflow again (Actions, **release**, **Run workflow**).
+- **A line of the notes is wrong**: edit the title of that merged pull request, then run the `release` workflow again (Actions, **release**, **Run workflow**, branch `dev`; the button is there once `main` has the workflow, so from the first release made this way).
 - **Another version number**: run the workflow with the version you want. The next merge into `dev` goes back to the number from the titles, so do it right before you merge.
-- **A run failed**: fix the cause and run the workflow again. It reads what is already published and does the rest.
-- **A check of the flow without a release**: run the workflow with **rehearse**. It also runs by itself when the flow changed.
+- **A run failed**: fix the cause and run the workflow again. It reads what is already published and does the rest. To give up on an approved release instead, merge a pull request that sets `VERSION` back: the next release takes in everything.
+- **A check of the flow without a release**: run the workflow with **rehearse**. It signs two candidates on temporary branches, lets GitHub verify them and publishes nothing. It also runs by itself when the flow changed.
 - **On your machine**: `python3 tools/release.py prepare` shows the next version and its notes and pushes nothing (it needs `GITHUB_REPOSITORY` and the GitHub CLI).
 
 Claude Code users receive an update only when `version` changes. Marketplace entries carry no `version` of their own (the plugin manifest wins, and a second copy would drift). Keep each `SKILL.md` frontmatter to the standard keys (`name`, `description`, optional `license`, `compatibility`, `metadata`, `allowed-tools`) and valid strict YAML. The title of a pull request that renames or removes a skill says so and carries a `!`, because it breaks what people installed.

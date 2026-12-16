@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import unittest.mock
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,9 +32,13 @@ def done(value=None, code=0, err=""):
     sys.stderr.write(err); sys.exit(code)
 def git(*a): return subprocess.run(["git", "-C", s["remote"]] + list(a), stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
 if args[:2] == ["release", "create"]:
+    if s.get("no_upload"): done(code=1, err="upload failed")
+    if "--draft" not in args: done(code=1, err="not a draft")
     with open(args[args.index("--notes-file") + 1]) as fh: notes = fh.read()
     import shutil; shutil.copy(args[3], s["assets"])
-    s["releases"][args[2]] = {"tag_name": args[2], "name": args[args.index("--title") + 1], "body": notes, "asset": os.path.basename(args[3])}
+    s["drafts"].append({"id": 500 + len(s["calls"]), "draft": True, "tag_name": args[2], "name": args[args.index("--title") + 1], "body": notes,
+                        "assets": [{"name": os.path.basename(args[3]), "state": "uploaded"}],
+                        "seen": git("for-each-ref", "--format=%%(refname)", "refs/tags/" + args[2]).stdout.strip()})
     done()
 args = args[1:]; method = "GET"
 if args[0] == "-X": method, args = args[1], args[2:]
@@ -43,13 +48,21 @@ s["calls"].append(method + " " + tail)
 missing = dict(code=1, err="gh: Not Found (HTTP 404)")
 if s.get("broken") and tail.startswith(s["broken"]): done(code=1, err="gh: Server Error (HTTP 502)")
 if method == "POST" and tail == "pulls": s["open"] = [dict(data, number=90)]; done(s["open"][0])
-if method == "PATCH" and tail.startswith("pulls/"): s["open"][0].update(data); done(s["open"][0])
+if method == "PATCH" and tail.startswith("pulls/"):
+    s["open"][0].update(data); one = s["open"][0]
+    if data.get("state") == "closed": s["open"] = []
+    done(one)
+if tail.startswith("releases/") and tail[9:].isdigit():
+    one = [r for r in s["drafts"] if str(r["id"]) == tail[9:]][0]; s["drafts"].remove(one)
+    if method == "PATCH":
+        if s.get("no_publish"): s["drafts"].append(one); done(code=1, err="gh: Server Error (HTTP 502)")
+        one.update(data); s["releases"][one["tag_name"]] = one
+    done(one)
 if tail.startswith("pulls?"): done(s["open"])
 if tail.startswith("pulls/"): done(s["pulls"][tail[6:]]) if tail[6:] in s["pulls"] else done(**missing)
 if tail.startswith("collaborators/"): done({"permission": s["permissions"].get(tail.split("/")[1], "read")})
 if tail.startswith("releases/tags/"): done(s["releases"][tail[14:]]) if tail[14:] in s["releases"] else done(**missing)
-if tail.startswith("releases?"): done([])
-if tail.startswith("commits/") and tail.endswith("/pulls"): done(s["of_commit"].get(tail[8:-6], []))
+if tail.startswith("releases?"): done(s["drafts"] + list(s["releases"].values()))
 if tail.startswith("commits/"):
     raw = git("cat-file", "commit", tail[8:])
     if raw.returncode: done(code=1, err="gh: No commit found (HTTP 422)")
@@ -79,6 +92,13 @@ class Titles(unittest.TestCase):
     def test_an_unknown_title_is_kept_whole(self):
         for title in ("Fix a typo in the README", "feature: x", "fix typo: x", "WIP feat: x"):
             self.assertEqual(rel.parse_title(title), ("other", None, False, title))
+
+    def test_a_title_cannot_bring_a_link_an_image_or_html(self):
+        kind, scope, _b, text = rel.parse_title("fix(a): see [here](//x) ![i](//y) <b>, keep `a[0] <T>`")
+        with unittest.mock.patch.dict(os.environ, GITHUB_REPOSITORY="o/r"):
+            line = rel.render_notes([{"kind": kind, "scope": scope, "text": text, "number": 1, "thanks": None}]).splitlines()[2]
+        self.assertEqual(line, r"- **a:** see \[here\](//x) !\[i\](//y) &lt;b>, keep `a[0] <T>` ([#1](https://github.com/o/r/pull/1))")
+        self.assertEqual(rel.parse_title("fix([x](//y)): z")[:2], ("other", None))
 
     def test_control_characters_never_reach_the_notes(self):
         self.assertEqual(rel.parse_title("fix: a\r\n## [9.9.9] - x")[3], "a ## [9.9.9] - x")
@@ -115,7 +135,7 @@ class Releases(unittest.TestCase):
         os.chmod(gh, 0o755)
         self.env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull, GIT_CONFIG_NOSYSTEM="1", HOME=self.tmp,
                         PATH=os.path.join(self.tmp, "bin") + os.pathsep + os.environ["PATH"], GITHUB_REPOSITORY="o/r",
-                        GH_STATE=self.state_file, RELEASE_SIGNING_KEY_FILE=key, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t.invalid",
+                        GH_STATE=self.state_file, RELEASE_SIGNING_KEY_FILE=key, RELEASE_WAIT="0", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t.invalid",
                         GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t.invalid")
         for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY"):
             self.env.pop(name, None)
@@ -142,7 +162,7 @@ class Releases(unittest.TestCase):
         self.git(seed, "commit", "-q", "-m", "install tree")
         self.git(seed, "tag", "v" + self.old)
         self.git(self.tmp, "clone", "-q", "--bare", seed, self.remote)
-        self.save({"remote": self.remote, "assets": self.tmp, "calls": [], "judged": [], "open": [], "pulls": {}, "of_commit": {},
+        self.save({"remote": self.remote, "assets": self.tmp, "calls": [], "judged": [], "open": [], "pulls": {}, "drafts": [],
                    "permissions": {"member": "write"}, "releases": {"v" + self.old: {"tag_name": "v" + self.old}}})
         self.minor = "%s.%d.0" % (self.old.split(".")[0], int(self.old.split(".")[1]) + 1)
 
@@ -172,19 +192,25 @@ class Releases(unittest.TestCase):
         self.git(tmp, "push", "-q", "origin", "HEAD:dev")
         commit = self.git(tmp, "rev-parse", "HEAD")
         s = self.state()
-        s["pulls"][str(number)] = {"number": number, "title": title, "user": {"login": login, "type": "User"}}
-        s["of_commit"][commit] = [{"number": number, "merged_at": "x", "merge_commit_sha": commit, "base": {"ref": "dev"},
-                                   "head": {"ref": head, "repo": {"full_name": "o/r"}}}]
+        s["pulls"][str(number)] = {"number": number, "title": title, "user": {"login": login, "type": "User"}, "merged_at": "x",
+                                   "merge_commit_sha": commit, "base": {"ref": "dev"}, "head": {"ref": head, "repo": {"full_name": "o/r"}}}
         self.save(s)
         return commit
 
-    def merge_release_pull(self):
-        """The squash of release/next: its tree on top of dev."""
-        commit = self.git(self.remote, "commit-tree", "release/next^{tree}", "-p", "dev", "-m", "🚀 release (#90)")
-        self.git(self.remote, "update-ref", "refs/heads/dev", commit)
-        s = self.state()
-        s["of_commit"][commit] = [{"number": 90, "merged_at": "x", "merge_commit_sha": commit, "base": {"ref": "dev"},
-                                   "head": {"ref": "release/next", "repo": {"full_name": "o/r"}}}]
+    def merge_release_pull(self, number=90, files=None, head_repo="o/r"):
+        """The squash of release/next into dev as GitHub makes it: a three-way merge. `files`: edited on the branch before."""
+        tmp = tempfile.mkdtemp(dir=self.tmp)
+        self.git(self.tmp, "clone", "-q", "-b", "dev", self.remote, tmp)
+        self.git(tmp, "merge", "-q", "--squash", "origin/release/next")
+        for name, text in (files or {}).items():
+            with open(os.path.join(tmp, name), "w", encoding="utf-8") as fh:
+                fh.write(text)
+        self.git(tmp, "commit", "-q", "-a", "-m", "🚀 release: x (#%d)" % number)
+        self.git(tmp, "push", "-q", "origin", "HEAD:dev")
+        commit, s = self.git(tmp, "rev-parse", "HEAD"), self.state()
+        s["pulls"][str(number)] = {"number": number, "title": "🚀 release: x", "user": {"login": "localazy-bot[bot]", "type": "Bot"},
+                                   "merged_at": "x", "merge_commit_sha": commit, "base": {"ref": "dev"},
+                                   "head": {"ref": "release/next", "repo": {"full_name": head_repo}}}
         s["open"] = []
         self.save(s)
         return commit
@@ -248,7 +274,9 @@ class Releases(unittest.TestCase):
         self.assertFalse([n for n in names if n.startswith("tools/")])
         out = self.state()["releases"]["v" + self.minor]
         self.assertEqual((out["name"], out["body"]), (self.minor, notes))
-        with zipfile.ZipFile(os.path.join(self.tmp, out["asset"])) as z:
+        self.assertEqual((out["draft"], out["make_latest"], out["seen"], self.state()["drafts"]), (False, "true", "", []))   # drafted before the tag
+        self.assertIn("\nSource: %s on dev" % source, self.git(self.remote, "log", "-1", "--format=%B", "main"))
+        with zipfile.ZipFile(os.path.join(self.tmp, out["assets"][0]["name"])) as z:
             self.assertEqual(sorted(n for n in z.namelist() if not n.endswith("/")), sorted(names))
 
         self.assertIn("mode=prepare", self.tool("state"))            # what comes after: only the later fix is left for the next one
@@ -304,24 +332,109 @@ class Releases(unittest.TestCase):
         del self.env["RELEASE_SIGNING_KEY_FILE"]
         self.assertIn("never pushed unsigned", self.tool("publish", "--push", at=source, code=1))
 
-    def test_a_version_changed_outside_the_release_pull_request_is_refused(self):
-        files = {"VERSION": self.minor + "\n", "CHANGELOG.md": rel.insert_section(self.show("dev:CHANGELOG.md") + "\n", self.minor,
-                                                                                "2026-01-01", "- x\n")}
-        source = self.merge(7, "📝 docs: innocent", files)
-        before = self.refs()
-        self.assertIn("is not the merged pull request of release/next", self.tool("publish", "--push", at=source, code=1))
+    def test_a_version_changed_by_hand_publishes_nothing_and_loses_no_note(self):
+        self.prepared()
+        self.merge(7, "📝 docs: innocent", {"VERSION": "9.9.9\n"})
+        self.assertIn("mode=prepare", self.tool("state"))
+        self.assertIn("- innocent", self.tool("prepare", "--push"))
+        self.assertEqual(self.show("release/next:VERSION"), self.minor)
+        self.merge(8, "🔧 chore: set the version back", {"VERSION": self.old + "\n"})
+        self.assertIn("report more", self.tool("prepare", "--push"))         # the notes still start at the published release
+        self.assertIn("Published v" + self.minor, self.tool("publish", "--push", at=self.merge_release_pull()))
+
+    def test_a_release_pull_request_that_missed_a_change_is_made_again(self):
+        self.merge(2, "🐛 fix: one", {"GEMINI.md": "# one\n"})
+        self.tool("prepare", "--push")
+        self.merge(3, "💥 feat!: new names", {"LICENSE": self.show("dev:LICENSE") + "\n\nMore.\n"})      # and before the bot has noticed:
+        stale, before = self.merge_release_pull(), self.refs()
+        self.assertEqual(self.show("dev:VERSION"), self.old[:-1] + str(int(self.old[-1]) + 1))
+        self.assertIn("mode=prepare", self.tool("state"))
+        self.assertIn("Nothing to publish", self.tool("publish", "--push", at=stale))
+        self.assertEqual(self.refs(), before)
+        self.tool("prepare", "--push")
+        major = "%d.0.0" % (int(self.old.split(".")[0]) + 1)
+        changelog = self.show("release/next:CHANGELOG.md")
+        self.assertEqual(self.show("release/next:VERSION"), major)
+        self.assertEqual([v for v, _d in rel.release_check.parse_changelog(changelog)[0]][:2], [major, self.old])
+        self.assertIn("Pinned: o/r@v%s," % major, self.show("release/next:README.md"))
+        self.assertIn("- new names", changelog)
+        self.assertIn("Published v" + major, self.tool("publish", "--push", at=self.merge_release_pull(91)))
+
+    def test_made_again_with_the_same_version_it_is_still_recognised(self):
+        self.merge(2, "🐛 fix: one", {"GEMINI.md": "# one\n"})
+        self.tool("prepare", "--push")
+        self.merge(3, "🐛 fix: two", {"LICENSE": self.show("dev:LICENSE") + "\n\nMore.\n"})
+        self.merge_release_pull()
+        self.tool("prepare", "--push")
+        source = self.merge_release_pull(91)
+        self.assertIn("Published", self.tool("publish", "--push", at=source))
+        self.assertRegex(self.state()["releases"]["v" + self.show("main:VERSION")]["body"], r"(?s)one.*two")
+
+    def test_a_merge_that_missed_only_a_hidden_change_is_published(self):
+        self.prepared()
+        self.merge(5, "👷 ci: faster", {"GEMINI.md": "# ci\n"})
+        self.assertIn("Published v" + self.minor, self.tool("publish", "--push", at=self.merge_release_pull()))
+
+    def test_a_release_branch_somebody_edited_publishes_nothing(self):
+        self.prepared()
+        source, before = self.merge_release_pull(files={"GEMINI.md": "# smuggled\n"}), self.refs()
+        self.assertIn("mode=prepare", self.tool("state"))
+        self.assertIn("Nothing to publish", self.tool("publish", "--push", at=source))
         self.assertEqual(self.refs(), before)
 
-    def test_a_run_that_stopped_before_the_github_release_is_finished(self):
+    def test_a_fork_cannot_stand_in_for_the_release_branch(self):
+        self.prepared()
+        self.merge_release_pull(head_repo="stranger/r")
+        self.assertIn("mode=prepare", self.tool("state"))
+
+    def test_an_old_prepare_job_does_not_replace_an_approved_release(self):
+        self.prepared()
+        self.merge_release_pull()
+        self.merge(6, "🐛 fix: a later fix", {"GEMINI.md": "# later\n"})
+        before = self.refs()
+        self.assertIn("is approved and not out yet", self.tool("prepare", "--push"))
+        self.assertEqual((self.refs(), self.state()["open"]), (before, []))
+
+    def test_an_old_publish_job_stops_at_another_checkout(self):
         self.prepared()
         source = self.merge_release_pull()
-        self.tool("publish", "--push", at=source)
-        s, refs = self.state(), self.refs()
-        body = s["releases"].pop("v" + self.minor)["body"]
+        before = self.refs()
+        self.assertIn("this checkout is not", self.tool("publish", "--push", at=source + "^", code=1))
+        self.assertEqual(self.refs(), before)
+
+    def test_retitled_to_nothing_the_release_pull_request_is_closed(self):
+        self.merge(2, "🐛 fix: one", {"GEMINI.md": "# one\n"})
+        self.tool("prepare", "--push")
+        s = self.state()
+        s["pulls"]["2"]["title"] = "👷 ci: one"
         self.save(s)
-        self.assertIn("mode=publish", self.tool("state"))
+        self.assertIn("Nothing to release", self.tool("prepare", "--push"))
+        self.assertEqual(self.state()["open"], [])
+        self.assertNotIn("refs/heads/release/next", self.refs())
+
+    def test_a_failed_upload_stops_before_anything_moves(self):
+        self.prepared()
+        source, before = self.merge_release_pull(), self.refs()
+        self.save(dict(self.state(), no_upload=True))
+        self.assertIn("upload failed", self.tool("publish", "--push", at=source, code=1))
+        self.assertEqual(self.refs(), before)
+        self.save(dict(self.state(), no_upload=False))
+        self.assertIn("Published", self.tool("publish", "--push", at=source))
+
+    def test_a_run_that_stopped_before_the_draft_was_published_is_finished(self):
+        self.prepared()
+        source = self.merge_release_pull()
+        self.save(dict(self.state(), no_publish=True))
+        self.assertIn("HTTP 502", self.tool("publish", "--push", at=source, code=1))
+        refs = self.refs()
+        self.assertEqual(self.show("main:VERSION"), self.minor)
+        self.merge(6, "🐛 fix: a later fix", {"GEMINI.md": "# later\n"})
+        self.save(dict(self.state(), no_publish=False))
+        self.assertIn("mode=publish\nversion=" + self.minor, self.tool("state"))
         self.tool("publish", "--push", at=source)
-        self.assertEqual((self.refs(), self.state()["releases"]["v" + self.minor]["body"]), (refs, body))
+        self.assertEqual({k: v for k, v in self.refs().items() if k != "refs/heads/dev"}, {k: v for k, v in refs.items() if k != "refs/heads/dev"})
+        self.assertEqual((len(self.state()["drafts"]), self.state()["releases"]["v" + self.minor]["draft"]), (0, False))
+        self.assertIn("a later fix", self.tool("prepare"))
 
     def test_an_error_of_github_is_never_read_as_absent(self):
         self.save(dict(self.state(), broken="releases/tags/"))

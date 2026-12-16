@@ -35,6 +35,6 @@ jobs:
           if gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" -f base=dev --silent; then
             body="Thanks for the pull request! $why, so I've moved your pull request there. You don't need to do anything. It will ship with the next release."
           else
-            body="Thanks for the pull request! $why, but I couldn't move this pull request there (the same branch may already have one). Please open it [against \`dev\`](https://github.com/$GITHUB_REPOSITORY/compare/dev...) instead."
+            body="Thanks for the pull request! $why, but I couldn't move this pull request there: its branch shares no history with \`dev\`, or already has a pull request there. Please make the change on a branch from \`dev\` and open it [against \`dev\`](https://github.com/$GITHUB_REPOSITORY/compare/dev...)."
           fi
           gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" -f body="$body" --silent

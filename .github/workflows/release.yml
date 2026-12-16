@@ -1,6 +1,10 @@
 # The release flow ("Releasing" in CONTRIBUTING.md; tools/release.py does the work and explains every step).
 # Every push to dev: either keep the release pull request up to date, or, when that pull request was just merged, publish.
 # What is due is read from the repository itself, so a run that stopped halfway is finished by running the workflow again.
+#
+# Two keys, both in the environment `release`, which only workflows on dev can use: RELEASE_DEPLOY_KEY is the one identity the
+# rulesets let change main, stable, dev (without a pull request) and the tags v*; RELEASE_SIGNING_KEY signs the commits of
+# Localazy. localazy-bot only reads, and opens the pull request: its key is shared with other repositories.
 name: release
 
 on:
@@ -38,18 +42,25 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Token of localazy-bot
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.AUTH_APP_ID }}
+          private-key: ${{ secrets.AUTH_APP_KEY }}
+          permission-contents: read
+          permission-pull-requests: read
       - name: Read the state of dev, the tags and the GitHub Releases
         id: state
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
         run: python3 tools/release.py state
-      - name: Rehearse when asked, and when the release flow itself changed
+      - name: Rehearse when the release flow itself changed
         id: rehearse
         env:
-          ASKED: ${{ inputs.rehearse }}
           BEFORE: ${{ github.event.before }}
         run: |
-          rehearse="${ASKED:-false}"
+          rehearse=false
           if git cat-file -e "$BEFORE^{commit}" 2>/dev/null \
             && ! git diff --quiet "$BEFORE" HEAD -- tools/release.py tools/build_release.py .github/workflows/release.yml; then
             rehearse=true
@@ -59,7 +70,7 @@ jobs:
   rehearse:
     name: rehearse
     needs: state
-    if: needs.state.outputs.mode == 'prepare' && needs.state.outputs.rehearse == 'true'
+    if: inputs.rehearse || (needs.state.outputs.mode == 'prepare' && needs.state.outputs.rehearse == 'true')
     runs-on: ubuntu-latest
     environment: release
     steps:
@@ -69,11 +80,11 @@ jobs:
         with:
           client-id: ${{ secrets.AUTH_APP_ID }}
           private-key: ${{ secrets.AUTH_APP_KEY }}
-          permission-contents: write
+          permission-contents: read
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          token: ${{ steps.bot.outputs.token }}
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
       - name: Sign two candidates and let GitHub verify them
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token }}
@@ -112,7 +123,7 @@ jobs:
   test:
     name: test
     needs: state
-    if: needs.state.outputs.mode == 'publish'
+    if: needs.state.outputs.mode == 'publish' && !inputs.rehearse
     uses: ./.github/workflows/test.yml
     with:
       ref: ${{ needs.state.outputs.commit }}
@@ -135,7 +146,7 @@ jobs:
         with:
           ref: ${{ needs.state.outputs.commit }}
           fetch-depth: 0
-          token: ${{ steps.bot.outputs.token }}
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
       - name: main, stable, the tag, dev and the GitHub Release
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token }}
