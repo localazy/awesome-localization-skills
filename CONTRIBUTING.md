@@ -2,6 +2,22 @@
 
 Thank you for helping. Bug reports, fixes, new test cases and new skills are all welcome. Open an issue first for a new skill or a larger change, so we can agree on the name and the scope before you write it. By contributing you agree to follow the [code of conduct](CODE_OF_CONDUCT.md). To report a security problem, read [SECURITY.md](SECURITY.md) instead of opening an issue.
 
+## Pull requests go to `dev`
+
+`main` holds only published releases: every commit there is one signed Localazy release, and it is what people see and install. New work goes into `dev`: [open a pull request against `dev`](https://github.com/localazy/awesome-localization-skills/compare/dev...). If you open one against `main`, a bot moves it to `dev` for you; you may start your branch from either.
+
+The title of your pull request becomes a line of the release notes, so write it for the people who use the skills: `✨ feat(i18n-start): report the languages each environment ships`. The emoji and the skill in brackets are optional.
+
+| Type | Use it for | In the notes |
+|---|---|---|
+| `feat` | something new | ✨ New |
+| `fix` | something that was wrong | 🐛 Fixes |
+| `perf` | the same, faster | ⚡ Faster |
+| `docs` | README, references | 📝 Docs |
+| `build`, `chore`, `ci`, `refactor`, `style`, `test` | nothing a user notices | left out |
+
+A `!` before the colon (`feat!:`) marks a change that breaks something for users. Any other title is listed as it is, so do not worry about it: a maintainer can edit the title. If you are not on the Localazy team, the notes thank you by name.
+
 The repository is MIT licensed (`LICENSE`). Contributions are accepted under the same license; there is no contributor agreement to sign.
 
 ## Adding or changing a skill
@@ -15,7 +31,7 @@ The catalog comes first: `skills/catalog.json` is the source of truth for names,
 
    **No bytecode.** `python3 -I` ignores `PYTHONDONTWRITEBYTECODE`, so a script run from an installed skill would write `__pycache__` into the skill folder. Every Python file under a skill's `scripts/`, under `tests/` (not `fixtures/` or `expected/`), under `shared/` and under `tools/` therefore starts with `import sys` followed by `sys.dont_write_bytecode = True`, before any `sys.path` change and before any import of a sibling module. The lint (rule `bytecode`) errors on a file without it and on a stray `__pycache__` or `.pyc` under `skills/`, `shared/` or `tests/`; `tools/check.py` sets `PYTHONDONTWRITEBYTECODE=1` for every step and removes caches at the end.
 
-   **Python floor.** 3.9 is the one minimum every script must run on: no `match` statements, no `X | Y` type unions evaluated at runtime, no parenthesized multi-item `with`, no `zip(strict=)`, no 3.10+ standard library additions. A skill with a `scripts/` folder also declares `compatibility:` in its frontmatter (at most 500 characters, naming "Python 3.9"), carries `references/no-python-fallback.md` (a byte-identical copy of `shared/no-python-fallback.md`, written by the sync below) and names it in the line "No Python? Read `references/no-python-fallback.md` first; the safety rules still apply." at the start of `## Workflow`. Python 3.9 is a compatibility target, not a supported runtime: upstream support ended on 2025-10-31, but it is still the system Python of the macOS command-line tools, RHEL 9 and Amazon Linux 2023. `tools/test_py39.sh` runs the gate on 3.9 in Docker (the image is pinned by digest; the command to move the pin is in the script), and CI runs it on every push.
+   **Python floor.** 3.9 is the one minimum every script must run on: no `match` statements, no `X | Y` type unions evaluated at runtime, no parenthesized multi-item `with`, no `zip(strict=)`, no 3.10+ standard library additions. A skill with a `scripts/` folder also declares `compatibility:` in its frontmatter (at most 500 characters, naming "Python 3.9"), carries `references/no-python-fallback.md` (a byte-identical copy of `shared/no-python-fallback.md`, written by the sync below) and names it in the line "No Python? Read `references/no-python-fallback.md` first; the safety rules still apply." at the start of `## Workflow`. Python 3.9 is a compatibility target, not a supported runtime: upstream support ended on 2025-10-31, but it is still the system Python of the macOS command-line tools, RHEL 9 and Amazon Linux 2023. `tools/test_py39.sh` runs the gate on 3.9 in Docker (the image is pinned by digest; the command to move the pin is in the script), and CI runs it on every pull request.
 5. **Tests** live outside the skill, in `tests/<skill>/`: a skill folder holds only what an agent uses, so no installer copies a test. Cases go in modules named `test_*.py`. `python3 tests/run.py <skill>` is the one runner (`--group NAME`, `-k PATTERN`, `--list`, `-v`); `python3 tools/check.py <skill>` runs the tests in the tree and against a copy of the skill alone. A test reaches the skill through the test kit: `import testkit` and `SKILL = testkit.skill_dir()` (the runner sets it; `--skill-dir DIR` points it at another copy, such as an installed one). The kit also has `testkit.golden(path, actual)`, `testkit.run_script(...)` and `testkit.MockServer(...)` (a local HTTP server on a free port). Fixtures live under `fixtures/` and golden output in a folder named `expected`, both found relative to the test file. A golden is rewritten only with `UPDATE_GOLDEN=1 python3 tests/run.py <skill>`, only when the change is intended, and the commit message says so. Tests write only to a temp directory, need no network and use obviously fake keys. A fixture whose name the root `.gitignore` matches (`.env`, `.env.*`, `*.log`, ...) is stored as `_fx_<name>` and restored by `fixture_tree.materialize(...)` of the kit (the lint rule `fixtures-tracked` names the encoding).
 6. **Shared files**: `shared/` holds the canonical `no-python-fallback.md`, `tokens.py`, `cldr_plurals.py` and its data `localazy_plural_forms.json`. Each skill that needs one carries a byte-identical copy, so it works when installed alone. Edit only `shared/`, then run `python3 tools/sync_shared.py --write` and `--check`. Never call a sibling skill by a `../<skill>/` path: vendor the file, or word the step as "if `<sibling>` is installed ..., otherwise ...".
 7. **Routing**: write about eight prompts for the skill (four that should trigger it, one of them a bare phrasing a non-expert would type; two near-misses that belong to a named sibling; two that belong to no skill), and check with a fresh agent that sees only the names and descriptions of all skills which one it picks. Fix a collision with a description-only edit, then run the lint again.
@@ -79,13 +95,13 @@ python3 tools/check_flags.py           # unverified Localazy CLI flags in the ma
 python3 tools/sync_shared.py --check   # the copies of shared/ files are byte-identical
 python3 tools/check_manifests.py       # manifests, versions, license, portable frontmatter
 python3 tools/build_release.py --check # the ship tree, what an install carries (allow-list tools/ship.json)
-python3 tools/release_check.py         # before a release: version, CHANGELOG, secrets, a clean tree
+python3 tools/release_check.py         # version, CHANGELOG, secrets, a clean tree (the release workflow runs its own part)
 python3 tools/textguard.py public --tree DIR   # a tree to publish: no machine path, no unpinned binary file, no unlisted host
 claude plugin validate . --strict      # the plugin manifest (needs Claude Code)
 python3 tools/check_install.py         # npm and the network: `npx skills add` lists every skill; one skill installed alone passes its tests
 ```
 
-CI (`.github/workflows/test.yml`) runs the gate's four offline groups on Python 3.13 and 3.15 and, through `tools/test_py39.sh`, on 3.9; all three are required. Two more jobs report in their job summary and never block: `claude plugin validate . --strict` with the newest Claude Code, and `tools/check_install.py` with the newest `skills`. Run `tools/check.py` twice if you touched anything that uses time, ports or temp files; use `--jobs 1` if a test with a time budget fails under load.
+CI (`.github/workflows/test.yml`) runs the public scan (`tools/textguard.py public`; a new host goes into `tools/public_hosts.json`) and the gate's four offline groups on Python 3.13 and 3.15 and, through `tools/test_py39.sh`, on 3.9; all three are required. Two more jobs report in their job summary and never block: `claude plugin validate . --strict` with the newest Claude Code, and `tools/check_install.py` with the newest `skills`. Run `tools/check.py` twice if you touched anything that uses time, ports or temp files; use `--jobs 1` if a test with a time budget fails under load.
 
 ## The lint
 
@@ -110,11 +126,23 @@ A script's flags use the standard names wherever the meaning fits:
 
 ## Releasing
 
-Maintainers release from `main`. `VERSION` is the one source of the version.
+Nobody edits a version or writes release notes by hand. `.github/workflows/release.yml` does it with `tools/release.py`:
 
-1. Edit `VERSION`, run `python3 tools/check_manifests.py --write` (it copies the version into every manifest), and write the `CHANGELOG.md` section `## [X.Y.Z] - YYYY-MM-DD`.
-2. Commit, then run `python3 tools/check.py --release` and `python3 tools/release_check.py --version X.Y.Z`.
-3. Build the install tree: `python3 tools/build_release.py --out DIR --check`. It holds only the skills, the manifests, `README.md` and `LICENSE`, never `tests/`, `tools/` or `shared/`. Its content becomes the next commit of the branch `stable`, which every install command names.
-4. Tag that commit `vX.Y.Z`, push the branch and the tag, and create the GitHub release from the changelog section.
+1. Every merge into `dev` opens or updates one pull request by localazy-bot, "🚀 release: X.Y.Z". It raises `VERSION`, every manifest and the tags that `README.md` pins, and writes the `CHANGELOG.md` section from the titles of the merged pull requests.
+2. A maintainer merges it. **That merge is the approval**: the workflow tests that commit again and drafts the GitHub Release with the notes and the Codex ZIP, moves `main`, `stable`, the tag `vX.Y.Z` and `dev` in one push (all of them or none), and publishes the draft. A pull request that was merged before the bot had taken in the newest change publishes nothing: the bot opens the next one.
 
-Claude Code users receive an update only when `version` changes. Marketplace entries carry no `version` of their own (the plugin manifest wins, and a second copy would drift). Keep each `SKILL.md` frontmatter to the standard keys (`name`, `description`, optional `license`, `compatibility`, `metadata`, `allowed-tools`) and valid strict YAML. A skill rename or removal needs a `### Renamed` or `### Removed` entry in `CHANGELOG.md`.
+| Branch | Holds | Who writes it |
+|---|---|---|
+| `dev` | the work; pull requests go here | pull requests, squash-merged |
+| `main` | one commit per release, the same files as `dev` at that release | the release workflow only |
+| `stable` | one commit per release with the install tree (`tools/ship.json`): no `tests/`, `tools/` or `shared/`. Every install command names it or its tag | the release workflow only |
+
+Each commit on `main` and `stable` is authored by Localazy and signed. The workflow first pushes it to a temporary branch and goes on only when GitHub shows it as verified. Its two keys (one may change these branches and `release/*`, one signs) are in the environment `release`, which only workflows on `dev` can use.
+
+- **A line of the notes is wrong**: edit the title of that merged pull request, then run the `release` workflow again (Actions, **release**, **Run workflow**, branch `dev`; the button is there once `main` has the workflow, so from the first release made this way).
+- **Another version number**: run the workflow with the version you want. The next merge into `dev` goes back to the number from the titles, so do it right before you merge.
+- **A run failed**: fix the cause and run the workflow again. It reads what is already published and does the rest. To give up on an approved release that is not out yet, revert its pull request (the **Revert** button) and merge that: the next release takes in everything.
+- **A check of the flow without a release**: run the workflow with **rehearse**. It signs two candidates on temporary branches, lets GitHub verify them and publishes nothing. It also runs by itself when the flow changed.
+- **On your machine**: `python3 tools/release.py prepare` shows the next version and its notes and pushes nothing (it needs `GITHUB_REPOSITORY` and the GitHub CLI).
+
+Claude Code users receive an update only when `version` changes. Marketplace entries carry no `version` of their own (the plugin manifest wins, and a second copy would drift). Keep each `SKILL.md` frontmatter to the standard keys (`name`, `description`, optional `license`, `compatibility`, `metadata`, `allowed-tools`) and valid strict YAML. The title of a pull request that renames or removes a skill says so and carries a `!`, because it breaks what people installed.
