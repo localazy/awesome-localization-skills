@@ -100,8 +100,8 @@ class Titles(unittest.TestCase):
             line = rel.render_notes([{"kind": kind, "scope": scope, "text": text, "number": 1, "thanks": None}]).splitlines()[2]
         self.assertEqual(line, r"- **a:** see \[here\](//x) !\[i\](//y) &lt;b>, keep `a[0] <T>` ([#1](https://github.com/o/r/pull/1))")
         self.assertEqual(rel.parse_title("fix([x](//y)): z")[:2], ("other", None))
-        self.assertEqual(rel.literal("see https://x.invalid/a*b and `c*`, www.y.invalid *d*"),
-                         r"see `https://x.invalid/a*b` and `c*`, `www.y.invalid` \*d\*")
+        self.assertEqual(rel.literal("see https://example.com/a*b and `c*`, www.example.com *d*"),
+                         r"see `https://example.com/a*b` and `c*`, `www.example.com` \*d\*")
 
     def test_control_characters_never_reach_the_notes(self):
         self.assertEqual(rel.parse_title("fix: a\r\n## [9.9.9] - x")[3], "a ## [9.9.9] - x")
