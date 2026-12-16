@@ -9,6 +9,11 @@
   },
   "homepage": "https://github.com/localazy/skills",
   "repository": "https://github.com/localazy/skills",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/localazy/skills#readme",
+  "supportUrl": "https://discuss.localazy.com/",
+  "privacyPolicyUrl": "https://localazy.com/privacy-policy",
+  "termsOfServiceUrl": "https://localazy.com/terms-and-conditions",
   "license": "MIT",
   "keywords": [
     "i18n",
