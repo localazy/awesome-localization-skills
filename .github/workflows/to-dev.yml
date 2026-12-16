@@ -1,0 +1,40 @@
+# main and stable hold releases only, and GitHub cannot refuse a pull request against them. So such a pull request moves to dev,
+# with a comment that says why. GitHub takes this file from the default branch, main: a change takes effect with the next release.
+# pull_request_target runs with the bot's token for strangers too: never check out or run anything of the pull request here.
+name: to dev
+
+on:
+  pull_request_target:
+    types: [opened, reopened, edited]
+
+permissions: {}
+
+jobs:
+  move:
+    name: move the pull request to dev
+    if: >-
+      github.repository_owner == 'localazy' && github.event.pull_request.state == 'open'
+      && contains(fromJSON('["main", "stable"]'), github.event.pull_request.base.ref)
+    runs-on: ubuntu-latest
+    steps:
+      # With the bot's token, so the tests run again on the new base.
+      - name: Token of localazy-bot
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.AUTH_APP_ID }}
+          private-key: ${{ secrets.AUTH_APP_KEY }}
+          permission-pull-requests: write
+      - name: Move it and say why
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          why="\`$BASE\` holds only published releases: every commit there is one signed Localazy release, and it is what people install. New work goes into \`dev\`"
+          if gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" -f base=dev --silent; then
+            body="Thanks for the pull request! $why, so I've moved your pull request there. You don't need to do anything. It will ship with the next release."
+          else
+            body="Thanks for the pull request! $why, but I couldn't move this pull request there (the same branch may already have one). Please open it [against \`dev\`](https://github.com/$GITHUB_REPOSITORY/compare/dev...) instead."
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" -f body="$body" --silent

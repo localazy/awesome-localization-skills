@@ -3,6 +3,7 @@
   "localazy_names": [
     "localazy-add-extra",
     "localazy-b",
+    "localazy-bot",
     "localazy-c",
     "localazy-check",
     "localazy-check-other",
@@ -30,6 +31,7 @@
     "localazy-setup-ghost",
     "localazy-setup-thing",
     "localazy-setup-thing-and-more",
+    "localazy-team",
     "localazy-tools"
   ],
   "repositories": [

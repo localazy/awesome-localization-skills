@@ -1,3 +1,6 @@
+<!-- Base branch: dev. main holds only published releases; a pull request against it is moved to dev by a bot.
+     The title becomes a line of the release notes, for example: feat(i18n-start): report the languages each environment ships -->
+
 ## What changes
 
 <!-- One or two sentences: the skill or tool, and the behaviour before and after. -->

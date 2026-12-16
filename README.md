@@ -101,7 +101,7 @@ Join the [Localazy Discussion Forum](https://discuss.localazy.com/) to discuss a
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+Issues and pull requests are welcome; pull requests go to the `dev` branch, because `main` holds only published releases. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 The tests live in the repository's `tests/` folder, one folder per skill; a skill folder holds only what an agent uses. To run every test and check, or the tests of one skill:
 
