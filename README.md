@@ -69,7 +69,23 @@ claude plugin uninstall localazy-i18n@localazy
 </details>
 
 <details>
+<summary><strong>Claude apps (Cowork, Duet)</strong></summary>
+
+In the Claude desktop app, open **Customize → Plugins**, choose **Add marketplace**, enter `localazy/skills`, then install `localazy-i18n`. A paid Claude plan is required. Plugins are saved to your Claude account, so they also show up in Claude chat and Claude Code, and Claude Duet carries over your account's skills.
+
+</details>
+
+<details>
 <summary><strong>Codex</strong></summary>
+
+In the Codex app or CLI, add the marketplace once, then install the plugin from the app's plugin directory or with the CLI:
+
+```bash
+codex plugin marketplace add localazy/skills
+codex plugin add localazy-i18n@localazy
+```
+
+Or copy the skills into your project:
 
 ```bash
 npx skills add localazy/skills@stable --skill '*' -a codex
@@ -152,6 +168,8 @@ The skills find strings that break translation, move text into catalogs, lint tr
 ## 📋 Requirements
 
 Python 3.9 or newer for the helper scripts, with nothing to `pip install`. On Windows, use `py -3` or `python` where a skill says `python3`. No Python? Each skill carries a manual route in `references/no-python-fallback.md`.
+
+The skills read your project's files, so the agent needs access to the folder: in a desktop app, open or select your project folder first.
 
 ## 🔐 Safe use
 
