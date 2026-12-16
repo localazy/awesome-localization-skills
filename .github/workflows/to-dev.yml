@@ -32,8 +32,11 @@ jobs:
           NUMBER: ${{ github.event.pull_request.number }}
         run: |
           why="\`$BASE\` holds only published releases: every commit there is one signed Localazy release, and it is what people install. New work goes into \`dev\`"
-          if gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" -f base=dev --silent; then
+          if error="$(gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" -f base=dev --silent 2>&1)"; then
             body="Thanks for the pull request! $why, so I've moved your pull request there. You don't need to do anything. It will ship with the next release."
+          elif ! grep -q "HTTP 422" <<< "$error"; then
+            echo "$error"                        # GitHub's trouble, not the contributor's: fail, so the job can be run again
+            exit 1
           else
             body="Thanks for the pull request! $why, but I couldn't move this pull request there: its branch shares no history with \`dev\`, or already has a pull request there. Please make the change on a branch from \`dev\` and open it [against \`dev\`](https://github.com/$GITHUB_REPOSITORY/compare/dev...)."
           fi

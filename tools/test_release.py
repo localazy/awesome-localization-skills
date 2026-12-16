@@ -63,6 +63,7 @@ if tail.startswith("pulls/"): done(s["pulls"][tail[6:]]) if tail[6:] in s["pulls
 if tail.startswith("collaborators/"): done({"permission": s["permissions"].get(tail.split("/")[1], "read")})
 if tail.startswith("releases/tags/"): done(s["releases"][tail[14:]]) if tail[14:] in s["releases"] else done(**missing)
 if tail.startswith("releases?"): done(s["drafts"] + list(s["releases"].values()))
+if tail.startswith("commits/") and tail.endswith("/pulls"): done([p for p in s["pulls"].values() if p["merge_commit_sha"] == tail[8:-6]])
 if tail.startswith("commits/"):
     raw = git("cat-file", "commit", tail[8:])
     if raw.returncode: done(code=1, err="gh: No commit found (HTTP 422)")
@@ -99,6 +100,8 @@ class Titles(unittest.TestCase):
             line = rel.render_notes([{"kind": kind, "scope": scope, "text": text, "number": 1, "thanks": None}]).splitlines()[2]
         self.assertEqual(line, r"- **a:** see \[here\](//x) !\[i\](//y) &lt;b>, keep `a[0] <T>` ([#1](https://github.com/o/r/pull/1))")
         self.assertEqual(rel.parse_title("fix([x](//y)): z")[:2], ("other", None))
+        self.assertEqual(rel.literal("see https://x.invalid/a*b and `c*`, www.y.invalid *d*"),
+                         r"see `https://x.invalid/a*b` and `c*`, `www.y.invalid` \*d\*")
 
     def test_control_characters_never_reach_the_notes(self):
         self.assertEqual(rel.parse_title("fix: a\r\n## [9.9.9] - x")[3], "a ## [9.9.9] - x")
@@ -164,7 +167,8 @@ class Releases(unittest.TestCase):
         self.git(self.tmp, "clone", "-q", "--bare", seed, self.remote)
         self.save({"remote": self.remote, "assets": self.tmp, "calls": [], "judged": [], "open": [], "pulls": {}, "drafts": [],
                    "permissions": {"member": "write"}, "releases": {"v" + self.old: {"tag_name": "v" + self.old}}})
-        self.minor = "%s.%d.0" % (self.old.split(".")[0], int(self.old.split(".")[1]) + 1)
+        major, minor, patch = (int(n) for n in self.old.split("."))
+        self.minor, self.patch = "%d.%d.0" % (major, minor + 1), "%d.%d.%d" % (major, minor, patch + 1)
 
     def git(self, cwd, *args):
         r = subprocess.run(["git", "-C", cwd] + list(args), env=self.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -215,6 +219,19 @@ class Releases(unittest.TestCase):
         self.save(s)
         return commit
 
+    def revert_release_pull(self, number=95):
+        """GitHub's Revert button on the release pull request, merged."""
+        tmp = tempfile.mkdtemp(dir=self.tmp)
+        self.git(self.tmp, "clone", "-q", "-b", "dev", self.remote, tmp)
+        self.git(tmp, "revert", "--no-edit", "HEAD")
+        title = 'Revert "🚀 release: x"'
+        self.git(tmp, "commit", "-q", "--amend", "-m", "%s (#%d)" % (title, number))
+        commit, s = self.git(tmp, "rev-parse", "HEAD"), self.state()
+        s["pulls"][str(number)] = {"number": number, "title": title, "user": {"login": "member", "type": "User"}, "merged_at": "x",
+                                   "merge_commit_sha": commit, "base": {"ref": "dev"}, "head": {"ref": "revert", "repo": {"full_name": "o/r"}}}
+        self.save(s)
+        return tmp, commit
+
     def tool(self, *args, **kw):
         """Run the tool in a fresh clone (what a runner has) at `at`, default dev."""
         work = tempfile.mkdtemp(dir=self.tmp)
@@ -225,6 +242,15 @@ class Releases(unittest.TestCase):
         self.assertEqual(r.returncode, kw.get("code", 0), r.stdout + r.stderr)
         self.assertNotIn("Traceback", r.stderr)
         return r.stdout
+
+    def hook_dev_moves(self, commit):
+        """The first push that names dev finds that dev has moved on to `commit`."""
+        hook = os.path.join(self.remote, "hooks", "pre-receive")
+        os.makedirs(os.path.dirname(hook), exist_ok=True)
+        with open(hook, "w", encoding="utf-8") as fh:
+            fh.write("#!/bin/sh\nif grep -q refs/heads/dev && [ ! -e moved ]; then touch moved; "
+                     "env -u GIT_QUARANTINE_PATH git update-ref refs/heads/dev %s; exit 1; fi\n" % commit)
+        os.chmod(hook, 0o755)
 
     def refs(self):
         out = self.git(self.remote, "for-each-ref", "--format=%(refname) %(objectname)")
@@ -347,7 +373,7 @@ class Releases(unittest.TestCase):
         self.tool("prepare", "--push")
         self.merge(3, "💥 feat!: new names", {"LICENSE": self.show("dev:LICENSE") + "\n\nMore.\n"})      # and before the bot has noticed:
         stale, before = self.merge_release_pull(), self.refs()
-        self.assertEqual(self.show("dev:VERSION"), self.old[:-1] + str(int(self.old[-1]) + 1))
+        self.assertEqual(self.show("dev:VERSION"), self.patch)
         self.assertIn("mode=prepare", self.tool("state"))
         self.assertIn("Nothing to publish", self.tool("publish", "--push", at=stale))
         self.assertEqual(self.refs(), before)
@@ -381,6 +407,69 @@ class Releases(unittest.TestCase):
         self.assertIn("mode=prepare", self.tool("state"))
         self.assertIn("Nothing to publish", self.tool("publish", "--push", at=source))
         self.assertEqual(self.refs(), before)
+
+    def test_a_reverted_release_is_given_up_and_nothing_is_lost(self):
+        self.prepared()
+        source = self.merge_release_pull()
+        tmp, commit = self.revert_release_pull()
+        self.git(tmp, "push", "-q", "origin", "HEAD:dev")
+        self.assertIn("mode=prepare", self.tool("state"))
+        self.assertIn("is not the release that waits", self.tool("publish", "--push", "--version", self.minor, at=source, code=1))
+        manifests = [self.show("dev:" + n) for n in ("VERSION", "gemini-extension.json", "README.md")]
+        self.assertEqual(manifests, [self.show("main:" + n) for n in ("VERSION", "gemini-extension.json", "README.md")])
+        self.merge(6, "💥 feat!: new names", {"GEMINI.md": "# names\n"})
+        notes = self.tool("prepare", "--push")
+        self.assertIn("report more", notes)
+        self.assertNotIn("Revert", notes)
+        source = self.merge_release_pull(96)
+        self.assertIn("Published", self.tool("publish", "--push", at=source))
+        self.assertIn("Pinned: o/r@v%s," % self.show("main:VERSION"), self.show("main:README.md"))
+
+    def test_a_release_reverted_during_the_push_is_not_published(self):
+        self.prepared()
+        source = self.merge_release_pull()
+        tmp, commit = self.revert_release_pull()
+        self.git(tmp, "push", "-q", "origin", "HEAD:refs/heads/waiting")
+        self.hook_dev_moves(commit)
+        before = {k: v for k, v in self.refs().items() if k != "refs/heads/dev"}
+        self.assertIn("does not wait any more: nothing moved", self.tool("publish", "--push", at=source, code=1))
+        self.assertEqual({k: v for k, v in self.refs().items() if k != "refs/heads/dev"}, before)
+        self.assertEqual(self.refs()["refs/heads/dev"], commit)
+
+    def test_an_old_changelog_section_edited_after_the_approval_changes_nothing(self):
+        self.prepared()
+        source = self.merge_release_pull()
+        changelog = self.show("dev:CHANGELOG.md") + "\n"
+        self.merge(6, "📝 docs: an old section", {"CHANGELOG.md": changelog.replace("## [%s]" % self.old, "## [%s]" % self.old, 1) + "\nOld text.\n"})
+        self.assertIn("mode=publish", self.tool("state"))
+        self.assertIn("Published v" + self.minor, self.tool("publish", "--push", "--version", self.minor, at=source))
+        self.assertIn("Old text.", self.show("dev:CHANGELOG.md"))
+        self.assertIn("is out", self.tool("publish", "--push", "--version", self.minor))
+
+    def test_a_title_edited_after_the_decision_fails_the_job_instead_of_passing_for_done(self):
+        self.prepared()
+        source, s = self.merge_release_pull(), self.state()
+        s["pulls"]["2"]["title"] = "✨ feat(i18n-start): report even more"
+        self.save(s)
+        self.assertIn("run the workflow again", self.tool("publish", "--push", "--version", self.minor, at=source, code=1))
+        self.assertIn("report even more", self.tool("prepare", "--push"))
+        self.assertIn("Published", self.tool("publish", "--push", at=self.merge_release_pull(91)))
+
+    def test_a_squash_subject_without_its_number_still_finds_the_pull_request(self):
+        commit = self.merge(12, "✨ feat: new option", {"GEMINI.md": "# x\n"})
+        bare = self.git(self.remote, "commit-tree", commit + "^{tree}", "-p", commit + "^", "-m", "🔧 chore: edited by hand")
+        self.git(self.remote, "update-ref", "refs/heads/dev", bare)
+        s = self.state()
+        s["pulls"]["12"]["merge_commit_sha"] = bare
+        self.save(s)
+        self.assertIn("- new option ([#12]", self.tool("prepare"))
+
+    def test_the_release_branch_is_cleaned_up_after_a_release_and_after_a_failed_cleanup(self):
+        self.prepared()
+        self.tool("publish", "--push", at=self.merge_release_pull())
+        self.assertIn("refs/heads/release/next", self.refs())
+        self.assertIn("Nothing to release", self.tool("prepare", "--push"))
+        self.assertNotIn("refs/heads/release/next", self.refs())
 
     def test_a_fork_cannot_stand_in_for_the_release_branch(self):
         self.prepared()
@@ -444,12 +533,7 @@ class Releases(unittest.TestCase):
         self.prepared()
         source = self.merge_release_pull()
         late = self.git(self.remote, "commit-tree", "dev^{tree}", "-p", "dev", "-m", "📝 docs: late (#8)")
-        hook = os.path.join(self.remote, "hooks", "pre-receive")
-        os.makedirs(os.path.dirname(hook), exist_ok=True)
-        with open(hook, "w", encoding="utf-8") as fh:                # the first push that names dev finds that dev has moved on
-            fh.write("#!/bin/sh\nif grep -q refs/heads/dev && [ ! -e moved ]; then touch moved; "
-                     "env -u GIT_QUARANTINE_PATH git update-ref refs/heads/dev %s; exit 1; fi\n" % late)
-        os.chmod(hook, 0o755)
+        self.hook_dev_moves(late)
         self.assertIn("Published", self.tool("publish", "--push", at=source))
         self.assertEqual(self.git(self.remote, "rev-parse", "dev^1", "dev^2"), late + "\n" + self.refs()["refs/heads/main"])
 

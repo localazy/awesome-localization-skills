@@ -3,8 +3,9 @@
 # What is due is read from the repository itself, so a run that stopped halfway is finished by running the workflow again.
 #
 # Two keys, both in the environment `release`, which only workflows on dev can use: RELEASE_DEPLOY_KEY is the one identity the
-# rulesets let change main, stable, dev (without a pull request) and the tags v*; RELEASE_SIGNING_KEY signs the commits of
-# Localazy. localazy-bot only reads, and opens the pull request: its key is shared with other repositories.
+# rulesets let change main, stable, release/*, dev (without a pull request) and the tags v*; RELEASE_SIGNING_KEY signs the
+# commits of Localazy. localazy-bot reads, and writes the pull request and the GitHub Release: its key is shared with other
+# repositories, so it may change no branch here.
 name: release
 
 on:
@@ -100,20 +101,21 @@ jobs:
     needs: state
     if: needs.state.outputs.mode == 'prepare' && !inputs.rehearse
     runs-on: ubuntu-latest
+    environment: release
     steps:
-      # With the bot's token, so the tests run on the pull request: GitHub starts none for a push of the workflow's own token.
+      # Not the workflow's own token: GitHub would start no tests for a pull request made with it.
       - name: Token of localazy-bot
         id: bot
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.AUTH_APP_ID }}
           private-key: ${{ secrets.AUTH_APP_KEY }}
-          permission-contents: write
+          permission-contents: read
           permission-pull-requests: write
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          token: ${{ steps.bot.outputs.token }}
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
       - name: Version, notes and manifests
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token }}
@@ -152,10 +154,11 @@ jobs:
           GH_TOKEN: ${{ steps.bot.outputs.token }}
           SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
           RELEASE_SIGNING_KEY_FILE: ${{ runner.temp }}/release-signing-key
+          VERSION: ${{ needs.state.outputs.version }}
         run: |
           (umask 077 && printf '%s\n' "$SIGNING_KEY" > "$RELEASE_SIGNING_KEY_FILE")
           trap 'rm -f "$RELEASE_SIGNING_KEY_FILE"' EXIT
-          env -u SIGNING_KEY python3 tools/release.py publish --push
+          env -u SIGNING_KEY python3 tools/release.py publish --push --version "$VERSION"
 
   # What a user does, from outside and without any token. The release is out by now: a failure here is a reason to look, not a rollback.
   installed:

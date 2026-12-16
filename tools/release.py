@@ -3,7 +3,7 @@
 
   python3 tools/release.py state                 # what is due: prepare or publish, the version and its commit
   python3 tools/release.py prepare [--version X.Y.Z] [--push]   # the release pull request: version, notes, manifests
-  python3 tools/release.py publish [--push]      # main, stable, the tag, dev and the GitHub Release
+  python3 tools/release.py publish [--version X.Y.Z] [--push]   # main, stable, the tag, dev and the GitHub Release
   python3 tools/release.py rehearse              # push two signed candidates to temporary branches, check them, delete them
 
 Without --push, prepare and publish build everything, print it and change nothing outside this clone. `rehearse` always
@@ -15,10 +15,10 @@ Branches: work is squash-merged into `dev`. `main` holds one commit per release 
 What is published is read from main: its VERSION, and the commit of dev it was made from (the `Source:` line of its message).
 
 state    publish when a merged release pull request waits (or a release whose GitHub Release is not out yet), else prepare.
-         It waits only when the last change of VERSION or CHANGELOG.md after the published commit is the squash of the pull
-         request of `release/next` and changes exactly what prepare would have changed at that point. So a pull request that
-         was merged after dev had moved on (a change is missing in its notes), one whose branch somebody edited, and a VERSION
-         changed by hand do not count: prepare then makes the next one with everything in it. Nothing has to be repaired.
+         It waits when it is the squash of the pull request of `release/next`, changes exactly what prepare would have changed
+         at that point, and VERSION has not changed since. So a pull request that was merged after dev had moved on (a change is
+         missing in its notes), one that was reverted, and a VERSION changed by hand do not count: prepare then makes the next
+         one with everything in it. To give up on a waiting release, revert its pull request.
 prepare  Takes the commits on dev after the published one. Each is one pull request; its title is one line of the notes (the
          title as it reads now, so a wrong line is fixed by editing the title of that pull request and running the workflow again).
          `feat` raises the minor version, a `!` before the colon the major one, anything else that is listed the patch.
@@ -34,7 +34,9 @@ publish  Runs in a checkout of X, the squash of the release pull request. Makes
          GitHub Release is made as a draft, with the notes and the Codex ZIP. Then one atomic push moves main, stable, the tag
          and dev together, or none of them. Last, the draft is published: the one step that can be left over.
 
-Every command reads the state again before it changes anything, so an old job that is run again does nothing.
+Every command reads the state again before it changes anything, and publish once more whenever dev has moved during its push,
+so an old job that is run again, or a release that is reverted at the last moment, publishes nothing. `--version` is what the
+workflow decided on: publish fails when that is not the release that waits (any more), unless it is out already.
 The repository is GITHUB_REPOSITORY (OWNER/NAME); `gh` reads its token from GH_TOKEN. Never pushes by force except to
 `release/next` and the two temporary branches, which belong to this tool. RELEASE_WAIT: seconds between two looks at GitHub (3).
 Exit codes: 0 done (or nothing to do), 1 a check failed, 2 usage error or something it could not read.
@@ -65,6 +67,8 @@ BRANCHES = ("dev", "main", "stable")
 VERSION_RX = re.compile(r"\d+\.\d+\.\d+")
 TITLE_RX = re.compile(r"^(?:[^\w\s]\S*\s+)?([a-z]+)(?:\(([\w ,./-]+)\))?(!)?:\s+(.+)$")
 NUMBER_RX = re.compile(r"\s+\(#(\d+)\)$")
+REVERT_RX = re.compile(r'^Revert "\W*release: ')       # the revert of a release pull request is no change of its own
+URL_RX = re.compile(r"(?:https?://|www\.)[^\s`]+", re.I)
 SOURCE_RX = re.compile(r"^Source: ([0-9a-f]{40})\b", re.M)
 SECTIONS = (("breaking", "💥 Breaking changes"), ("feat", "✨ New"), ("fix", "🐛 Fixes"), ("perf", "⚡ Faster"),
             ("docs", "📝 Docs"), ("other", "🔧 Other changes"))
@@ -146,21 +150,29 @@ def published():
     return version_at(main), source
 
 
+def pull_of(commit, subject):
+    """The merged pull request whose squash `commit` is: by the number in its subject, else asked by the commit (a person may
+    have edited the subject). None when GitHub knows none."""
+    repo, m = slug(), NUMBER_RX.search(subject)
+    found = [gh("repos/%s/pulls/%s" % (repo, m.group(1)), missing_ok=True)] if m else []
+    if not found or (found[0] or {}).get("merge_commit_sha") != commit:
+        found = gh("repos/%s/commits/%s/pulls" % (repo, commit), missing_ok=True) or []
+    return next((p for p in found if p.get("merged_at") and p.get("merge_commit_sha") == commit), None)
+
+
 def approved(commit, version, since):
     """Is `commit` the squash of the merged pull request of release/next, and exactly what prepare writes on its parent?"""
-    repo, m = slug(), NUMBER_RX.search(git("log", "-1", "--format=%s", commit))
-    if not m:
-        return False
+    subject = git("log", "-1", "--format=%s", commit)
     for attempt in range(5):
-        pull = gh("repos/%s/pulls/%s" % (repo, m.group(1)), missing_ok=True) or {}
-        head = pull.get("head") or {}
-        if head.get("ref") != NEXT or (head.get("repo") or {}).get("full_name") != repo or (pull.get("base") or {}).get("ref") != "dev":
-            return False
-        if pull.get("merged_at") and pull.get("merge_commit_sha") == commit:
+        pull = pull_of(commit, subject)
+        if pull or not NUMBER_RX.search(subject):
             break
         time.sleep(WAIT)
     else:
-        raise Failed("GitHub does not show #%s as merged in %s yet: run the workflow again" % (m.group(1), commit[:12]))
+        raise Failed("GitHub shows no merged pull request for %s yet: run the workflow again" % commit[:12])
+    head = (pull or {}).get("head") or {}
+    if head.get("ref") != NEXT or (head.get("repo") or {}).get("full_name") != slug() or (pull.get("base") or {}).get("ref") != "dev":
+        return False
     asked = git("show", commit + ":VERSION")
     dates = dict(release_check.parse_changelog(git("show", commit + ":CHANGELOG.md"))[0])
     if not VERSION_RX.fullmatch(asked) or release_check.vkey(asked) <= release_check.vkey(version) or asked not in dates:
@@ -178,9 +190,12 @@ def state():
     version, source = published()
     if github_release("v" + version) is None:                        # main has moved, the draft was not published
         return {"mode": "publish", "version": version, "commit": source}
-    commit = git("log", "--first-parent", "--no-merges", "-1", "--format=%H", source + "..origin/dev", "--", "VERSION", "CHANGELOG.md")
-    if commit and approved(commit, version, source):
-        return {"mode": "publish", "version": version_at(commit), "commit": commit}
+    touched = git("log", "--first-parent", "--no-merges", "--format=%H", source + "..origin/dev", "--", "VERSION", "CHANGELOG.md")
+    for commit in touched.splitlines():                              # newest first
+        if approved(commit, version, source):
+            return {"mode": "publish", "version": version_at(commit), "commit": commit}
+        if git("show", commit + ":VERSION") != git("show", commit + "^:VERSION"):
+            break                                                    # what came before is no longer what dev asks for
     return {"mode": "prepare", "version": version, "commit": source}
 
 
@@ -189,6 +204,8 @@ def state():
 def parse_title(title):
     """(kind, scope, breaking, text) of a pull request title; a title without a known type is `other`, whole."""
     title = re.sub(r"[\x00-\x1f\x7f]+", " ", title).strip()
+    if REVERT_RX.match(title):
+        return "release", None, False, title
     m = TITLE_RX.match(title)
     if not m or m.group(1) not in HIDDEN + tuple(k for k, _h in SECTIONS):
         return "other", None, False, title
@@ -198,10 +215,10 @@ def parse_title(title):
 def changes_between(since, until):
     """One dict per pull request merged into dev after `since`, up to `until`, oldest first (dev's merges of main are left out)."""
     out, repo, outsiders = [], slug(), {}
-    for line in reversed(git("log", "--first-parent", "--no-merges", "--format=%s", since + ".." + until).splitlines()):
-        m = NUMBER_RX.search(line)
-        title, number, thanks = NUMBER_RX.sub("", line), m and int(m.group(1)), None
-        pull = gh("repos/%s/pulls/%d" % (repo, number), missing_ok=True) if number else None
+    for line in reversed(git("log", "--first-parent", "--no-merges", "--format=%H %s", since + ".." + until).splitlines()):
+        commit, _, subject = line.partition(" ")
+        pull, thanks = pull_of(commit, subject), None
+        title, number = NUMBER_RX.sub("", subject), pull and pull["number"]
         if pull:
             title = pull["title"]
             user = pull.get("user") or {}
@@ -228,8 +245,9 @@ def bump(version, changes):
 
 
 def literal(text):
-    """A title as plain Markdown text: no link, image or HTML of its own. Code in backticks stays code."""
+    """A title as plain Markdown text: no link, image or HTML of its own. Code in backticks stays code, and a URL becomes code."""
     parts = re.split(r"(`[^`]+`)", text)
+    parts = [q for i, p in enumerate(parts) for q in ([p] if i % 2 else re.split(r"(`[^`]+`)", URL_RX.sub(lambda m: "`%s`" % m.group(0), p)))]
     return "".join(p if i % 2 else re.sub(r"([\\`*\[\]])", r"\\\1", p.replace("&", "&amp;").replace("<", "&lt;"))
                    for i, p in enumerate(parts))
 
@@ -401,6 +419,7 @@ def prepare(asked, push):
     if not version:
         for pull in open_release_pulls() if push else ():            # its changes were retitled to types that make no release
             gh("-X", "PATCH", "repos/%s/pulls/%d" % (repo, pull["number"]), data={"state": "closed"})
+        if push and git("ls-remote", "--heads", "origin", "refs/heads/" + NEXT):
             git("push", "--quiet", "--no-follow-tags", "origin", "--delete", NEXT)
         return "Nothing to release: no change since v%s that a user would notice." % old
     if not VERSION_RX.fullmatch(version) or release_check.vkey(version) <= release_check.vkey(old):
@@ -425,8 +444,10 @@ def prepare(asked, push):
         "Updated" if push else "Dry run:", version, commit[:12], notes)
 
 
-def move_branches(tag, main, stable, key):
-    """The one atomic push. dev may have moved on since X: its commit is made again, at most three times."""
+def move_branches(now, main, stable, key):
+    """The one atomic push. When dev has moved since it was read, the push is refused as a whole: then the release must still be
+    the one that waits (it may have been reverted), and the commit for dev is made again. At most three times."""
+    tag = "v" + now["version"]
     was = (rev("origin/main"), rev("origin/stable"))
     for attempt in range(3):
         dev = rev("origin/dev")
@@ -439,6 +460,8 @@ def move_branches(tag, main, stable, key):
         fetch()
         if rev("origin/dev") == dev or (rev("origin/main"), rev("origin/stable")) != was:
             break
+        if state() != now:
+            raise Failed("dev has changed while v%s was published, and it does not wait any more: nothing moved" % now["version"])
     raise Failed("the push of main, stable, %s and dev was refused and nothing moved:\n%s" % (tag, r.stderr.strip()[-1500:]))
 
 
@@ -470,8 +493,10 @@ def draft_release(tag, version, stable):
     raise Failed("GitHub does not show the draft of %s with its ZIP" % tag)
 
 
-def publish(push):
+def publish(expected, push):
     now = state()
+    if expected and expected != now["version"]:
+        raise Failed("v%s is not the release that waits (any more): run the workflow again" % expected)
     if now["mode"] != "publish":
         return "Nothing to publish: v%s is out." % now["version"]
     version, source, tag = now["version"], now["commit"], "v" + now["version"]
@@ -490,7 +515,7 @@ def publish(push):
         return "Dry run: v%s, stable %s. Nothing is pushed." % (version, stable[:12])
     draft = draft_release(tag, version, stable)
     if not moved:
-        move_branches(tag, main, stable, key)
+        move_branches(now, main, stable, key)
     gh("-X", "PATCH", "repos/%s/releases/%d" % (slug(), draft), data={"draft": False, "make_latest": "true"})
     return "Published v%s: https://github.com/%s/releases/tag/%s" % (version, slug(), tag)
 
@@ -520,7 +545,9 @@ def main(argv=None):
     p = sub.add_parser("prepare")
     p.add_argument("--version", default="", metavar="X.Y.Z", help="this version instead of the one from the titles")
     p.add_argument("--push", action="store_true")
-    sub.add_parser("publish").add_argument("--push", action="store_true")
+    p = sub.add_parser("publish")
+    p.add_argument("--version", default="", metavar="X.Y.Z", help="fail unless this is the release that waits, or is out")
+    p.add_argument("--push", action="store_true")
     sub.add_parser("rehearse")
     a = ap.parse_args(argv)
     try:
@@ -534,7 +561,7 @@ def main(argv=None):
         elif a.command == "prepare":
             report(prepare(a.version.strip(), a.push))
         elif a.command == "publish":
-            report(publish(a.push))
+            report(publish(a.version.strip(), a.push))
         else:
             report(rehearse())
     except Failed as exc:

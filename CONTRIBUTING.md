@@ -137,11 +137,11 @@ Nobody edits a version or writes release notes by hand. `.github/workflows/relea
 | `main` | one commit per release, the same files as `dev` at that release | the release workflow only |
 | `stable` | one commit per release with the install tree (`tools/ship.json`): no `tests/`, `tools/` or `shared/`. Every install command names it or its tag | the release workflow only |
 
-Each commit on `main` and `stable` is authored by Localazy and signed. The workflow first pushes it to a temporary branch and goes on only when GitHub shows it as verified. Its two keys (one may change these branches, one signs) are in the environment `release`, which only workflows on `dev` can use.
+Each commit on `main` and `stable` is authored by Localazy and signed. The workflow first pushes it to a temporary branch and goes on only when GitHub shows it as verified. Its two keys (one may change these branches and `release/*`, one signs) are in the environment `release`, which only workflows on `dev` can use.
 
 - **A line of the notes is wrong**: edit the title of that merged pull request, then run the `release` workflow again (Actions, **release**, **Run workflow**, branch `dev`; the button is there once `main` has the workflow, so from the first release made this way).
 - **Another version number**: run the workflow with the version you want. The next merge into `dev` goes back to the number from the titles, so do it right before you merge.
-- **A run failed**: fix the cause and run the workflow again. It reads what is already published and does the rest. To give up on an approved release instead, merge a pull request that sets `VERSION` back: the next release takes in everything.
+- **A run failed**: fix the cause and run the workflow again. It reads what is already published and does the rest. To give up on an approved release that is not out yet, revert its pull request (the **Revert** button) and merge that: the next release takes in everything.
 - **A check of the flow without a release**: run the workflow with **rehearse**. It signs two candidates on temporary branches, lets GitHub verify them and publishes nothing. It also runs by itself when the flow changed.
 - **On your machine**: `python3 tools/release.py prepare` shows the next version and its notes and pushes nothing (it needs `GITHUB_REPOSITORY` and the GitHub CLI).
 
