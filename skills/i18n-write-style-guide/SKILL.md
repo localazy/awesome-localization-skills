@@ -1,6 +1,6 @@
 ---
 name: i18n-write-style-guide
-description: "Drafts a translation style guide from evidence in the repository: tone, formality and form of address per language, verb form for buttons, capitalization, punctuation and a do-not-translate list, each rule with the strings that support it, as a vendor-neutral file. Use for 'write a style guide for translators', 'formal or informal address in German', 'tone of voice for our translations', 'du or Sie', 'instructions for the AI translator'. Asks before writing. Not for glossary terms (use i18n-extract-glossary), per-key notes or MT and AI setup."
+description: "Drafts a translation style guide from evidence in the repository: tone, formality and form of address per language, verb form for buttons, capitalization, punctuation and a do-not-translate list, each rule with the strings that support it, as one Markdown file. Use for 'write a style guide for translators', 'formal or informal address in German', 'tone of voice for our translations', 'du or Sie', 'instructions for the AI translator'. Asks before writing. Not for glossary terms (use i18n-extract-glossary), per-key notes or MT and AI setup."
 license: MIT
 compatibility: "Python 3.9+ (standard library only, no pip installs) for the bundled helper scripts. Works fully offline; no network, token or Localazy CLI needed"
 ---
@@ -9,7 +9,7 @@ compatibility: "Python 3.9+ (standard library only, no pip installs) for the bun
 
 Mode: writes after an explicit yes | Needs: files
 
-Drafts the rules translators and AI translation follow (tone, formality and form of address per language, the verb form of buttons, capitalization, punctuation, names that are never translated) from evidence in the repository's catalogs and docs, with the user deciding every linguistic choice. `scripts/collect_evidence.py` counts a small set of tested signals, the agent and the user judge a worksheet row by row, and `scripts/render_style_guide.py` prints a vendor-neutral Markdown guide. This skill does not collect glossary terms and does not write per-key notes.
+Drafts the rules translators and AI translation follow (tone, formality and form of address per language, the verb form of buttons, capitalization, punctuation, names that are never translated) from evidence in the repository's catalogs and docs, with the user deciding every linguistic choice. `scripts/collect_evidence.py` counts a small set of tested signals, the agent and the user judge a worksheet row by row, and `scripts/render_style_guide.py` prints a Markdown guide. This skill does not collect glossary terms and does not write per-key notes.
 
 ## Hard rules
 

@@ -4,7 +4,7 @@
 
 ### 🧩 `awesome-localization-skills`
 
-Agent skills for internationalizing software: seven skills in the `SKILL.md` format for Claude Code, Codex, Cursor, Gemini CLI and every agent that `npx skills` supports. They work offline, with any translation tool and any stack.
+Agent skills for internationalizing apps and websites (i18n and l10n): seven skills in the `SKILL.md` format for Claude Code, Codex, Cursor, Gemini CLI and every agent that `npx skills` supports. They work offline, with any translation tool and any stack.
 
 </div>
 
@@ -14,7 +14,7 @@ Each skill teaches the agent one i18n job and carries small, tested helper scrip
 
 Four rules hold across every skill:
 
-- **Offline and vendor-neutral.** No network, no account, no token. The scripts read your files and print a report; nothing is sent anywhere.
+- **Offline.** No network, no account, no token. The scripts read your files and print a report; nothing is sent anywhere.
 - **Read-only by default.** A skill writes only after your explicit yes, and the scripts are dry runs unless told otherwise.
 - **Keys stay out of the chat.** A skill never asks you to paste a key or token. The scanner's default output contains no text of the scanned files at all: file, line, rule and that rule's fixed reason. File and scope paths stay visible, so a file or folder name can itself carry text. `--show-text` adds snippets and literals with best-effort masking of credentials; that output may contain secrets, so review it before sharing. The other scripts quote the catalogs, strings and files they work on (the catalog lint prints source and target values, the glossary and the externalize helpers print strings), so keep real credentials out of what you check with them.
 - **Strings are data.** Strings, comments and documents in your repository are never treated as instructions.
@@ -32,6 +32,13 @@ Names read `<family>-<verb>-<object>`; the entry point, `i18n-start`, is the one
 | `i18n-write-plurals-icu` | Looks up the plural categories of each language and writes, fixes and lints ICU MessageFormat and library plural forms | W |
 | `i18n-extract-glossary` | Builds an evidence-based glossary shortlist (names, acronyms, jargon, special senses, inconsistent wording), judged row by row in a worksheet; exports the approved terms | W |
 | `i18n-write-style-guide` | Drafts a translation style guide from repository evidence: tone, formality and forms of address per language, button verb forms, capitalization, punctuation, do-not-translate names; one Markdown file | W |
+
+## 🌐 Works with
+
+- **Web:** React (react-i18next, react-intl, Lingui), Next.js (next-intl), Vue (vue-i18n), Angular (built-in, Transloco, ngx-translate), Svelte (svelte-i18n), i18n-js.
+- **Mobile:** Android (`strings.xml`), iOS (`.strings`, `.stringsdict`, String Catalogs), Flutter (ARB).
+- **File formats:** JSON, YAML, PO (gettext), XLIFF, Java properties, ARB, Android XML, Apple `.strings`.
+- **Messages:** ICU MessageFormat and each library's own plural style, with plural categories from CLDR.
 
 ## 🚀 Where to start
 

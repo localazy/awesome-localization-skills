@@ -207,7 +207,7 @@ class DisplayLimitTests(unittest.TestCase):
 
     def test_the_limits_and_the_real_manifests(self):
         cm = load("check_manifests")
-        ok = {"displayName": "i18n skills by Localazy", "interface": {"displayName": "x" * 30, "shortDescription": "Vendor-neutral i18n skills",
+        ok = {"displayName": "i18n skills by Localazy", "interface": {"displayName": "x" * 30, "shortDescription": "i18n skills for coding agents",
                                                                     "defaultPrompt": ["p" * 128, "q", "r"]}}
         self.assertEqual(cm.display_errors("m.json", ok), [])
         bad = {"displayName": "y" * 31, "interface": {"shortDescription": "z" * 31, "defaultPrompt": ["a", "b", "c", "d" * 129]}}

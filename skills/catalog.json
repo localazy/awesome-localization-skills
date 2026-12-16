@@ -316,7 +316,7 @@
       "family": "i18n",
       "verb": "write",
       "object": "style-guide",
-      "summary": "Draft a style guide from repository evidence (tone, formality and form of address per language, verb form, capitalization, punctuation, do-not-translate list) in a judged worksheet; write a vendor-neutral Markdown file and, on request, Localazy style guide fields",
+      "summary": "Draft a style guide from repository evidence (tone, formality and form of address per language, verb form, capitalization, punctuation, do-not-translate list) in a judged worksheet; write a Markdown file and, on request, Localazy style guide fields",
       "mode": "writes-after-confirm",
       "needs": [
         "files"

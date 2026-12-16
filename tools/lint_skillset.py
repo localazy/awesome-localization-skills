@@ -328,7 +328,7 @@ def check_journey(cat, rep):
         elif v == 0 and n != router:
             rep.error("journey", n, "journey_stage 0 (every stage) is reserved for the router %s" % router)
         elif n.startswith("i18n-") and v not in (1, 2, 3):
-            rep.error("journey", n, "an i18n-* skill belongs to stage 1, 2 or 3 (vendor-neutral output), not %d" % v)
+            rep.error("journey", n, "an i18n-* skill belongs to stage 1, 2 or 3, not %d" % v)
 
 
 def check_generated_inputs(cat, rep):

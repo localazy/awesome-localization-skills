@@ -1,7 +1,7 @@
 {
   "name": "i18n-skills",
   "version": "1.1.1",
-  "description": "Vendor-neutral i18n skills for AI coding agents: start with a health check of the repository, find strings that break translation, move hard-coded text into catalogs, lint translated catalogs, write plurals and ICU messages, extract a glossary and draft a translation style guide. They work offline with any translation tool; the helper scripts are standard-library Python.",
+  "description": "Agent skills for internationalizing apps and websites: start with a health check of the repository, find strings that break translation, move hard-coded text into catalogs, lint translated catalogs, write plurals and ICU messages, extract a glossary and draft a translation style guide. They work offline with any translation tool; the helper scripts are standard-library Python.",
   "author": {
     "name": "Localazy",
     "url": "https://localazy.com"
@@ -22,8 +22,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "i18n skills by Localazy",
-    "shortDescription": "Vendor-neutral i18n skills",
-    "longDescription": "Vendor-neutral i18n skills for AI coding agents: start with a health check of the repository, find strings that break translation, move hard-coded text into catalogs, lint translated catalogs, write plurals and ICU messages, extract a glossary and draft a translation style guide. They work offline with any translation tool; the helper scripts are standard-library Python.",
+    "shortDescription": "i18n skills for coding agents",
+    "longDescription": "Agent skills for internationalizing apps and websites: start with a health check of the repository, find strings that break translation, move hard-coded text into catalogs, lint translated catalogs, write plurals and ICU messages, extract a glossary and draft a translation style guide. They work offline with any translation tool; the helper scripts are standard-library Python.",
     "developerName": "Localazy",
     "category": "Developer Tools",
     "capabilities": [

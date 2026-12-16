@@ -1,12 +1,22 @@
-# never commit keys or caches
-# a test fixture with one of these names is stored as _fx_<name> (tests/_kit/fixture_tree.py; lint rule fixtures-tracked)
+# Secrets. A fixture with one of these names is stored as _fx_<name> (tests/_kit/fixture_tree.py; lint rule fixtures-tracked).
 localazy.keys.json
 .env
 .env.*
+
+# Python bytecode and environments (tools/build_release.py and lint_skillset.py treat these as caches).
 __pycache__/
 *.pyc
-.DS_Store
 .venv/
+
+# OS and editor files.
+.DS_Store
 *.swp
+.idea/
+.vscode/
+
+# Local agent state.
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
 *.log
-node_modules/
