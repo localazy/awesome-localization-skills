@@ -1,6 +1,7 @@
 """Tests for tools/release.py (stdlib, git): the titles, the notes and the version; then whole releases in a small repository
 made of this one's own files, with a local bare repository as the remote and a stand-in for `gh` that answers from a JSON file.
-The stand-in calls a commit verified when the object in the remote carries a signature. Git rules are exercised, GitHub's are not."""
+The stand-in makes the commits the tool asks GitHub for in that remote, on no branch, with a made-up signature. Git rules are
+exercised, GitHub's are not."""
 import sys
 sys.dont_write_bytecode = True
 import importlib.util
@@ -64,24 +65,22 @@ if tail.startswith("collaborators/"): done({"permission": s["permissions"].get(t
 if tail.startswith("releases/tags/"): done(s["releases"][tail[14:]]) if tail[14:] in s["releases"] else done(**missing)
 if tail.startswith("releases?"): done(s["drafts"] + list(s["releases"].values()))
 if tail.startswith("commits/") and tail.endswith("/pulls"): done([p for p in s["pulls"].values() if p["merge_commit_sha"] == tail[8:-6]])
-if tail.startswith("commits/"):
-    raw = git("cat-file", "commit", tail[8:])
-    if raw.returncode: done(code=1, err="gh: No commit found (HTTP 422)")
-    s["judged"].append([tail[8:], git("for-each-ref", "--format=%%(refname)", "refs/heads/release").stdout.split()])
-    signed = "\ngpgsig " in raw.stdout and not s.get("no_key")
-    done({"commit": {"verification": {"verified": signed, "reason": "valid" if signed else "unknown_key"}},
-          "author": {"login": "localazy-team" if "<team@localazy.com>" in raw.stdout else None}})
+if method == "POST" and tail == "git/commits":
+    if set(data) != {"message", "tree", "parents"}: done(code=1, err="GitHub signs no commit that names its author")
+    s["made"].append(git("for-each-ref", "--format=%%(refname)", "refs/heads/release").stdout.split())
+    if s.get("late"): s["late"] -= 1; done(code=1, err="gh: Tree SHA does not exist (HTTP 422)")
+    if any(git("cat-file", "-e", name).returncode for name in [data["tree"] + "^{tree}"] + data["parents"]):
+        done(code=1, err="gh: Tree SHA does not exist (HTTP 422)")
+    who = s.get("bot", "localazy-bot[bot] <150278259+localazy-bot[bot]@users.noreply.github.com>")
+    tree = git("rev-parse", data["parents"][0] + "^{tree}").stdout.strip() if s.get("other_tree") else data["tree"]
+    raw = ["tree " + tree] + ["parent " + p for p in data["parents"]] + ["author %%s 1 +0000" %% who, "committer GitHub <noreply@github.com> 1 +0000"]
+    raw += [] if s.get("unsigned") else ["gpgsig made-up"]
+    r = subprocess.run(["git", "-C", s["remote"], "hash-object", "-t", "commit", "-w", "--stdin"], stdout=subprocess.PIPE,
+                       input=("\n".join(raw) + "\n\n" + data["message"] + "\n").encode("utf-8"), check=True)
+    done({"sha": r.stdout.decode().strip(), "author": {"email": who.split("<")[1][:-1]},
+          "verification": {"verified": not s.get("unsigned"), "reason": "unsigned" if s.get("unsigned") else "valid"}})
 done(code=1, err="unexpected call " + url)
 ''' % sys.executable
-
-
-def can_sign():
-    """git 2.34 or newer and ssh-keygen: what an SSH signature needs."""
-    try:
-        words = subprocess.run(["git", "--version"], stdout=subprocess.PIPE, universal_newlines=True).stdout.split()
-        return bool(shutil.which("ssh-keygen")) and tuple(int(n) for n in words[2].split(".")[:2]) >= (2, 34)
-    except (OSError, ValueError, IndexError):
-        return False
 
 
 class Titles(unittest.TestCase):
@@ -124,13 +123,12 @@ class Titles(unittest.TestCase):
         self.assertTrue(linked.endswith("Old.\n\n[1.2.0]: u2\n[1.0.0]: u0\n"), linked)
 
 
-@unittest.skipUnless(can_sign(), "an SSH signature needs git 2.34 and ssh-keygen")
 class Releases(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="release-test-")
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.remote, self.work = os.path.join(self.tmp, "remote.git"), os.path.join(self.tmp, "work")
-        self.state_file, key = os.path.join(self.tmp, "gh.json"), os.path.join(self.tmp, "key")
+        self.state_file = os.path.join(self.tmp, "gh.json")
         os.makedirs(os.path.join(self.tmp, "bin"))
         gh = os.path.join(self.tmp, "bin", "gh")
         with open(gh, "w", encoding="utf-8") as fh:
@@ -138,12 +136,10 @@ class Releases(unittest.TestCase):
         os.chmod(gh, 0o755)
         self.env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull, GIT_CONFIG_NOSYSTEM="1", HOME=self.tmp,
                         PATH=os.path.join(self.tmp, "bin") + os.pathsep + os.environ["PATH"], GITHUB_REPOSITORY="o/r",
-                        GH_STATE=self.state_file, RELEASE_SIGNING_KEY_FILE=key, RELEASE_WAIT="0", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t.invalid",
+                        GH_STATE=self.state_file, RELEASE_WAIT="0", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t.invalid",
                         GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t.invalid")
         for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY"):
             self.env.pop(name, None)
-        subprocess.run(["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", key], check=True)
-        os.remove(key + ".pub")                                      # the workflow has the private half only
         seed = os.path.join(self.tmp, "seed")
         for name in FILES:
             src, dst = os.path.join(ROOT, name), os.path.join(seed, name)
@@ -165,7 +161,8 @@ class Releases(unittest.TestCase):
         self.git(seed, "commit", "-q", "-m", "install tree")
         self.git(seed, "tag", "v" + self.old)
         self.git(self.tmp, "clone", "-q", "--bare", seed, self.remote)
-        self.save({"remote": self.remote, "assets": self.tmp, "calls": [], "judged": [], "open": [], "pulls": {}, "drafts": [],
+        self.git(self.remote, "config", "uploadpack.allowAnySHA1InWant", "true")     # as GitHub: a commit on no branch can be fetched
+        self.save({"remote": self.remote, "assets": self.tmp, "calls": [], "made": [], "open": [], "pulls": {}, "drafts": [],
                    "permissions": {"member": "write"}, "releases": {"v" + self.old: {"tag_name": "v" + self.old}}})
         major, minor, patch = (int(n) for n in self.old.split("."))
         self.minor, self.patch = "%d.%d.0" % (major, minor + 1), "%d.%d.%d" % (major, minor, patch + 1)
@@ -272,8 +269,8 @@ class Releases(unittest.TestCase):
         self.assertEqual(json.loads(self.show("release/next:.codex-plugin/plugin.json"))["version"], self.minor)
         self.assertIn("Pinned: o/r@v%s, not v%s.5." % (self.minor, self.old), self.show("release/next:README.md"))
         notes = rel.section_of(self.show("release/next:CHANGELOG.md") + "\n", self.minor)
-        self.assertEqual(notes, "### ✨ New\n\n- **i18n-start:** report more ([#2](https://github.com/o/r/pull/2)). Thanks to @stranger!\n\n"
-                                "### 📝 Docs\n\n- a clearer title ([#3](https://github.com/o/r/pull/3))\n")
+        self.assertEqual(notes, "### ✨ Features\n\n- **i18n-start:** report more ([#2](https://github.com/o/r/pull/2)). Thanks to @stranger!\n\n"
+                                "### 📚 Documentation\n\n- a clearer title ([#3](https://github.com/o/r/pull/3))\n")
         self.assertIn("\n[%s]: https://github.com/o/r/releases/tag/v%s\n[%s]: " % (self.minor, self.minor, self.old),
                       self.show("release/next:CHANGELOG.md"))
         pull = self.state()["open"][0]
@@ -289,12 +286,12 @@ class Releases(unittest.TestCase):
         self.assertEqual(refs["refs/tags/v" + self.minor], stable)
         self.assertFalse([r for r in refs if "candidate" in r])
         self.assertEqual(self.git(self.remote, "log", "--format=%an|%ae|%cn|%s", "main"),
-                         "Localazy|team@localazy.com|Localazy|🚀 release: %s\nt|t@t.invalid|t|first" % self.minor)
+                         "%s|%s|GitHub|🚀 release: %s\nt|t@t.invalid|t|first" % (rel.BOT + (self.minor,)))
         self.assertEqual(self.git(self.remote, "rev-parse", "main^{tree}"), self.git(self.remote, "rev-parse", source + "^{tree}"))
         self.assertEqual(self.git(self.remote, "rev-parse", "dev^1", "dev^2"), later + "\n" + main)
         self.assertEqual(self.git(self.remote, "rev-parse", "dev^{tree}"), self.git(self.remote, "rev-parse", later + "^{tree}"))
         for commit in (main, stable, dev):
-            self.assertIn("gpgsig -----BEGIN SSH SIGNATURE-----", self.git(self.remote, "cat-file", "commit", commit))
+            self.assertIn("\ngpgsig ", self.git(self.remote, "cat-file", "commit", commit))
         names = self.git(self.remote, "ls-tree", "-r", "--name-only", "stable").splitlines()
         self.assertIn("skills/i18n-start/SKILL.md", names)
         self.assertFalse([n for n in names if n.startswith("tools/")])
@@ -346,17 +343,28 @@ class Releases(unittest.TestCase):
         self.prepared()
         source, before = self.merge_release_pull(), self.refs()
         self.assertIn("Nothing is pushed", self.tool("publish", at=source))
-        self.assertEqual((self.refs(), self.state()["judged"]), (before, []))
+        self.assertEqual((self.refs(), self.state()["made"]), (before, []))
 
-    def test_a_commit_github_does_not_verify_stops_everything(self):
+    def test_a_commit_that_is_not_verified_not_the_bots_or_not_as_asked_stops_everything(self):
         self.prepared()
         source, before = self.merge_release_pull(), self.refs()
-        self.save(dict(self.state(), no_key=True))
-        self.assertIn("Is the public half of the signing key on that account", self.tool("publish", "--push", at=source, code=1))
+        for wrong, message in (({"unsigned": True}, "reason: unsigned"), ({"bot": "Someone <someone@example.com>"}, "author: someone@example.com"),
+                               ({"other_tree": True}, "has other files or parents")):
+            clean = self.state()
+            self.save(dict(clean, **wrong))
+            self.assertIn(message, self.tool("publish", "--push", at=source, code=1))
+            self.assertEqual(self.refs(), before)
+            self.assertEqual((self.state()["drafts"], "v" + self.minor in self.state()["releases"]), ([], False))
+            self.save(clean)
+
+    def test_a_tree_github_does_not_know_yet_is_waited_for(self):
+        self.prepared()
+        source, before = self.merge_release_pull(), self.refs()
+        self.save(dict(self.state(), late=99))
+        self.assertIn("Tree SHA does not exist", self.tool("publish", "--push", at=source, code=1))
         self.assertEqual(self.refs(), before)
-        self.assertNotIn("v" + self.minor, self.state()["releases"])
-        del self.env["RELEASE_SIGNING_KEY_FILE"]
-        self.assertIn("never pushed unsigned", self.tool("publish", "--push", at=source, code=1))
+        self.save(dict(self.state(), late=2))
+        self.assertIn("Published", self.tool("publish", "--push", at=source))
 
     def test_a_version_changed_by_hand_publishes_nothing_and_loses_no_note(self):
         self.prepared()
@@ -518,7 +526,7 @@ class Releases(unittest.TestCase):
         refs = self.refs()
         self.assertEqual(self.show("main:VERSION"), self.minor)
         self.merge(6, "🐛 fix: a later fix", {"GEMINI.md": "# later\n"})
-        self.save(dict(self.state(), no_publish=False))
+        self.save(dict(self.state(), no_publish=False, no_upload=True))      # the draft that is there is used, not made again
         self.assertIn("mode=publish\nversion=" + self.minor, self.tool("state"))
         self.tool("publish", "--push", at=source)
         self.assertEqual({k: v for k, v in self.refs().items() if k != "refs/heads/dev"}, {k: v for k, v in refs.items() if k != "refs/heads/dev"})
@@ -537,6 +545,17 @@ class Releases(unittest.TestCase):
         self.assertIn("Published", self.tool("publish", "--push", at=source))
         self.assertEqual(self.git(self.remote, "rev-parse", "dev^1", "dev^2"), late + "\n" + self.refs()["refs/heads/main"])
 
+    def test_a_push_whose_answer_is_lost_still_counts(self):
+        self.prepared()
+        source, hook = self.merge_release_pull(), os.path.join(self.remote, "hooks", "reference-transaction")
+        os.makedirs(os.path.dirname(hook), exist_ok=True)
+        with open(hook, "w", encoding="utf-8") as fh:
+            fh.write('#!/bin/sh\nif [ "$1" = committed ] && grep -q refs/heads/main; then touch lost; kill -9 $PPID; fi\n')
+        os.chmod(hook, 0o755)
+        self.assertIn("Published v" + self.minor, self.tool("publish", "--push", at=source))
+        self.assertTrue(os.path.exists(os.path.join(self.remote, "lost")))
+        self.assertEqual(self.show("main:VERSION"), self.minor)
+
     def test_a_refused_push_moves_nothing(self):
         self.prepared()
         source, before = self.merge_release_pull(), self.refs()
@@ -548,12 +567,14 @@ class Releases(unittest.TestCase):
         self.assertIn("nothing moved", self.tool("publish", "--push", at=source, code=1))
         self.assertEqual(self.refs(), before)
 
-    def test_the_rehearsal_only_borrows_two_branches(self):
+    def test_the_rehearsal_only_borrows_one_branch(self):
         before = self.refs()
         self.assertIn("Rehearsal passed", self.tool("rehearse"))
         self.assertEqual(self.refs(), before)
-        judged = self.state()["judged"]
-        self.assertEqual([seen for _c, seen in judged], [["refs/heads/release/candidate-main", "refs/heads/release/candidate-stable"]] * 2)
+        self.assertEqual(self.state()["made"], [["refs/heads/release/candidate-stable"]] * 2 + [[]])
+        self.save(dict(self.state(), unsigned=True))
+        self.assertIn("did not make a verified commit", self.tool("rehearse", code=1))
+        self.assertEqual(self.refs(), before)
 
 
 if __name__ == "__main__":

@@ -4,16 +4,16 @@ Thank you for helping. Bug reports, fixes, new test cases and new skills are all
 
 ## Pull requests go to `dev`
 
-`main` holds only published releases: every commit there is one signed Localazy release, and it is what people see and install. New work goes into `dev`: [open a pull request against `dev`](https://github.com/localazy/skills/compare/dev...). If you open one against `main`, a bot moves it to `dev` for you; you may start your branch from either.
+`main` holds only published releases: every commit there is one release, and it is what people see and install. New work goes into `dev`: [open a pull request against `dev`](https://github.com/localazy/skills/compare/dev...). If you open one against `main`, a bot moves it to `dev` for you; you may start your branch from either.
 
 The title of your pull request becomes a line of the release notes, so write it for the people who use the skills: `✨ feat(i18n-start): report the languages each environment ships`. The emoji and the skill in brackets are optional.
 
 | Type | Use it for | In the notes |
 |---|---|---|
-| `feat` | something new | ✨ New |
-| `fix` | something that was wrong | 🐛 Fixes |
-| `perf` | the same, faster | ⚡ Faster |
-| `docs` | README, references | 📝 Docs |
+| `feat` | something new | ✨ Features |
+| `fix` | something that was wrong | 🐛 Bug Fixes |
+| `perf` | the same, faster | ⚡️ Performance |
+| `docs` | README, references | 📚 Documentation |
 | `build`, `chore`, `ci`, `refactor`, `style`, `test` | nothing a user notices | left out |
 
 A `!` before the colon (`feat!:`) marks a change that breaks something for users. Any other title is listed as it is, so do not worry about it: a maintainer can edit the title. If you are not on the Localazy team, the notes thank you by name.
@@ -137,12 +137,12 @@ Nobody edits a version or writes release notes by hand. `.github/workflows/relea
 | `main` | one commit per release, the same files as `dev` at that release | the release workflow only |
 | `stable` | one commit per release with the install tree (`tools/ship.json`): no `tests/`, `tools/` or `shared/`. Every install command names it or its tag | the release workflow only |
 
-Each commit on `main` and `stable` is authored by Localazy and signed. The workflow first pushes it to a temporary branch and goes on only when GitHub shows it as verified. Its two keys (one may change these branches and `release/*`, one signs) are in the environment `release`, which only workflows on `dev` can use.
+From 1.2.0 on, each release commit on `main` and `stable` is authored by localazy-bot, as in the other Localazy repositories. GitHub makes and signs it when the workflow asks for it, and nothing is published unless GitHub calls it verified. The bot cannot move these branches: only the deploy key in the environment `release` can, and only workflows on `dev` can use that environment.
 
 - **A line of the notes is wrong**: edit the title of that merged pull request, then run the `release` workflow again (Actions, **release**, **Run workflow**, branch `dev`; the button is there once `main` has the workflow, so from the first release made this way).
 - **Another version number**: run the workflow with the version you want. The next merge into `dev` goes back to the number from the titles, so do it right before you merge.
 - **A run failed**: fix the cause and run the workflow again. It reads what is already published and does the rest. To give up on an approved release that is not out yet, revert its pull request (the **Revert** button) and merge that: the next release takes in everything.
-- **A check of the flow without a release**: run the workflow with **rehearse**. It signs two candidates on temporary branches, lets GitHub verify them and publishes nothing. It also runs by itself when the flow changed.
+- **A check of the flow without a release**: run the workflow with **rehearse**. GitHub makes and signs the commits of a release, on no branch, and nothing is published. It also runs by itself when the flow changed.
 - **On your machine**: `python3 tools/release.py prepare` shows the next version and its notes and pushes nothing (it needs `GITHUB_REPOSITORY` and the GitHub CLI).
 
 Claude Code users receive an update only when `version` changes. Marketplace entries carry no `version` of their own (the plugin manifest wins, and a second copy would drift). Keep each `SKILL.md` frontmatter to the standard keys (`name`, `description`, optional `license`, `compatibility`, `metadata`, `allowed-tools`) and valid strict YAML. The title of a pull request that renames or removes a skill says so and carries a `!`, because it breaks what people installed.

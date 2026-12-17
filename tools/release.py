@@ -4,10 +4,10 @@
   python3 tools/release.py state                 # what is due: prepare or publish, the version and its commit
   python3 tools/release.py prepare [--version X.Y.Z] [--push]   # the release pull request: version, notes, manifests
   python3 tools/release.py publish [--version X.Y.Z] [--push]   # main, stable, the tag, dev and the GitHub Release
-  python3 tools/release.py rehearse              # push two signed candidates to temporary branches, check them, delete them
+  python3 tools/release.py rehearse              # let GitHub make and sign the commits of a release, and move nothing
 
 Without --push, prepare and publish build everything, print it and change nothing outside this clone. `rehearse` always
-pushes: only the two temporary branches, never main, stable, dev or a tag.
+pushes: only the temporary branch, never main, stable, dev or a tag.
 
 Branches: work is squash-merged into `dev`. `main` holds one commit per release (the files of `dev` at that release) and
 `stable` one commit per release with the install tree (tools/build_release.py); the tag v<VERSION> sits on `stable`.
@@ -29,16 +29,16 @@ publish  Runs in a checkout of X, the squash of the release pull request. Makes
            M  on main:    the tree of X, one parent (main)
            S  on stable:  the install tree built from X, one parent (stable)
            B  on dev:     the tree of dev unchanged, parents dev and M, so a branch made from main gives a clean pull request
-         all by AUTHOR and signed with the SSH key in the file that RELEASE_SIGNING_KEY_FILE names. M and S first go to
-         temporary branches: unless GitHub calls both verified and attributes them to LOGIN, nothing else is pushed. Then the
-         GitHub Release is made as a draft, with the notes and the Codex ZIP. Then one atomic push moves main, stable, the tag
-         and dev together, or none of them. Last, the draft is published: the one step that can be left over.
+         all by BOT, as in the other Localazy repositories. GitHub makes and signs them itself, asked through its API with the
+         token of the bot; that moves no branch. Unless it calls each one verified, nothing is pushed. Once M and S are there,
+         the GitHub Release is made as a draft, with the notes and the Codex ZIP. Then one atomic push moves main, stable, the
+         tag and dev together, or none of them. Last, the draft is published: the one step that can be left over.
 
 Every command reads the state again before it changes anything, and publish once more whenever dev has moved during its push,
 so an old job that is run again, or a release that is reverted at the last moment, publishes nothing. `--version` is what the
 workflow decided on: publish fails when that is not the release that waits (any more), unless it is out already.
 The repository is GITHUB_REPOSITORY (OWNER/NAME); `gh` reads its token from GH_TOKEN. Never pushes by force except to
-`release/next` and the two temporary branches, which belong to this tool. RELEASE_WAIT: seconds between two looks at GitHub (3).
+`release/next` and the temporary branch, which belong to this tool. RELEASE_WAIT: seconds between two looks at GitHub (3).
 Exit codes: 0 done (or nothing to do), 1 a check failed, 2 usage error or something it could not read.
 """
 import sys
@@ -58,11 +58,9 @@ sys.path.insert(0, TOOLS)
 import check_manifests  # noqa: E402
 import release_check  # noqa: E402
 
-AUTHOR = ("Localazy", "team@localazy.com")
-LOGIN = "localazy-team"                          # the GitHub account of AUTHOR: it holds the public half of the signing key
 BOT = ("localazy-bot[bot]", "150278259+localazy-bot[bot]@users.noreply.github.com")
 NEXT = "release/next"
-CANDIDATES = ("release/candidate-main", "release/candidate-stable")
+CANDIDATE = "release/candidate-stable"           # carries the files of the install tree to GitHub, for as long as it needs them
 BRANCHES = ("dev", "main", "stable")
 VERSION_RX = re.compile(r"\d+\.\d+\.\d+")
 TITLE_RX = re.compile(r"^(?:[^\w\s]\S*\s+)?([a-z]+)(?:\(([\w ,./-]+)\))?(!)?:\s+(.+)$")
@@ -70,8 +68,8 @@ NUMBER_RX = re.compile(r"\s+\(#(\d+)\)$")
 REVERT_RX = re.compile(r'^Revert "\W*release: ')       # the revert of a release pull request is no change of its own
 URL_RX = re.compile(r"(?:https?://|www\.)[^\s`]+", re.I)
 SOURCE_RX = re.compile(r"^Source: ([0-9a-f]{40})\b", re.M)
-SECTIONS = (("breaking", "💥 Breaking changes"), ("feat", "✨ New"), ("fix", "🐛 Fixes"), ("perf", "⚡ Faster"),
-            ("docs", "📝 Docs"), ("other", "🔧 Other changes"))
+SECTIONS = (("breaking", "💥 Breaking changes"), ("feat", "✨ Features"), ("fix", "🐛 Bug Fixes"),
+            ("perf", "⚡️ Performance"), ("docs", "📚 Documentation"), ("other", "🧰 Other Changes"))
 HIDDEN = ("build", "chore", "ci", "refactor", "release", "style", "test")
 WAIT = float(os.environ.get("RELEASE_WAIT") or 3)
 INSIDERS = ("admin", "maintain", "write")        # a person with one of these permissions is not thanked as a contributor
@@ -297,15 +295,34 @@ def section_of(changelog, version):
 
 # ---- commits ---------------------------------------------------------------------------------------------------------------
 
-def commit_tree(tree_id, parents, message, who, sign=False):
-    """A commit object made without touching the working tree. `sign`: with the key of RELEASE_SIGNING_KEY_FILE."""
-    env = {"GIT_AUTHOR_NAME": who[0], "GIT_AUTHOR_EMAIL": who[1], "GIT_COMMITTER_NAME": who[0], "GIT_COMMITTER_EMAIL": who[1]}
-    config, flags = [], []
-    if sign:
-        config, flags = ["-c", "gpg.format=ssh", "-c", "user.signingkey=" + sign], ["-S"]
-    for p in parents:
-        flags += ["-p", p]
-    return git(*(config + ["commit-tree"] + flags + ["-m", message, tree_id]), env=env)
+def commit_tree(tree_id, parents, message):
+    """A commit of BOT made in this clone, without touching the working tree. It carries no signature."""
+    env = {"GIT_AUTHOR_NAME": BOT[0], "GIT_AUTHOR_EMAIL": BOT[1], "GIT_COMMITTER_NAME": BOT[0], "GIT_COMMITTER_EMAIL": BOT[1]}
+    return git("commit-tree", *([a for p in parents for a in ("-p", p)] + ["-m", message, tree_id]), env=env)
+
+
+def signed_commit(tree_id, parents, message):
+    """The same commit made by GitHub, which signs it because the request names no author. GitHub must have the tree and the
+    parents. The commit is on no branch; it is fetched by its id, so that git can push it."""
+    for attempt in range(5):
+        made = gh("-X", "POST", "repos/%s/git/commits" % slug(), data={"message": message, "tree": tree_id, "parents": parents},
+                  missing_ok=attempt < 4)                            # right after a push the API may not know the tree yet
+        if made:
+            break
+        time.sleep(WAIT)
+    commit, check, email = made.get("sha"), made.get("verification") or {}, (made.get("author") or {}).get("email")
+    if not commit or not check.get("verified") or email != BOT[1]:
+        raise Failed("GitHub did not make a verified commit of %s (verified: %s, reason: %s, author: %s). Is GH_TOKEN the token of "
+                     "the bot?" % (BOT[0], check.get("verified"), check.get("reason"), email))
+    for attempt in range(5):
+        if git_ok("fetch", "--quiet", "--no-tags", "origin", commit):
+            break
+        time.sleep(WAIT)
+    else:
+        raise Failed("the commit %s that GitHub made could not be fetched" % commit[:12])
+    if git("log", "-1", "--format=%T %P", commit) != " ".join([tree_id] + parents):
+        raise Failed("the commit %s that GitHub made has other files or parents than asked for" % commit[:12])
+    return commit
 
 
 def tree_of_folder(folder):
@@ -317,50 +334,31 @@ def tree_of_folder(folder):
         return git("write-tree", env=env)
 
 
-def signing_key(required):
-    path = os.environ.get("RELEASE_SIGNING_KEY_FILE", "")
-    if path and os.path.isfile(path):
-        return os.path.abspath(path)
-    if required:
-        raise Failed("RELEASE_SIGNING_KEY_FILE names no file: a release is never pushed unsigned")
-    return False
-
-
-def build_commits(source, version, key):
-    """(M, S): the candidates for main and stable, built from `source`, the commit this checkout is at."""
+def build_commits(source, version, push):
+    """(M, S): the commits for main and stable, built from `source`, the commit this checkout is at. `push`: made by GitHub."""
     if rev("HEAD") != source or git("status", "--porcelain", "--untracked-files=no"):
         raise Failed("the checkout is not a clean %s" % source[:12])
-    main = commit_tree(tree(source), [rev("origin/main")], "🚀 release: %s\n\nSource: %s on dev" % (version, source), AUTHOR, key)
     with tempfile.TemporaryDirectory() as tmp:
         for args in (["--check"], ["--out", os.path.join(tmp, "tree")]):
             r = run([sys.executable, "-B", os.path.join(TOOLS, "build_release.py")] + args, cwd=ROOT)
             if r.returncode != 0:
                 raise Failed("build_release.py %s failed:\n%s" % (args[0], (r.stdout + r.stderr).strip()[-1500:]))
         built = tree_of_folder(os.path.join(tmp, "tree"))
-    stable = commit_tree(built, [rev("origin/stable")],
-                         "🔖 release: v%s, the install tree of main %s" % (version, main[:12]), AUTHOR, key)
-    return main, stable
-
-
-def check_candidates(commits):
-    """Push the candidates to temporary branches and let GitHub judge them: verified, and by LOGIN. Always deletes the branches."""
-    refs = ["%s:refs/heads/%s" % (c, b) for c, b in zip(commits, CANDIDATES)]
-    git("push", "--quiet", "--force", "--no-follow-tags", "origin", *refs)
+    old, make = [rev("origin/stable")], signed_commit if push else commit_tree
+    if push:
+        carrier = commit_tree(built, old, "The install tree of %s, on its way to stable" % version)
+        git("push", "--quiet", "--force", "--no-follow-tags", "origin", "%s:refs/heads/%s" % (carrier, CANDIDATE))
     try:
-        for commit in commits:
-            for attempt in range(5):
-                seen = gh("repos/%s/commits/%s" % (slug(), commit), missing_ok=True) or {}
-                check = (seen.get("commit") or {}).get("verification") or {}
-                login = (seen.get("author") or {}).get("login")
-                if check.get("verified") and login == LOGIN:
-                    break
-                time.sleep(WAIT)
-            else:
-                raise Failed("GitHub does not show %s as a verified commit by %s (verified: %s, reason: %s, account: %s). Is the "
-                             "public half of the signing key on that account, as a Signing Key?"
-                             % (commit[:12], LOGIN, check.get("verified"), check.get("reason"), login))
+        main = make(tree(source), [rev("origin/main")], "🚀 release: %s\n\nSource: %s on dev" % (version, source))
+        return main, make(built, old, "🔖 release: v%s, the install tree of main %s" % (version, main[:12]))
     finally:
-        git("push", "--quiet", "--no-follow-tags", "origin", "--delete", *CANDIDATES)
+        if push:
+            git("push", "--quiet", "--no-follow-tags", "origin", "--delete", CANDIDATE)
+
+
+def build_back_merge(dev, main, version):
+    """B: the files of `dev` unchanged, with the new commit of main as its second parent."""
+    return signed_commit(tree(dev), [dev, main], "🔀 chore: dev takes in release v%s" % version)
 
 
 # ---- the commands ----------------------------------------------------------------------------------------------------------
@@ -428,7 +426,7 @@ def prepare(asked, push):
     base = rev("origin/dev")
     made = release_tree(base, old, version, notes, datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"))
     title = "🚀 release: %s" % version
-    commit = commit_tree(made, [base], title, BOT)
+    commit = commit_tree(made, [base], title)
     body = ("Merging this pull request publishes **v%s**: `main`, `stable`, the tag and the GitHub Release.\n\n%s\n---\n\n"
             "The notes are the titles of the merged pull requests. To change a line, edit the title of that pull request and run "
             "the `release` workflow again. This branch is rewritten on every change of `dev`; merged before that has happened, "
@@ -444,20 +442,22 @@ def prepare(asked, push):
         "Updated" if push else "Dry run:", version, commit[:12], notes)
 
 
-def move_branches(now, main, stable, key):
+def move_branches(now, main, stable):
     """The one atomic push. When dev has moved since it was read, the push is refused as a whole: then the release must still be
     the one that waits (it may have been reverted), and the commit for dev is made again. At most three times."""
     tag = "v" + now["version"]
     was = (rev("origin/main"), rev("origin/stable"))
     for attempt in range(3):
         dev = rev("origin/dev")
-        back = commit_tree(tree(dev), [dev, main], "🔀 chore: dev takes in release %s" % tag, AUTHOR, key)
+        back = build_back_merge(dev, main, now["version"])
         refs = ["%s:refs/heads/main" % main, "%s:refs/heads/stable" % stable, "%s:refs/tags/%s" % (stable, tag),
                 "%s:refs/heads/dev" % back]
         r = run(["git", "-C", ROOT, "push", "--atomic", "--no-follow-tags", "origin"] + refs)
         if r.returncode == 0:
             return
         fetch()
+        if (rev("origin/main"), rev("origin/stable")) == (main, stable):
+            return                                                   # it went through, only GitHub's answer was lost
         if rev("origin/dev") == dev or (rev("origin/main"), rev("origin/stable")) != was:
             break
         if state() != now:
@@ -465,12 +465,18 @@ def move_branches(now, main, stable, key):
     raise Failed("the push of main, stable, %s and dev was refused and nothing moved:\n%s" % (tag, r.stderr.strip()[-1500:]))
 
 
-def draft_release(tag, version, stable):
-    """The GitHub Release as a draft with the notes and the ZIP: nobody sees it and no tag is made. Returns its id."""
+def draft_release(tag, version, stable, moved):
+    """The GitHub Release as a draft with the notes and the ZIP: nobody sees it and no tag is made. Returns its id. `moved`: the
+    branches are out already, so a draft with its ZIP is the one that belongs to them, and it is kept."""
     repo = slug()
 
     def drafts():
         return [r for r in gh("repos/%s/releases?per_page=100" % repo) if r.get("draft") and r.get("tag_name") == tag]
+
+    def complete():
+        return next((r["id"] for r in drafts() if [a for a in r.get("assets") or [] if a.get("state") == "uploaded"]), None)
+    if moved and complete():
+        return complete()
     for old in drafts():                                             # left by a run that stopped
         gh("-X", "DELETE", "repos/%s/releases/%d" % (repo, old["id"]))
     with open(os.path.join(ROOT, ".codex-plugin", "plugin.json"), encoding="utf-8") as fh:
@@ -486,9 +492,9 @@ def draft_release(tag, version, stable):
         if r.returncode != 0:
             raise Failed("gh release create failed: %s" % r.stderr.strip()[-600:])
     for attempt in range(5):
-        made = drafts()
-        if made and [a for a in made[0].get("assets") or [] if a.get("state") == "uploaded"]:
-            return made[0]["id"]
+        made = complete()
+        if made:
+            return made
         time.sleep(WAIT)
     raise Failed("GitHub does not show the draft of %s with its ZIP" % tag)
 
@@ -507,15 +513,12 @@ def publish(expected, push):
     if moved:
         stable = rev("refs/tags/" + tag)
     else:
-        key = signing_key(push)
-        main, stable = build_commits(source, version, key)
-        if push:
-            check_candidates((main, stable))
+        main, stable = build_commits(source, version, push)
     if not push:
         return "Dry run: v%s, stable %s. Nothing is pushed." % (version, stable[:12])
-    draft = draft_release(tag, version, stable)
+    draft = draft_release(tag, version, stable, moved)
     if not moved:
-        move_branches(now, main, stable, key)
+        move_branches(now, main, stable)
     gh("-X", "PATCH", "repos/%s/releases/%d" % (slug(), draft), data={"draft": False, "make_latest": "true"})
     return "Published v%s: https://github.com/%s/releases/tag/%s" % (version, slug(), tag)
 
@@ -524,9 +527,10 @@ def rehearse():
     source = rev("HEAD")
     if not git_ok("merge-base", "--is-ancestor", source, "origin/dev"):
         raise Failed("a rehearsal runs on a commit of dev")
-    main, stable = build_commits(source, version_at(source), signing_key(True))
-    check_candidates((main, stable))
-    return "Rehearsal passed: GitHub shows both candidates as verified commits by %s. main, stable and dev did not move." % LOGIN
+    version = version_at(source)
+    main, _stable = build_commits(source, version, True)
+    build_back_merge(rev("origin/dev"), main, version)
+    return "Rehearsal passed: GitHub made and signed the three commits of a release as %s. main, stable and dev did not move." % BOT[0]
 
 
 def report(text):
