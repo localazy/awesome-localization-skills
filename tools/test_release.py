@@ -347,7 +347,7 @@ class Releases(unittest.TestCase):
     def test_a_commit_that_is_not_verified_not_the_bots_or_not_as_asked_stops_everything(self):
         self.prepared()
         source, before = self.merge_release_pull(), self.refs()
-        for wrong, message in (({"unsigned": True}, "reason: unsigned"), ({"bot": "Someone <a@b.invalid>"}, "author: a@b.invalid"),
+        for wrong, message in (({"unsigned": True}, "reason: unsigned"), ({"bot": "Someone <someone@example.com>"}, "author: someone@example.com"),
                                ({"other_tree": True}, "has other files or parents")):
             clean = self.state()
             self.save(dict(clean, **wrong))
