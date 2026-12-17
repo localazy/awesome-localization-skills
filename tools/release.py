@@ -456,6 +456,8 @@ def move_branches(now, main, stable):
         if r.returncode == 0:
             return
         fetch()
+        if (rev("origin/main"), rev("origin/stable")) == (main, stable):
+            return                                                   # it went through, only GitHub's answer was lost
         if rev("origin/dev") == dev or (rev("origin/main"), rev("origin/stable")) != was:
             break
         if state() != now:
@@ -463,12 +465,18 @@ def move_branches(now, main, stable):
     raise Failed("the push of main, stable, %s and dev was refused and nothing moved:\n%s" % (tag, r.stderr.strip()[-1500:]))
 
 
-def draft_release(tag, version, stable):
-    """The GitHub Release as a draft with the notes and the ZIP: nobody sees it and no tag is made. Returns its id."""
+def draft_release(tag, version, stable, moved):
+    """The GitHub Release as a draft with the notes and the ZIP: nobody sees it and no tag is made. Returns its id. `moved`: the
+    branches are out already, so a draft with its ZIP is the one that belongs to them, and it is kept."""
     repo = slug()
 
     def drafts():
         return [r for r in gh("repos/%s/releases?per_page=100" % repo) if r.get("draft") and r.get("tag_name") == tag]
+
+    def complete():
+        return next((r["id"] for r in drafts() if [a for a in r.get("assets") or [] if a.get("state") == "uploaded"]), None)
+    if moved and complete():
+        return complete()
     for old in drafts():                                             # left by a run that stopped
         gh("-X", "DELETE", "repos/%s/releases/%d" % (repo, old["id"]))
     with open(os.path.join(ROOT, ".codex-plugin", "plugin.json"), encoding="utf-8") as fh:
@@ -484,9 +492,9 @@ def draft_release(tag, version, stable):
         if r.returncode != 0:
             raise Failed("gh release create failed: %s" % r.stderr.strip()[-600:])
     for attempt in range(5):
-        made = drafts()
-        if made and [a for a in made[0].get("assets") or [] if a.get("state") == "uploaded"]:
-            return made[0]["id"]
+        made = complete()
+        if made:
+            return made
         time.sleep(WAIT)
     raise Failed("GitHub does not show the draft of %s with its ZIP" % tag)
 
@@ -508,7 +516,7 @@ def publish(expected, push):
         main, stable = build_commits(source, version, push)
     if not push:
         return "Dry run: v%s, stable %s. Nothing is pushed." % (version, stable[:12])
-    draft = draft_release(tag, version, stable)
+    draft = draft_release(tag, version, stable, moved)
     if not moved:
         move_branches(now, main, stable)
     gh("-X", "PATCH", "repos/%s/releases/%d" % (slug(), draft), data={"draft": False, "make_latest": "true"})

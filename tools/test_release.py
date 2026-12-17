@@ -66,6 +66,7 @@ if tail.startswith("releases/tags/"): done(s["releases"][tail[14:]]) if tail[14:
 if tail.startswith("releases?"): done(s["drafts"] + list(s["releases"].values()))
 if tail.startswith("commits/") and tail.endswith("/pulls"): done([p for p in s["pulls"].values() if p["merge_commit_sha"] == tail[8:-6]])
 if method == "POST" and tail == "git/commits":
+    if set(data) != {"message", "tree", "parents"}: done(code=1, err="GitHub signs no commit that names its author")
     s["made"].append(git("for-each-ref", "--format=%%(refname)", "refs/heads/release").stdout.split())
     if s.get("late"): s["late"] -= 1; done(code=1, err="gh: Tree SHA does not exist (HTTP 422)")
     if any(git("cat-file", "-e", name).returncode for name in [data["tree"] + "^{tree}"] + data["parents"]):
@@ -525,7 +526,7 @@ class Releases(unittest.TestCase):
         refs = self.refs()
         self.assertEqual(self.show("main:VERSION"), self.minor)
         self.merge(6, "🐛 fix: a later fix", {"GEMINI.md": "# later\n"})
-        self.save(dict(self.state(), no_publish=False))
+        self.save(dict(self.state(), no_publish=False, no_upload=True))      # the draft that is there is used, not made again
         self.assertIn("mode=publish\nversion=" + self.minor, self.tool("state"))
         self.tool("publish", "--push", at=source)
         self.assertEqual({k: v for k, v in self.refs().items() if k != "refs/heads/dev"}, {k: v for k, v in refs.items() if k != "refs/heads/dev"})
@@ -543,6 +544,17 @@ class Releases(unittest.TestCase):
         self.hook_dev_moves(late)
         self.assertIn("Published", self.tool("publish", "--push", at=source))
         self.assertEqual(self.git(self.remote, "rev-parse", "dev^1", "dev^2"), late + "\n" + self.refs()["refs/heads/main"])
+
+    def test_a_push_whose_answer_is_lost_still_counts(self):
+        self.prepared()
+        source, hook = self.merge_release_pull(), os.path.join(self.remote, "hooks", "reference-transaction")
+        os.makedirs(os.path.dirname(hook), exist_ok=True)
+        with open(hook, "w", encoding="utf-8") as fh:
+            fh.write('#!/bin/sh\nif [ "$1" = committed ] && grep -q refs/heads/main; then touch lost; kill -9 $PPID; fi\n')
+        os.chmod(hook, 0o755)
+        self.assertIn("Published v" + self.minor, self.tool("publish", "--push", at=source))
+        self.assertTrue(os.path.exists(os.path.join(self.remote, "lost")))
+        self.assertEqual(self.show("main:VERSION"), self.minor)
 
     def test_a_refused_push_moves_nothing(self):
         self.prepared()

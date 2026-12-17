@@ -137,7 +137,7 @@ Nobody edits a version or writes release notes by hand. `.github/workflows/relea
 | `main` | one commit per release, the same files as `dev` at that release | the release workflow only |
 | `stable` | one commit per release with the install tree (`tools/ship.json`): no `tests/`, `tools/` or `shared/`. Every install command names it or its tag | the release workflow only |
 
-Each release commit on `main` and `stable` is authored by localazy-bot, as in the other Localazy repositories. GitHub makes and signs it when the workflow asks for it, and nothing is published unless GitHub calls it verified. The bot cannot move these branches: only the deploy key in the environment `release` can, and only workflows on `dev` can use that environment.
+From 1.2.0 on, each release commit on `main` and `stable` is authored by localazy-bot, as in the other Localazy repositories. GitHub makes and signs it when the workflow asks for it, and nothing is published unless GitHub calls it verified. The bot cannot move these branches: only the deploy key in the environment `release` can, and only workflows on `dev` can use that environment.
 
 - **A line of the notes is wrong**: edit the title of that merged pull request, then run the `release` workflow again (Actions, **release**, **Run workflow**, branch `dev`; the button is there once `main` has the workflow, so from the first release made this way).
 - **Another version number**: run the workflow with the version you want. The next merge into `dev` goes back to the number from the titles, so do it right before you merge.
