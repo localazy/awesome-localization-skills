@@ -344,6 +344,12 @@ class RealTree(unittest.TestCase):
         self.assertFalse([p for p in paths if p.split("/")[0] in ("tests", "research", "tools", "shared", "docs")])
         self.assertFalse([p for p in paths if os.path.basename(p).startswith("test_") or p in ("CHANGELOG.md", "VERSION")])
 
+    def test_rewrite_keeps_a_query_string_and_an_anchor(self):
+        out = br.rewrite("![x](docs/a.gif?raw=true) [y](docs/b.md#top) [z](LICENSE)", {"LICENSE"}, "https://h/")
+        self.assertIn("(https://h/docs/a.gif?raw=true)", out)
+        self.assertIn("(https://h/docs/b.md#top)", out)
+        self.assertIn("(LICENSE)", out)
+
     def test_every_link_of_the_built_readme_resolves(self):
         # the install branch and tag hold no CONTRIBUTING.md, SECURITY.md and the like: the built README must reach them on main
         with open(os.path.join(ROOT, "tools", "ship.json"), encoding="utf-8") as fh:
@@ -355,7 +361,7 @@ class RealTree(unittest.TestCase):
                 links = re.findall(r"\]\(([^)\s]+)\)", fh.read())
             self.assertTrue(links)
             for link in links:
-                target = link.split("#", 1)[0]
+                target = link.split("#", 1)[0].split("?", 1)[0]
                 if not target or (target.startswith("https://") and not target.startswith(base)):
                     continue                                  # an anchor, or a page outside this repository
                 if target.startswith(base):

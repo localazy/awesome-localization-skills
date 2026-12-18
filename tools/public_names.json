@@ -3,6 +3,7 @@
   "localazy_names": [
     "localazy-add-extra",
     "localazy-b",
+    "localazy-bot",
     "localazy-c",
     "localazy-check",
     "localazy-check-other",
@@ -13,6 +14,7 @@
     "localazy-ghost-skill",
     "localazy-glossary",
     "localazy-gone-thing",
+    "localazy-i18n",
     "localazy-icu-not-converted",
     "localazy-icu-round-trip",
     "localazy-nope-nope",
@@ -33,6 +35,7 @@
     "localazy-tools"
   ],
   "repositories": [
-    "awesome-localization-skills"
+    "awesome-localization-skills",
+    "skills"
   ]
 }

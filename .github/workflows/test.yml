@@ -2,10 +2,21 @@ name: test
 
 on:
   push:
+    branches: [main, dev]
   pull_request:
+    types: [opened, synchronize, reopened, edited]   # edited: a pull request moved to dev is tested against dev
+  workflow_call:                                     # release.yml tests the commit it is about to publish
+    inputs:
+      ref:
+        type: string
+        default: ""
 
 permissions:
   contents: read
+
+concurrency:
+  group: test-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -15,8 +26,11 @@ jobs:
       matrix:
         python-version: ["3.13", "3.15"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install git (the tests build throwaway repositories)
@@ -25,6 +39,8 @@ jobs:
           git --version
       - name: Python version
         run: python3 --version
+      - name: The public scan (no private pointer, no unlisted host, no unpinned binary file)
+        run: python3 tools/textguard.py public --tree .
       - name: The gate (tool tests, repo checks, every skill's tests, every skill alone)
         run: python3 tools/check.py --only tool-tests,checks,skills,standalone --verbose
 
@@ -34,7 +50,10 @@ jobs:
     name: test (3.9)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
       - name: The gate under Python 3.9 (Docker)
         run: bash tools/test_py39.sh
 
@@ -44,8 +63,11 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
       - name: Install Claude Code
@@ -87,11 +109,14 @@ jobs:
       DISABLE_TELEMETRY: "1"
       DO_NOT_TRACK: "1"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
       - name: Installer version

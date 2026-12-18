@@ -414,7 +414,10 @@ def probe_c3(scan, live):
     for sc in live:
         for g in sc["groups"]:
             for rel in g["source_files"][:1]:
-                for v in (repo_scan.source_values(scan, rel) or {}).values():
+                vals = repo_scan.source_values(scan, rel) or {}
+                if rel.lower().endswith((".po", ".pot")):       # a source PO often leaves msgstr empty: its text is the msgid
+                    vals = {k: v or k for k, v in vals.items()}
+                for v in vals.values():
                     seen += 1
                     if seen > VALUE_CAP:
                         break
@@ -512,8 +515,12 @@ def probe_c5(scan, live):
                                 "unknown_formats": dict(unknown)})
 
 
-def probe_c6():
-    return row("C6", "unknown", "not checked: translation-tool files are recognised by name and never opened", {})
+def probe_c6(scan):
+    """Translation-tool files are recognised by name and never opened: their absence is known, what they hold is not."""
+    n = len(scan.tool_files)
+    if not n:
+        return row("C6", "ok", "no translation-tool file in the repository (recognised by name; none is ever opened)", {"tool_files": 0})
+    return row("C6", "unknown", "%d translation-tool file(s) seen by name and never opened" % n, {"tool_files": n})
 
 
 def ships_for(scan, entries, sc, n_scopes):
@@ -666,11 +673,11 @@ def probe_c8(scan):
 
 
 def no_skill_for(rows):
-    """The fixed sentence of every concern no skill in this set owns that is a finding, and always the C6 sentence."""
+    """The fixed sentence of every concern no skill in this set owns that is a finding, and the C6 sentence while C6 is unknown."""
     out = []
     for r in rows:
         c = routes.CONCERN_BY_ID[r["id"]]
-        if not c["owners"] and (r["severity"] in ("high", "medium", "low") or r["id"] == "C6"):
+        if not c["owners"] and (r["severity"] in ("high", "medium", "low") or (r["id"] == "C6" and r["severity"] == "unknown")):
             out.append({"concern": r["id"], "advice": c["advice"]})
     return out
 
@@ -686,7 +693,7 @@ def run(res):
     c1, stale = probe_c1(scan, live, ships)
     if stale:
         res["flags"]["stale-targets"] = ["%d target file(s) hold keys the source no longer has" % len(stale)]
-    return [c1, probe_c2(scan, live), probe_c3(scan, live), probe_c4(scan, live), probe_c5(scan, live), probe_c6(),
+    return [c1, probe_c2(scan, live), probe_c3(scan, live), probe_c4(scan, live), probe_c5(scan, live), probe_c6(scan),
             probe_c7(live, ships), probe_c8(scan)]
 
 

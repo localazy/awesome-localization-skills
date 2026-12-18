@@ -1,0 +1,191 @@
+# The release flow ("Releasing" in CONTRIBUTING.md; tools/release.py does the work and explains every step).
+# Every push to dev: either keep the release pull request up to date, or, when that pull request was just merged, publish.
+# What is due is read from the repository itself, so a run that stopped halfway is finished by running the workflow again.
+#
+# localazy-bot is the author of every release, as in the other Localazy repositories: it writes the pull request and the GitHub
+# Release, and GitHub signs the commits it asks for. Its key is shared with those repositories, so here it may move no branch:
+# the rulesets let only RELEASE_DEPLOY_KEY change main, stable, release/*, dev (without a pull request) and the tags v*. That
+# key is in the environment `release`, which only workflows on dev can use.
+name: release
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version of the release pull request (X.Y.Z); empty: from the pull request titles"
+        default: ""
+      rehearse:
+        description: "Only rehearse: let GitHub make and sign the commits of a release, publish nothing"
+        type: boolean
+        default: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  state:
+    name: what is due
+    if: github.repository_owner == 'localazy' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.state.outputs.mode }}
+      version: ${{ steps.state.outputs.version }}
+      commit: ${{ steps.state.outputs.commit }}
+      rehearse: ${{ steps.rehearse.outputs.rehearse }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Token of localazy-bot
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.AUTH_APP_ID }}
+          private-key: ${{ secrets.AUTH_APP_KEY }}
+          permission-contents: read
+          permission-pull-requests: read
+      - name: Read the state of dev, the tags and the GitHub Releases
+        id: state
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+        run: python3 tools/release.py state
+      - name: Rehearse when the release flow itself changed
+        id: rehearse
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          rehearse=false
+          if git cat-file -e "$BEFORE^{commit}" 2>/dev/null \
+            && ! git diff --quiet "$BEFORE" HEAD -- tools/release.py tools/build_release.py .github/workflows/release.yml; then
+            rehearse=true
+          fi
+          echo "rehearse=$rehearse" | tee -a "$GITHUB_OUTPUT"
+
+  rehearse:
+    name: rehearse
+    needs: state
+    if: inputs.rehearse || (needs.state.outputs.mode == 'prepare' && needs.state.outputs.rehearse == 'true')
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - name: Token of localazy-bot
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.AUTH_APP_ID }}
+          private-key: ${{ secrets.AUTH_APP_KEY }}
+          permission-contents: write
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
+      - name: Let GitHub make and sign the commits of a release
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+        run: python3 tools/release.py rehearse
+
+  prepare:
+    name: the release pull request
+    needs: state
+    if: needs.state.outputs.mode == 'prepare' && !inputs.rehearse
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      # Not the workflow's own token: GitHub would start no tests for a pull request made with it.
+      - name: Token of localazy-bot
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.AUTH_APP_ID }}
+          private-key: ${{ secrets.AUTH_APP_KEY }}
+          permission-contents: read
+          permission-pull-requests: write
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
+      - name: Version, notes and manifests
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          VERSION: ${{ inputs.version }}
+        run: python3 tools/release.py prepare --push --version "$VERSION"
+
+  test:
+    name: test
+    needs: state
+    if: needs.state.outputs.mode == 'publish' && !inputs.rehearse
+    uses: ./.github/workflows/test.yml
+    with:
+      ref: ${{ needs.state.outputs.commit }}
+
+  publish:
+    name: publish
+    needs: [state, test]
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - name: Token of localazy-bot
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.AUTH_APP_ID }}
+          private-key: ${{ secrets.AUTH_APP_KEY }}
+          permission-contents: write
+          permission-pull-requests: read
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.state.outputs.commit }}
+          fetch-depth: 0
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
+      - name: main, stable, the tag, dev and the GitHub Release
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          VERSION: ${{ needs.state.outputs.version }}
+        run: python3 tools/release.py publish --push --version "$VERSION"
+
+  # What a user does, from outside and without any token. The release is out by now: a failure here is a reason to look, not a rollback.
+  installed:
+    name: install the release
+    needs: [state, publish]
+    runs-on: ubuntu-latest
+    env:
+      DISABLE_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+      TAG: v${{ needs.state.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.state.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: npx skills, from the tag
+        run: |
+          mkdir "$RUNNER_TEMP/project" && cd "$RUNNER_TEMP/project"
+          npx --yes skills add "$GITHUB_REPOSITORY@$TAG" --skill '*' --agent claude-code --yes
+          diff <(ls .claude/skills) <(cd "$GITHUB_WORKSPACE/skills" && ls -d */ | tr -d /)
+      - name: Claude Code plugin, from stable
+        run: |
+          npm install --global @anthropic-ai/claude-code
+          plugin="$(python3 -c 'import json; print(json.load(open(".claude-plugin/plugin.json"))["name"])')"
+          market="$(python3 -c 'import json; print(json.load(open(".claude-plugin/marketplace.json"))["name"])')"
+          claude plugin marketplace add "$GITHUB_REPOSITORY#stable"
+          claude plugin install "$plugin@$market"
+          claude plugin list | tee list.txt
+          grep -F "${TAG#v}" list.txt
+      - name: What is left for a person
+        run: |
+          {
+            echo "### After $TAG"
+            echo "- skills.sh shows a saved copy. One ordinary install on a person's machine should refresh it:"
+            echo "  \`npx skills add $GITHUB_REPOSITORY@$TAG --skill '*'\`"
+            echo "- The Codex directory takes the ZIP attached to the [release](https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG)."
+          } >> "$GITHUB_STEP_SUMMARY"

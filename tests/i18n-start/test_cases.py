@@ -745,9 +745,19 @@ class WhatShips(unittest.TestCase):
             c1 = concern(health(t)[1], "C1")
             self.assertEqual([s["severity"] for s in c1["data"]["scopes"]], ["medium"])
 
+    def test_terminology_counts_a_gettext_source_whose_msgstr_is_empty(self):
+        with tempfile.TemporaryDirectory() as t:
+            ids = "".join('msgid "Open %d in ShopFlow with the API and SDK of CloudSync, DataHub, NovaPay"\nmsgstr ""\n\n' % i
+                          for i in range(3))
+            for lang in ("en", "de"):
+                write(t, "locale/%s/LC_MESSAGES/m.po" % lang, ids)
+            c3 = concern(health(t)[1], "C3")
+            self.assertEqual(c3["severity"], "medium")             # the msgid is the source text
+            self.assertGreaterEqual(c3["data"]["terms"], 5)
+
 
 class TranslatorContextAndAdvice(unittest.TestCase):
-    """C5 counts notes in repo files in the format's own syntax; C6 has no probe; the fixed advice."""
+    """C5 counts notes in repo files in the format's own syntax; C6 checks only for the absence of a tool file; the fixed advice."""
 
     def notes(self, files):
         with tempfile.TemporaryDirectory() as t:
@@ -790,21 +800,24 @@ class TranslatorContextAndAdvice(unittest.TestCase):
         c5 = self.notes({"locale/en/LC_MESSAGES/m.po": vals, "locale/de/LC_MESSAGES/m.po": vals})
         self.assertEqual((c5["severity"], c5["data"]["label_like"]), ("high", 25))
 
-    def test_c6_is_unknown_with_and_without_a_tool_file_and_never_in_do_first(self):
+    def test_c6_is_ok_without_a_tool_file_unknown_with_one_and_never_in_do_first(self):
         with tempfile.TemporaryDirectory() as t:
             repo = copy_fixture("other-tool", os.path.join(t, "r"))
             before = health(repo)[1]
             plant(repo)
             after = health(repo)[1]
+        advice = {"concern": "C6", "advice": routes.CONCERN_BY_ID["C6"]["advice"]}
+        self.assertEqual((concern(before, "C6")["severity"], concern(before, "C6")["data"]["tool_files"]), ("ok", 0))
+        self.assertNotIn(advice, before["no_skill_for"])
+        self.assertEqual(concern(after, "C6")["severity"], "unknown")
+        self.assertGreaterEqual(concern(after, "C6")["data"]["tool_files"], 1)
+        self.assertIn(advice, after["no_skill_for"])
         for d in (before, after):
-            self.assertEqual(concern(d, "C6"), concern(before, "C6"))
-            self.assertEqual(concern(d, "C6")["severity"], "unknown")
-            self.assertIn({"concern": "C6", "advice": routes.CONCERN_BY_ID["C6"]["advice"]}, d["no_skill_for"])
             self.assertNotIn("C6", [x["concern"] for x in d["do_first"]])
 
     def test_an_ownerless_finding_carries_its_advice(self):
         d = health("notes-po")[1]
-        self.assertEqual([x["concern"] for x in d["no_skill_for"]], ["C5", "C6"])
+        self.assertEqual([x["concern"] for x in d["no_skill_for"]], ["C5"])
         item = [x for x in d["do_first"] if x["concern"] == "C5"][0]
         self.assertEqual((item["skill"], item["advice"]), (None, routes.CONCERN_BY_ID["C5"]["advice"]))
         code, out, err = run("notes-po", "--no-root-lookup")

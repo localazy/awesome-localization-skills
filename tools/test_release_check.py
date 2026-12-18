@@ -102,20 +102,25 @@ class Full(Base):
         res = self.check(expect="9.9.9", only={"version"})
         self.assertIn("9.9.9", [m for c, s, m in res.items if c == "version"][0])
 
+    def newest_heading(self):
+        return next(l for l in self.read("CHANGELOG.md").splitlines(True) if l.startswith("## ["))
+
     def test_changelog_unreleased_entries_block_the_release(self):
-        self.edit("CHANGELOG.md", "## [Unreleased]\n", "## [Unreleased]\n\n### Added\n- not yet released\n")
+        newest = self.newest_heading()
+        self.edit("CHANGELOG.md", newest, "## [Unreleased]\n\n### Added\n- not yet released\n\n" + newest)
         self.assertEqual(self.statuses(self.check(only={"changelog"}))["changelog"], "FAIL")
 
     def test_a_link_that_compares_a_tag_with_main_is_flagged(self):
         warns = lambda: [m for c, s, m in self.check(only={"changelog"}).items if c == "changelog" and s == "warn"]
         self.assertEqual(warns(), [])
         text = self.read("CHANGELOG.md")
-        old = next(l for l in text.splitlines() if l.startswith("[Unreleased]:"))
-        self.edit("CHANGELOG.md", old, "[Unreleased]: https://example.com/compare/v1.0.0...HEAD")
+        old = next(l for l in text.splitlines() if l.startswith("[1.0.0]:"))
+        self.edit("CHANGELOG.md", old, "[1.0.0]: https://example.com/compare/v1.0.0...HEAD")
         self.assertIn("shares no history with main", " ".join(warns()))
 
     def test_changelog_with_newer_version_fails(self):
-        self.edit("CHANGELOG.md", "## [Unreleased]\n", "## [Unreleased]\n\n## [99.0.0] - 2099-01-01\n")
+        newest = self.newest_heading()
+        self.edit("CHANGELOG.md", newest, "## [99.0.0] - 2099-01-01\n\n" + newest)
         self.assertEqual(self.statuses(self.check(only={"changelog"}))["changelog"], "FAIL")
 
     def test_the_checks_run_no_generator(self):
