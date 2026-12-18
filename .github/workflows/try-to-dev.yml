@@ -1,0 +1,63 @@
+# main and stable hold releases only, and GitHub cannot refuse a pull request against them. So once an hour, such a pull
+# request moves to dev, with a comment that says why. GitHub runs a scheduled workflow from the default branch, main: a
+# change takes effect with the next release. It reads only the pull requests' metadata: never check out or run anything of
+# a pull request here. (It used pull_request_target until GitHub blocked that event by default in public repositories,
+# 2026-12-02.)
+name: try to dev
+
+on:
+  push:
+    branches: ['try/to-dev-hourly']
+
+permissions: {}
+
+concurrency:
+  group: try-to-dev
+
+jobs:
+  move:
+    name: move pull requests to dev
+    if: github.repository_owner == 'localazy'
+    runs-on: ubuntu-latest
+    steps:
+      # With the bot's token, so the tests run again on the new base.
+      - name: Token of localazy-bot
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.AUTH_APP_ID }}
+          private-key: ${{ secrets.AUTH_APP_KEY }}
+          permission-pull-requests: write
+      - name: Move them and say why
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+        run: |
+          marker="<!-- to-dev -->"           # the comment's own mark: a pull request that cannot move is told once, not hourly
+          failed=0
+          open="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.base.ref == "main" or .base.ref == "stable") | "\(.number) \(.base.ref)"')"
+          while read -r number base; do
+            [ -n "$number" ] || continue
+            why="\`$base\` holds only published releases: every commit there is one signed Localazy release, and it is what people install. New work goes into \`dev\`"
+            if error="$(gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -f base=dev --silent 2>&1)"; then
+              body="Thanks for the pull request! $why, so I've moved your pull request there. You don't need to do anything. It will ship with the next release."
+            elif ! grep -q "HTTP 422" <<< "$error"; then
+              echo "#$number: $error"            # GitHub's trouble, not the contributor's: try the others, then fail
+              failed=1
+              continue
+            elif ! comments="$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$number/comments?per_page=100" --jq '.[].body')"; then
+              echo "#$number: could not read its comments"
+              failed=1
+              continue
+            elif grep -qF "$marker" <<< "$comments"; then
+              continue                           # told already
+            else
+              body="Thanks for the pull request! $why, but I couldn't move this pull request there: its branch shares no history with \`dev\`, or already has a pull request there. Please make the change on a branch from \`dev\` and open it [against \`dev\`](https://github.com/$GITHUB_REPOSITORY/compare/dev...)."
+            fi
+            if gh api "repos/$GITHUB_REPOSITORY/issues/$number/comments" -f body="$body"$'\n\n'"$marker" --silent; then
+              echo "#$number ($base): done"
+            else
+              failed=1
+            fi
+          done <<< "$open"
+          exit "$failed"
