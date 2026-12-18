@@ -88,9 +88,9 @@ CONCERNS = [
                 "the label-like strings, the likeliest to be mistranslated without a note"]},
     {"id": "C6", "name": "Credentials in translation-tool files", "owners": [],
      "advice": "This check does not open translation-tool files; make sure they hold no token and that a keys file is not tracked.",
-     "probe": "no probe: translation-tool files are recognised by name and never opened",
-     "severity_rule": "always unknown: a file name cannot show whether a credential is inside",
-     "report": ["the fixed advice sentence, whether or not a translation-tool file was seen"]},
+     "probe": "translation-tool files are recognised by name and never opened: only their absence is checked",
+     "severity_rule": "ok when no translation-tool file is seen by name; unknown when one is: a file name cannot show whether a credential is inside",
+     "report": ["none found by name when no translation-tool file is seen, else the number seen and the fixed advice sentence"]},
     {"id": "C7", "name": "What ships", "owners": [], "must_state": ["file:line"],
      "advice": "Keep the list of languages each environment ships in the repository (an env file, a build script or the i18n "
                "config), so a check can tell which catalog defects reach users.",

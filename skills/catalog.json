@@ -98,10 +98,10 @@
       "name": "Credentials in translation-tool files",
       "owners": [],
       "advice": "This check does not open translation-tool files; make sure they hold no token and that a keys file is not tracked.",
-      "probe": "no probe: translation-tool files are recognised by name and never opened",
-      "severity_rule": "always unknown: a file name cannot show whether a credential is inside",
+      "probe": "translation-tool files are recognised by name and never opened: only their absence is checked",
+      "severity_rule": "ok when no translation-tool file is seen by name; unknown when one is: a file name cannot show whether a credential is inside",
       "report": [
-        "the fixed advice sentence, whether or not a translation-tool file was seen"
+        "none found by name when no translation-tool file is seen, else the number seen and the fixed advice sentence"
       ]
     },
     {
@@ -316,7 +316,7 @@
       "family": "i18n",
       "verb": "write",
       "object": "style-guide",
-      "summary": "Draft a style guide from repository evidence (tone, formality and form of address per language, verb form, capitalization, punctuation, do-not-translate list) in a judged worksheet; write a vendor-neutral Markdown file and, on request, Localazy style guide fields",
+      "summary": "Draft a style guide from repository evidence (tone, formality and form of address per language, verb form, capitalization, punctuation, do-not-translate list) in a judged worksheet; write a Markdown file and, on request, Localazy style guide fields",
       "mode": "writes-after-confirm",
       "needs": [
         "files"

@@ -1,14 +1,19 @@
 {
-  "name": "i18n-skills",
+  "name": "localazy-i18n",
   "displayName": "i18n skills by Localazy",
-  "version": "1.1.1",
-  "description": "Vendor-neutral i18n skills for AI coding agents: start with a health check of the repository, find strings that break translation, move hard-coded text into catalogs, lint translated catalogs, write plurals and ICU messages, extract a glossary and draft a translation style guide. They work offline with any translation tool; the helper scripts are standard-library Python.",
+  "version": "1.2.0",
+  "description": "Agent skills for internationalizing apps and websites: start with a health check of the repository, find strings that break translation, move hard-coded text into catalogs, lint translated catalogs, write plurals and ICU messages, extract a glossary and draft a translation style guide. They work offline with any translation tool; the helper scripts are standard-library Python.",
   "author": {
     "name": "Localazy",
     "url": "https://localazy.com"
   },
-  "homepage": "https://github.com/localazy/awesome-localization-skills",
-  "repository": "https://github.com/localazy/awesome-localization-skills",
+  "homepage": "https://github.com/localazy/skills",
+  "repository": "https://github.com/localazy/skills",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/localazy/skills#readme",
+  "supportUrl": "https://discuss.localazy.com/",
+  "privacyPolicyUrl": "https://localazy.com/privacy-policy",
+  "termsOfServiceUrl": "https://localazy.com/terms-and-conditions",
   "license": "MIT",
   "keywords": [
     "i18n",

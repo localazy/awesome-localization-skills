@@ -457,7 +457,8 @@ def short(r):
         return ("%d of %d strings with a note in repo files" % (d["notes"], d["strings"]) if d["strings"]
                 else "unknown in repo files: no format with note syntax")
     if r["id"] == "C6":
-        return "not checked: translation-tool files are never opened"
+        return ("%d translation-tool files seen by name, never opened" % d["tool_files"] if d.get("tool_files")
+                else "none found by name")
     if r["id"] == "C7":
         return "; ".join("%s: %s" % (s["scope"], ("ships %s (%s)" % (", ".join(s["production"]), ", ".join(s["production_at"][:1])))
                                      if s["production"] else "no production list") for s in d["scopes"][:3])
@@ -497,8 +498,10 @@ def format_md(out):
         else:
             L.append("| %s %s | %s | %s | %s |" % (c["id"], c["name"], r["severity"], short(r).replace("|", "/"),
                                                   ", ".join(r["locations"][:2]) or "-"))
-    L += ["", "## Not verifiable offline", "", "- " + CANNOT_TELL_OFFLINE,
-          "- Credentials inside translation-tool files: they are never opened.", "", SUMMARY_MARKER, "", "# Tool accuracy notes", ""]
+    L += ["", "## Not verifiable offline", "", "- " + CANNOT_TELL_OFFLINE]
+    if (rows.get("C6") or {}).get("severity", "unknown") == "unknown":
+        L.append("- Credentials inside translation-tool files: they are never opened.")
+    L += ["", SUMMARY_MARKER, "", "# Tool accuracy notes", ""]
     sib = out["siblings"]
     L.append("- Skills beside this one: %s; not installed: %s." % (", ".join(sib["installed"]) or "none", ", ".join(sib["not_installed"]) or "none"))
     L.append("- html-in-translation follows the rule of i18n-lint-catalogs; missing keys are flat counts per file, so the lint can differ by a few.")
