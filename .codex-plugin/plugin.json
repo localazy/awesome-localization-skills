@@ -1,6 +1,6 @@
 {
   "name": "localazy-i18n",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Agent skills for internationalizing apps and websites: start with a health check of the repository, find strings that break translation, move hard-coded text into catalogs, lint translated catalogs, write plurals and ICU messages, extract a glossary and draft a translation style guide. They work offline with any translation tool; the helper scripts are standard-library Python.",
   "author": {
     "name": "Localazy",
