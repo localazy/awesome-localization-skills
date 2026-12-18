@@ -2,6 +2,16 @@
 
 All notable changes to this repository are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the version follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). `VERSION` is the one source of the version. From 1.2.0 on, each section is made from the titles of the merged pull requests when the version is released.
 
+## [1.2.0] - 2026-12-17
+
+### ✨ Features
+
+- new README, the plugin is now localazy-i18n, and better i18n-start checks ([#1](https://github.com/localazy/skills/pull/1))
+
+### 🧰 Other Changes
+
+- Add install blocks for the Claude and Codex apps, and keep Start here agent-neutral ([#5](https://github.com/localazy/skills/pull/5))
+
 ## [1.1.1] - 2026-12-14
 
 The README in Localazy's layout. The skills and their scripts are unchanged.
@@ -38,6 +48,7 @@ The first public release: one plugin, `i18n-skills`, with six vendor-neutral i18
 - Manifests for Claude Code (marketplace `awesome-localization-skills`), Codex, Cursor and Gemini CLI, and installs from the `stable` branch and the `v1.0.0` tag.
 - The tests of every skill, run against the skill alone and against an installed copy, and the repository checks behind `python3 tools/check.py`.
 
+[1.2.0]: https://github.com/localazy/skills/releases/tag/v1.2.0
 [1.1.1]: https://github.com/localazy/awesome-localization-skills/releases/tag/v1.1.1
 [1.1.0]: https://github.com/localazy/awesome-localization-skills/releases/tag/v1.1.0
 [1.0.0]: https://github.com/localazy/awesome-localization-skills/releases/tag/v1.0.0
