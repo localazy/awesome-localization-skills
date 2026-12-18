@@ -1,0 +1,79 @@
+# main and stable hold releases only, and GitHub cannot refuse a pull request against them. So once an hour, such a pull
+# request moves to dev, with a comment that says why. GitHub runs a scheduled workflow from the default branch, main: a
+# change takes effect with the next release. It reads only the pull requests' metadata: never check out or run anything of
+# a pull request here. (It used pull_request_target until GitHub blocked that event by default in public repositories,
+# 2026-12-02.)
+name: try to dev
+
+on:
+  push:
+    branches: ['try/td-a']
+
+permissions: {}
+
+concurrency:
+  group: try-to-dev
+
+jobs:
+  move:
+    name: move pull requests to dev
+    if: github.repository_owner == 'localazy'
+    runs-on: ubuntu-latest
+    steps:
+      # With the bot's token, so the tests run again on the new base.
+      - name: Token of localazy-bot
+        id: bot
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.AUTH_APP_ID }}
+          private-key: ${{ secrets.AUTH_APP_KEY }}
+          permission-pull-requests: write
+      - name: Move them and say why
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+        run: |
+          marker="<!-- to-dev -->"           # the comment's own mark: a pull request that cannot move is told once, not hourly
+          against="[against \`dev\`](https://github.com/$GITHUB_REPOSITORY/compare/dev...)"
+          failed=0
+          open="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.base.ref == "main" or .base.ref == "stable") | "\(.number) \(.base.ref) \(.head.sha)"')"
+          while read -r number base sha; do
+            [ -n "$number" ] || continue
+            thanks="Thanks for the pull request! \`$base\` holds only published releases: every commit there is one signed Localazy release, and it is what people install. New work goes into \`dev\`"
+            moved=""
+            # A branch with no history in common with dev (one made from stable) is closed by GitHub when its pull request
+            # moves to dev: ask for a branch from dev instead.
+            if ! error="$(gh api "repos/$GITHUB_REPOSITORY/compare/dev...$sha" --silent 2>&1)"; then
+              if ! grep -q "HTTP 404" <<< "$error"; then
+                echo "#$number: $error"          # GitHub's trouble, not the contributor's: try the others, then fail
+                failed=1
+                continue
+              fi
+              body="$thanks, but this branch shares no history with \`dev\`, so it can't move there. Please make the change on a branch from \`dev\` and open it $against."
+            elif error="$(gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -f base=dev --silent 2>&1)"; then
+              body="$thanks, so I've moved your pull request there. You don't need to do anything. It will ship with the next release."
+              moved=1
+            elif grep -q "HTTP 422" <<< "$error"; then
+              body="$thanks, but GitHub didn't let me move this pull request there, for example because its branch already has one into \`dev\`. Please open it $against instead."
+            else
+              echo "#$number: $error"
+              failed=1
+              continue
+            fi
+            if [ -z "$moved" ]; then
+              if ! comments="$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$number/comments?per_page=100" --jq '.[].body')"; then
+                echo "#$number: could not read its comments"
+                failed=1
+                continue
+              fi
+              if grep -qF "$marker" <<< "$comments"; then
+                continue                         # told already
+              fi
+            fi
+            if gh api "repos/$GITHUB_REPOSITORY/issues/$number/comments" -f body="$body"$'\n\n'"$marker" --silent; then
+              if [ -n "$moved" ]; then echo "#$number ($base): moved to dev"; else echo "#$number ($base): told why it stays"; fi
+            else
+              failed=1
+            fi
+          done <<< "$open"
+          exit "$failed"
